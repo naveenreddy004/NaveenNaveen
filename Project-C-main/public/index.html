@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>CertifyPro – Internship Certificate Platform</title>
+<title>avRoN Technologies – Internship Certificate Platform</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Sora:wght@700;800&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
@@ -162,9 +162,9 @@ footer{background:var(--teal2);padding:52px 48px 24px;}
 <body>
 <nav>
   <div class="nlogo">
-    <div class="nlogo-ic">🎓</div>
-    CertifyPro
-    <div class="nlogo-sub">Internship Platform</div>
+    <div class="nlogo-ic">aR</div>
+    avRoN
+    <div class="nlogo-sub">Technologies</div>
   </div>
   <ul class="nlinks">
     <li><a href="#how">How It Works</a></li>
@@ -320,11 +320,45 @@ footer{background:var(--teal2);padding:52px 48px 24px;}
       <div class="succ" id="successScreen">
         <div class="bchk">🎉</div>
         <h2>Registration Successful!</h2>
-        <p>Confirmation email sent instantly! Portal access email arriving in 2 minutes. Complete UPI payment in portal to activate internship.</p>
+        <p>We just sent you a welcome email with your portal link and step-by-step login instructions. Open your inbox to get started.</p>
         <div class="cchip" id="certId">CP12345678</div>
         <p style="margin-top:10px;font-size:13px;">Save your Certificate ID above for future reference.</p>
         <button onclick="location.href='/portal'" style="margin-top:18px;padding:12px 26px;background:var(--grad);color:#fff;border:none;border-radius:10px;cursor:pointer;font-size:14px;font-weight:700;font-family:inherit;">🔑 Go to Student Portal →</button>
       </div>
+
+      <!-- ✨ UPSELL POPUP (shown right after success) -->
+      <div id="upsellModal" style="display:none;position:fixed;inset:0;background:rgba(11,32,24,.75);backdrop-filter:blur(10px);z-index:9999;align-items:center;justify-content:center;padding:20px;">
+        <div style="background:#fff;max-width:480px;width:100%;border-radius:20px;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,.4);animation:upsellPop .35s ease-out;">
+          <div style="background:linear-gradient(135deg,#0b2e22,#1a5c46);padding:22px 26px;color:#fff;position:relative;">
+            <div style="display:inline-block;background:rgba(56,217,150,.2);border:1px solid rgba(56,217,150,.4);color:#38d996;font-size:11px;font-weight:700;padding:4px 12px;border-radius:20px;letter-spacing:.08em;text-transform:uppercase;">Limited Offer</div>
+            <h3 style="font-family:'Sora',sans-serif;font-size:24px;margin-top:10px;letter-spacing:-.3px;">Upgrade to Project + Certificate</h3>
+            <p style="font-size:13px;color:rgba(255,255,255,.7);margin-top:4px;">Get full source code + a real-world project to showcase on your resume.</p>
+          </div>
+          <div style="padding:24px 26px;">
+            <ul style="list-style:none;padding:0;margin:0 0 18px;">
+              <li style="display:flex;gap:10px;padding:8px 0;font-size:14px;color:#0b1f18;"><span style="color:#1a5c46;font-weight:700;">✓</span> Industry-grade project with full source code</li>
+              <li style="display:flex;gap:10px;padding:8px 0;font-size:14px;color:#0b1f18;"><span style="color:#1a5c46;font-weight:700;">✓</span> 1-on-1 review with a mentor</li>
+              <li style="display:flex;gap:10px;padding:8px 0;font-size:14px;color:#0b1f18;"><span style="color:#1a5c46;font-weight:700;">✓</span> Project + Internship completion certificate</li>
+              <li style="display:flex;gap:10px;padding:8px 0;font-size:14px;color:#0b1f18;"><span style="color:#1a5c46;font-weight:700;">✓</span> Lifetime LinkedIn project showcase</li>
+            </ul>
+            <div style="background:#f5faf8;border:1px solid #c3e6d8;border-radius:12px;padding:14px 16px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <div style="font-size:12px;color:#5a7a6e;">Pay only <span style="text-decoration:line-through;">₹599</span></div>
+                <div style="font-family:'Sora',sans-serif;font-size:26px;font-weight:800;color:#0b2e22;">₹399 <span style="font-size:13px;color:#5a7a6e;font-weight:600;">total</span></div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:11px;color:#5a7a6e;">You save</div>
+                <div style="font-size:18px;font-weight:800;color:#1a5c46;">₹200</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:10px;">
+              <button data-testid="upsell-skip-btn" onclick="closeUpsell(false)" style="flex:1;padding:12px;background:#f5faf8;color:#5a7a6e;border:1px solid #c3e6d8;border-radius:10px;font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit;">No thanks</button>
+              <button data-testid="upsell-accept-btn" onclick="closeUpsell(true)" style="flex:2;padding:12px;background:linear-gradient(135deg,#1a5c46,#0b2e22);color:#fff;border:none;border-radius:10px;font-size:13.5px;font-weight:800;cursor:pointer;font-family:inherit;box-shadow:0 8px 20px rgba(26,92,70,.3);">⚡ Upgrade for ₹200 more</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <style>@keyframes upsellPop{from{opacity:0;transform:scale(.92);}to{opacity:1;transform:scale(1);}}</style>
     </div>
     <!-- SIDEBAR -->
     <div class="sbar">
@@ -336,7 +370,7 @@ footer{background:var(--teal2);padding:52px 48px 24px;}
         <button class="btn-upply" onclick="scrollToReg()">Apply Now</button>
       </div>
       <div class="sbc">
-        <h4>Why CertifyPro?</h4>
+        <h4>Why avRoN?</h4>
         <ul class="wl">
           <li><span class="wi">🔐</span> QR-scannable certificates</li>
           <li><span class="wi">💳</span> Secure UPI payment</li>
@@ -359,13 +393,13 @@ footer{background:var(--teal2);padding:52px 48px 24px;}
 <footer>
   <div class="fi">
     <div class="fgd">
-      <div><div class="fl"><div class="fli">🎓</div>CertifyPro</div><p class="fdesc">Empowering students with industry-ready internship programs and QR-verified certificates since 2022.</p></div>
+      <div><div class="fl"><div class="fli">aR</div>avRoN Technologies</div><p class="fdesc">Empowering students with industry-ready internship programs and QR-verified certificates.</p></div>
       <div class="fcol"><h5>Navigate</h5><ul><li><a href="#how">How It Works</a></li><li><a href="#domains">Domains</a></li><li><a href="#pricing">Pricing</a></li><li><a href="/portal">Student Portal</a></li></ul></div>
       <div class="fcol"><h5>Programs</h5><ul><li><a href="#">Certificate</a></li><li><a href="#">Project + Cert</a></li><li><a href="#">Full Combo</a></li></ul></div>
-      <div class="fcol"><h5>Contact</h5><ul><li><a href="#">📞 +91 99058 79870</a></li><li><a href="#">✉️ info@certifypro.in</a></li><li><a href="/verify">🔍 Verify Certificate</a></li><li><a href="/admin">🔒 Admin</a></li></ul></div>
+      <div class="fcol"><h5>Contact</h5><ul><li><a href="#">📞 +91 99058 79870</a></li><li><a href="#">✉️ support@avron.in</a></li><li><a href="/verify">🔍 Verify Certificate</a></li><li><a href="/admin">🔒 Admin</a></li></ul></div>
     </div>
     <hr class="fdiv">
-    <div class="fbot"><span>© 2025 CertifyPro · All rights reserved.</span><span>Made with ❤️ in India</span></div>
+    <div class="fbot"><span>© 2025 avRoN Technologies · All rights reserved.</span><span>Made with ❤️ in India</span></div>
   </div>
 </footer>
 
@@ -406,9 +440,29 @@ async function submitForm(){
     const ph=document.getElementById('profilePhoto');if(ph&&ph.files[0])fd.append('profilePhoto',ph.files[0]);
     const res=await fetch('/api/auth/register',{method:'POST',body:fd});
     const data=await res.json();
-    if(data.success){document.getElementById('formSection').style.display='none';document.getElementById('successScreen').style.display='block';document.getElementById('certId').textContent=data.certId;showToast('✅ Registered! Check your email.');}
+    if(data.success){
+      document.getElementById('formSection').style.display='none';
+      document.getElementById('successScreen').style.display='block';
+      document.getElementById('certId').textContent=data.certId;
+      showToast('✅ Registered! Check your email.');
+      // Show upsell popup after a short delay (only for non-premium packages)
+      const pkg=document.getElementById('pkg-name').textContent.toLowerCase();
+      if(!pkg.includes('project')&&!pkg.includes('combo')){
+        setTimeout(()=>{const m=document.getElementById('upsellModal');if(m)m.style.display='flex';},900);
+      }
+    }
     else{showToast(data.message||'Error.',true);btn.disabled=false;sp.style.display='none';bt.textContent='🚀 Submit Registration';}
   }catch{showToast('Network error. Is server running?',true);btn.disabled=false;sp.style.display='none';bt.textContent='🚀 Submit Registration';}
+}
+
+function closeUpsell(accepted){
+  const m=document.getElementById('upsellModal');if(m)m.style.display='none';
+  if(accepted){
+    // Send the user to the portal with a query flag — dashboard reads this and
+    // shows a top-up option.
+    showToast('Great choice! Login to pay the upgraded amount.');
+    setTimeout(()=>location.href='/portal?upgrade=project',900);
+  }
 }
 async function verifyCert(){
   const id=document.getElementById('verifyInput').value.trim(),r=document.getElementById('verifyResult');

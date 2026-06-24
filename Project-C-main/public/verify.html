@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Verify Certificate – CertifyPro</title>
+<title>Verify Certificate – avRoN Technologies</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@700;800&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
@@ -57,7 +57,7 @@ main{flex:1;display:flex;align-items:center;justify-content:center;padding:40px 
 <body>
 <div class="mesh"></div>
 <nav>
-  <a href="/" class="nlogo"><div class="nlogo-ic">🎓</div>CertifyPro</a>
+  <a href="/" class="nlogo"><div class="nlogo-ic">aR</div>avRoN Technologies</a>
   <button class="btn-back" onclick="location.href='/'">← Home</button>
 </nav>
 <main>
@@ -65,7 +65,7 @@ main{flex:1;display:flex;align-items:center;justify-content:center;padding:40px 
     <div class="vhdr">
       <div class="vhdr-ic">🔍</div>
       <h1>Verify Certificate</h1>
-      <p>Enter a Certificate ID or scan the QR code on a CertifyPro certificate to instantly verify its authenticity.</p>
+      <p>Enter a Certificate ID or scan the QR code on an avRoN Technologies certificate to instantly verify its authenticity.</p>
     </div>
     <div class="vcard">
       <div class="search-row">
@@ -96,14 +96,14 @@ main{flex:1;display:flex;align-items:center;justify-content:center;padding:40px 
         </div>
       </div>
       <div class="result-invalid" id="invalidResult">
-        <div class="ri-ico">❌</div>
-        <h3>Certificate Not Found</h3>
-        <p>This Certificate ID does not exist in our records. Please double-check and try again.<br><br><span style="font-size:12px;">Contact us at <strong>info@certifypro.in</strong></span></p>
+        <div class="ri-ico" id="invalid-ico">❌</div>
+        <h3 id="invalid-title">Certificate Not Found</h3>
+        <p id="invalid-msg">This Certificate ID does not exist in our records. Please double-check and try again.<br><br><span style="font-size:12px;">Contact us at <strong>support@avron.in</strong></span></p>
       </div>
     </div>
   </div>
 </main>
-<div class="vfooter">© 2025 CertifyPro · Internship Certificate Platform</div>
+<div class="vfooter">© 2025 avRoN Technologies · Internship Certificate Platform</div>
 <script>
 const fmt = d => d ? new Date(d).toLocaleDateString('en-IN',{day:'2-digit',month:'long',year:'numeric'}) : '—';
 window.addEventListener('DOMContentLoaded',()=>{
@@ -122,21 +122,55 @@ async function verify(){
     const res = await fetch('/api/student/verify/'+encodeURIComponent(id));
     const data = await res.json();
     document.getElementById('loaderWrap').style.display='none';
+
     if(data.valid){
-      document.getElementById('rv-name').textContent = data.name;
-      document.getElementById('rv-domain').textContent = data.domain;
-      document.getElementById('rv-start').textContent = fmt(data.startDate);
-      document.getElementById('rv-end').textContent = fmt(data.endDate);
+      document.getElementById('rv-name').textContent    = data.name;
+      document.getElementById('rv-domain').textContent  = data.domain;
+      document.getElementById('rv-start').textContent   = fmt(data.startDate);
+      document.getElementById('rv-end').textContent     = fmt(data.endDate);
       document.getElementById('rv-college').textContent = data.college||'—';
-      document.getElementById('rv-course').textContent = data.course||'—';
-      document.getElementById('rv-certid').textContent = data.certId;
+      document.getElementById('rv-course').textContent  = data.course||'—';
+      document.getElementById('rv-certid').textContent  = data.certId;
       const sp = document.getElementById('rv-status');
-      if(data.status==='certificate_sent'){sp.textContent='✅ Issued';sp.className='status-pill sp-sent';}
-      else{sp.textContent='⏳ In Progress';sp.className='status-pill sp-active';}
+      sp.textContent = data.expiresAt ? ('Valid until ' + fmt(data.expiresAt)) : 'Issued';
+      sp.className = 'status-pill sp-sent';
       document.getElementById('validResult').style.display='block';
-    } else {
-      document.getElementById('invalidResult').style.display='block';
+      return;
     }
+
+    // Invalid / non-issued / expired / revoked
+    const ico = document.getElementById('invalid-ico');
+    const ttl = document.getElementById('invalid-title');
+    const msg = document.getElementById('invalid-msg');
+    if(data.state === 'revoked'){
+      ico.textContent = '⛔';
+      ttl.textContent = 'Certificate Revoked';
+      ttl.style.color = '#b91c1c';
+      msg.innerHTML = `This certificate has been <strong>revoked</strong> by the issuer.<br>` +
+                      `Holder: <strong>${data.name||'—'}</strong> · Domain: <strong>${data.domain||'—'}</strong><br>` +
+                      `Revoked on: <strong>${fmt(data.revokedAt)}</strong><br>` +
+                      (data.reason ? `Reason: <em>${data.reason}</em><br><br>` : '<br>') +
+                      `<span style="font-size:12px;">For queries contact <strong>support@avron.in</strong></span>`;
+    } else if(data.state === 'expired'){
+      ico.textContent = '⌛';
+      ttl.textContent = 'Certificate Expired';
+      ttl.style.color = '#a16207';
+      msg.innerHTML = `This certificate was valid but has now <strong>expired</strong>.<br>` +
+                      `Holder: <strong>${data.name||'—'}</strong> · Domain: <strong>${data.domain||'—'}</strong><br><br>` +
+                      `<span style="font-size:12px;">Need re-validation? Contact <strong>support@avron.in</strong></span>`;
+    } else if(data.state === 'not_issued'){
+      ico.textContent = '⏳';
+      ttl.textContent = 'Certificate Not Yet Issued';
+      ttl.style.color = '#1d4ed8';
+      msg.innerHTML = 'This certificate ID exists but the certificate has not been issued yet.';
+    } else {
+      ico.textContent = '❌';
+      ttl.textContent = 'Certificate Not Found';
+      ttl.style.color = '#dc2626';
+      msg.innerHTML = 'This Certificate ID does not exist in our records.<br><br>' +
+                      '<span style="font-size:12px;">Contact us at <strong>support@avron.in</strong></span>';
+    }
+    document.getElementById('invalidResult').style.display='block';
   }catch{
     document.getElementById('loaderWrap').style.display='none';
     document.getElementById('invalidResult').style.display='block';

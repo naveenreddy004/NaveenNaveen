@@ -42,7 +42,7 @@ async function generateCertificatePDF(user, reg) {
       doc.font('Helvetica-Bold').fontSize(9).fillColor('#38d996').fillOpacity(1)
         .text('CERTIFICATE OF COMPLETION', 0, 50, { align: 'center', characterSpacing: 4 });
       doc.font('Helvetica-Bold').fontSize(32).fillColor('#0b2e22')
-        .text('CertifyPro', 0, 66, { align: 'center' });
+        .text('avRoN Technologies', 0, 66, { align: 'center' });
 
       const dw = 180;
       doc.moveTo(W/2 - dw/2, 108).lineTo(W/2 + dw/2, 108).lineWidth(1).strokeColor('#38d996').stroke();
@@ -58,7 +58,7 @@ async function generateCertificatePDF(user, reg) {
       doc.font('Helvetica').fontSize(12).fillColor('#555555').text('has successfully completed an internship in', 0, 200, { align: 'center' });
       doc.font('Helvetica-Bold').fontSize(15).fillColor('#1a5c46').text(reg.domain, 0, 220, { align: 'center' });
       doc.font('Helvetica').fontSize(12).fillColor('#555555').text(`from  ${fmt(reg.startDate)}  to  ${fmt(reg.endDate)}`, 0, 244, { align: 'center' });
-      doc.font('Helvetica-Bold').fontSize(13).fillColor('#0b2e22').text('under the guidance of CertifyPro Platform', 0, 264, { align: 'center' });
+      doc.font('Helvetica-Bold').fontSize(13).fillColor('#0b2e22').text('under the guidance of avRoN Technologies', 0, 264, { align: 'center' });
 
       if (user.college) {
         doc.font('Helvetica').fontSize(10).fillColor('#888888')
@@ -70,13 +70,19 @@ async function generateCertificatePDF(user, reg) {
       doc.font('Helvetica').fontSize(10).fillColor('#666').text('Certificate ID:', W/2 - 115, 312, { continued: true });
       doc.font('Helvetica-Bold').fontSize(10).fillColor('#1a5c46').text('  ' + reg.certId);
 
+      // Validity
+      if (reg.expiresAt) {
+        doc.font('Helvetica').fontSize(9).fillColor('#666')
+          .text(`Valid until ${fmt(reg.expiresAt)}`, 0, 337, { align: 'center' });
+      }
+
       // Footer line
       doc.moveTo(60, H - 130).lineTo(W - 60, H - 130).lineWidth(0.5).strokeColor('#cccccc').stroke();
 
       // Signature
       doc.moveTo(70, H - 80).lineTo(220, H - 80).lineWidth(1).strokeColor('#333').stroke();
       doc.font('Helvetica-Bold').fontSize(10).fillColor('#222').text('Authorized Signatory', 70, H - 75);
-      doc.font('Helvetica').fontSize(9).fillColor('#666').text('CertifyPro Platform', 70, H - 63);
+      doc.font('Helvetica').fontSize(9).fillColor('#666').text('avRoN Technologies', 70, H - 63);
 
       // Issue date
       doc.font('Helvetica').fontSize(9).fillColor('#999').text(`Issued: ${fmt(new Date())}`, 0, H - 45, { align: 'center' });
@@ -104,7 +110,7 @@ async function generateReceiptPDF(user, reg) {
       const W = doc.page.width;
 
       doc.rect(0, 0, W, 80).fill('#0b2e22');
-      doc.font('Helvetica-Bold').fontSize(22).fillColor('#fff').text('CertifyPro', 40, 20);
+      doc.font('Helvetica-Bold').fontSize(22).fillColor('#fff').text('avRoN Technologies', 40, 20);
       doc.font('Helvetica').fontSize(10).fillColor('#38d996').text('Payment Receipt', 40, 46);
       doc.font('Helvetica').fontSize(9).fillColor('rgba(255,255,255,0.5)').text('OFFICIAL RECEIPT', W - 130, 30);
 
@@ -135,7 +141,7 @@ async function generateReceiptPDF(user, reg) {
       });
 
       doc.moveTo(40, y + 10).lineTo(W - 40, y + 10).lineWidth(0.5).strokeColor('#c3e6d8').stroke();
-      doc.font('Helvetica').fontSize(8).fillColor('#999').text('This is a computer-generated receipt. For any queries contact info@certifypro.in', 40, y + 18, { align: 'center', width: W - 80 });
+      doc.font('Helvetica').fontSize(8).fillColor('#999').text('This is a computer-generated receipt. For any queries contact support@avron.in', 40, y + 18, { align: 'center', width: W - 80 });
 
       doc.end();
       stream.on('finish', () => resolve(outputPath));

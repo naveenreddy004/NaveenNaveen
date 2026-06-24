@@ -51,6 +51,11 @@ const registrationSchema = new mongoose.Schema({
   // Certificate
   pdfPath:    { type: String, default: null },
   sentAt:     { type: Date, default: null },
+  validityYears: { type: Number, default: () => Number(process.env.CERT_VALIDITY_YEARS) || 2 },
+  expiresAt:  { type: Date, default: null },
+  revoked:    { type: Boolean, default: false },
+  revokedAt:  { type: Date, default: null },
+  revokedReason: { type: String, default: null },
 
   // Portal
   portalInviteSent: { type: Boolean, default: false },

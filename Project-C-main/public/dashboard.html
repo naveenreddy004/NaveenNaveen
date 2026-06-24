@@ -1,441 +1,425 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>My Dashboard – CertifyPro</title>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@700;800&display=swap" rel="stylesheet">
-<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
-<script src="https://sdk.cashfree.com/js/v3/cashfree.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Dashboard — avRoN Technologies</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Sora:wght@600;700;800&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
-:root{--teal:#1a5c46;--teal2:#0b2e22;--teal3:#38d996;--surf:#f0faf6;--bdr:#c3e6d8;--ink:#0b1f18;--mut:#5a7a6e;--grad:linear-gradient(135deg,#1a5c46,#0b2e22);--red:#dc2626;--orange:#f97316;}
-body{font-family:'Plus Jakarta Sans',sans-serif;background:#f4f7f5;min-height:100vh;color:var(--ink);}
-/* SIDEBAR */
-.sb{position:fixed;top:0;left:0;bottom:0;width:240px;background:var(--teal2);display:flex;flex-direction:column;z-index:50;}
-.sb-logo{padding:20px 18px;border-bottom:1px solid rgba(255,255,255,.07);display:flex;align-items:center;gap:9px;}
-.sb-logo-ic{width:30px;height:30px;border-radius:8px;background:rgba(56,217,150,.18);border:1px solid rgba(56,217,150,.28);display:flex;align-items:center;justify-content:center;font-size:13px;}
-.sb-logo-nm{font-family:'Sora',sans-serif;font-size:18px;font-weight:800;color:#fff;}
-.sb-logo-sub{font-size:9px;color:rgba(255,255,255,.3);letter-spacing:.06em;display:block;}
-.sb-user{padding:16px 18px;border-bottom:1px solid rgba(255,255,255,.07);}
-.sb-av{width:42px;height:42px;border-radius:50%;background:rgba(56,217,150,.18);border:2px solid rgba(56,217,150,.28);display:flex;align-items:center;justify-content:center;font-size:17px;margin-bottom:8px;}
-.sb-nm{font-size:13.5px;font-weight:700;color:#fff;margin-bottom:2px;}
-.sb-em{font-size:11px;color:rgba(255,255,255,.35);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-.sb-nav{flex:1;padding:14px 10px;overflow-y:auto;}
-.sb-sec{font-size:9.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.22);padding:0 8px;margin:14px 0 7px;}
-.sb-link{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:9px;color:rgba(255,255,255,.48);font-size:13.5px;font-weight:600;text-decoration:none;cursor:pointer;border:none;background:none;width:100%;font-family:inherit;transition:all .2s;}
-.sb-link:hover{background:rgba(255,255,255,.08);color:#fff;}
-.sb-link.active{background:rgba(56,217,150,.15);color:var(--teal3);}
-.sb-ico{font-size:15px;width:20px;text-align:center;}
-.sb-badge{margin-left:auto;background:var(--red);color:#fff;font-size:10px;font-weight:700;padding:2px 7px;border-radius:10px;}
-.sb-bottom{padding:14px 10px;border-top:1px solid rgba(255,255,255,.07);}
-.btn-logout{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:9px;color:rgba(255,255,255,.38);font-size:13px;font-weight:600;cursor:pointer;border:none;background:none;width:100%;font-family:inherit;transition:all .2s;}
-.btn-logout:hover{background:rgba(220,38,38,.15);color:#fca5a5;}
-/* MAIN */
-.main{margin-left:240px;min-height:100vh;display:flex;flex-direction:column;}
-.topbar{background:#fff;border-bottom:1px solid var(--bdr);padding:0 28px;height:62px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
-.topbar-left h1{font-family:'Sora',sans-serif;font-size:17px;font-weight:800;color:var(--ink);}
-.topbar-left p{font-size:12px;color:var(--mut);}
-.topbar-right{display:flex;align-items:center;gap:10px;}
-.cert-chip{background:var(--surf);border:1.5px solid var(--bdr);color:var(--teal);padding:6px 14px;border-radius:20px;font-size:12px;font-weight:700;letter-spacing:.05em;font-family:'Sora',sans-serif;}
-.btn-sm{padding:8px 16px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;border:none;transition:all .2s;}
-.btn-sm.outline{background:var(--surf);color:var(--teal);border:1.5px solid var(--bdr);}
-.btn-sm.outline:hover{background:var(--teal);color:#fff;border-color:var(--teal);}
-/* CONTENT */
-.content{padding:26px 28px;flex:1;}
-/* LOADING */
-.loading{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:60vh;gap:14px;}
-.loader{width:40px;height:40px;border:3px solid var(--bdr);border-top-color:var(--teal);border-radius:50%;animation:spin .8s linear infinite;}
-@keyframes spin{to{transform:rotate(360deg);}}
-/* STATUS BANNER */
-.status-banner{border-radius:14px;padding:18px 22px;margin-bottom:22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
-.sb-icon{font-size:28px;flex-shrink:0;}
-.sb-info h3{font-size:15px;font-weight:800;margin-bottom:3px;}
-.sb-info p{font-size:13px;line-height:1.6;}
-.status-pending{background:linear-gradient(135deg,#fffbeb,#fef9c3);border:1.5px solid #fde68a;}
-.status-pending h3{color:#92400e;}
-.status-payment_pending{background:linear-gradient(135deg,#fff7ed,#ffedd5);border:1.5px solid #fed7aa;}
-.status-payment_pending h3{color:#c2410c;}
-.status-payment_submitted{background:linear-gradient(135deg,#eff6ff,#dbeafe);border:1.5px solid #bfdbfe;}
-.status-payment_submitted h3{color:#1d4ed8;}
-.status-payment_verified,.status-active{background:linear-gradient(135deg,var(--surf),#d1fae5);border:1.5px solid var(--bdr);}
-.status-payment_verified h3,.status-active h3{color:var(--teal);}
-.status-completed{background:linear-gradient(135deg,#eff6ff,#dbeafe);border:1.5px solid #bfdbfe;}
-.status-completed h3{color:#1d4ed8;}
-.status-certificate_sent{background:linear-gradient(135deg,var(--surf),#d1fae5);border:1.5px solid var(--bdr);}
-.status-certificate_sent h3{color:var(--teal);}
-/* GRID */
-.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:22px;}
-.stat-card{background:#fff;border-radius:14px;border:1.5px solid var(--bdr);padding:18px 20px;box-shadow:0 2px 10px rgba(26,92,70,.06);}
-.sc-ico{font-size:20px;margin-bottom:8px;}
-.sc-lbl{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:5px;}
-.sc-val{font-size:17px;font-weight:800;color:var(--ink);font-family:'Sora',sans-serif;}
-.sc-sub{font-size:11px;color:var(--mut);margin-top:2px;}
-/* PAYMENT SECTION */
-.pay-card{background:#fff;border-radius:16px;border:1.5px solid var(--bdr);overflow:hidden;margin-bottom:22px;box-shadow:0 2px 10px rgba(26,92,70,.06);}
-.pay-hdr{background:var(--teal2);padding:18px 22px;display:flex;align-items:center;justify-content:space-between;}
-.pay-hdr h3{font-family:'Sora',sans-serif;font-size:16px;font-weight:800;color:#fff;}
-.pay-hdr p{font-size:12px;color:rgba(255,255,255,.48);}
-.pay-badge{background:rgba(56,217,150,.18);border:1px solid rgba(56,217,150,.3);color:var(--teal3);font-size:11px;font-weight:700;padding:4px 12px;border-radius:20px;}
-.pay-body{padding:22px;}
-.pay-grid{display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:start;}
-.qr-box{text-align:center;}
-.qr-img{width:180px;height:180px;border-radius:12px;border:2px solid var(--bdr);padding:8px;background:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;}
-.qr-img img{width:100%;height:100%;object-fit:contain;}
-.qr-label{font-size:12px;font-weight:700;color:var(--ink);margin-bottom:3px;}
-.qr-upi{font-size:11px;color:var(--mut);}
-.qr-amount{font-family:'Sora',sans-serif;font-size:22px;font-weight:800;color:var(--teal);margin-top:8px;}
-.pay-form{}
-.pay-steps{display:flex;flex-direction:column;gap:12px;margin-bottom:18px;}
-.pay-step{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:var(--mut);}
-.pay-step-num{width:22px;height:22px;border-radius:50%;background:var(--teal);color:#fff;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
-.fl{display:block;font-size:12.5px;font-weight:700;color:var(--ink);margin-bottom:6px;}
-.fi{width:100%;padding:10px 13px;border:1.5px solid var(--bdr);border-radius:9px;font-size:14px;color:var(--ink);font-family:inherit;background:#fff;outline:none;transition:border-color .2s,box-shadow .2s;}
-.fi:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(26,92,70,.1);}
-.fi::placeholder{color:#b5c9c0;}
-.file-hint{font-size:11px;color:var(--mut);margin-top:3px;}
-.fg2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;}
-.fg1{margin-bottom:14px;}
-.pay-note{background:#fffbeb;border:1px solid #fde68a;border-radius:9px;padding:11px 14px;margin-bottom:16px;font-size:12.5px;color:#78350f;line-height:1.6;}
-.btn-pay{width:100%;padding:13px;border-radius:10px;background:var(--grad);color:#fff;border:none;font-size:14.5px;font-weight:700;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:8px;transition:opacity .2s;box-shadow:0 4px 20px rgba(26,92,70,.28);}
-.btn-pay:hover{opacity:.9;}
-.btn-pay:disabled{background:#9cb8af;cursor:not-allowed;}
-.btn-gateway{padding:12px 24px;border-radius:10px;border:none;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .25s;box-shadow:0 4px 16px rgba(0,0,0,.12);}
-.btn-gateway.razorpay{background:linear-gradient(135deg,#3395ff,#2563eb);color:#fff;}
-.btn-gateway.cashfree{background:linear-gradient(135deg,#7c3aed,#5b21b6);color:#fff;}
-.btn-gateway:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.18);}
-.btn-gateway:disabled{opacity:.6;cursor:not-allowed;transform:none;}
-.spin{display:none;width:17px;height:17px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;}
-/* Payment submitted state */
-.pay-submitted{background:var(--surf);border:1.5px solid var(--bdr);border-radius:12px;padding:20px;text-align:center;}
-.ps-ico{font-size:44px;margin-bottom:10px;}
-.ps-title{font-size:16px;font-weight:800;color:var(--teal);margin-bottom:6px;}
-.ps-sub{font-size:13px;color:var(--mut);line-height:1.6;margin-bottom:14px;}
-.utr-display{background:var(--teal2);color:#fff;display:inline-block;padding:8px 22px;border-radius:9px;font-family:'Sora',sans-serif;font-size:16px;letter-spacing:2px;margin-bottom:14px;}
-.btn-receipt{padding:9px 20px;background:var(--surf);color:var(--teal);border:1.5px solid var(--bdr);border-radius:9px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .2s;}
-.btn-receipt:hover{background:var(--teal);color:#fff;}
-/* DOMAIN CARD */
-.domain-card{background:#fff;border-radius:16px;border:1.5px solid var(--bdr);overflow:hidden;margin-bottom:22px;box-shadow:0 2px 10px rgba(26,92,70,.06);}
-.dc-hdr{background:var(--grad);padding:20px 22px;position:relative;overflow:hidden;}
-.dc-hdr::after{content:'';position:absolute;right:-20px;top:-20px;width:100px;height:100px;border-radius:50%;background:rgba(56,217,150,.08);}
-.dc-badge{display:inline-flex;align-items:center;gap:5px;background:rgba(56,217,150,.15);border:1px solid rgba(56,217,150,.28);color:var(--teal3);font-size:10.5px;font-weight:700;padding:4px 12px;border-radius:20px;margin-bottom:10px;position:relative;}
-.dc-hdr h2{font-family:'Sora',sans-serif;font-size:20px;font-weight:800;color:#fff;margin-bottom:4px;position:relative;}
-.dc-hdr p{font-size:12.5px;color:rgba(255,255,255,.5);position:relative;}
-.dc-body{padding:20px 22px;}
-/* PROGRESS */
-.prog-wrap{margin-bottom:18px;}
-.prog-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
-.prog-label{font-size:13px;font-weight:700;color:var(--ink);}
-.prog-pct{font-family:'Sora',sans-serif;font-size:16px;font-weight:800;color:var(--teal);}
-.prog-bar{height:10px;background:var(--surf);border-radius:6px;overflow:hidden;border:1px solid var(--bdr);}
-.prog-fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--teal3));border-radius:6px;transition:width 1.2s ease;}
-/* TASKS */
-.tasks-title{font-size:13px;font-weight:800;color:var(--ink);margin-bottom:12px;display:flex;align-items:center;gap:8px;}
-.task-list{display:flex;flex-direction:column;gap:9px;}
-.task{display:flex;align-items:center;gap:12px;padding:13px 16px;background:var(--surf);border-radius:11px;border:1.5px solid var(--bdr);transition:border-color .2s;}
-.task:hover{border-color:var(--teal);}
-.tck{width:22px;height:22px;border-radius:7px;border:2px solid var(--bdr);background:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
-.tck.done{background:var(--teal);border-color:var(--teal);color:#fff;font-size:12px;}
-.task-info{flex:1;}
-.task-nm{font-size:13.5px;font-weight:700;color:var(--ink);}
-.task-nm.done{text-decoration:line-through;color:var(--mut);}
-.task-desc{font-size:11.5px;color:var(--mut);margin-top:2px;}
-.task-badge{font-size:10.5px;font-weight:700;padding:3px 10px;border-radius:20px;}
-.tbdone{background:#d1fae5;color:#065f46;}
-.tbpend{background:#fff7ed;border:1px solid #fed7aa;color:#c2410c;}
-.tbnorm{background:var(--surf);border:1px solid var(--bdr);color:var(--mut);}
-/* CTA */
-.complete-cta{background:var(--grad);border-radius:14px;padding:20px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:18px;}
-.cta-txt h4{font-family:'Sora',sans-serif;font-size:16px;font-weight:800;color:#fff;margin-bottom:4px;}
-.cta-txt p{font-size:12.5px;color:rgba(255,255,255,.55);line-height:1.6;}
-.btn-cta{background:var(--teal3);color:var(--teal2);border:none;padding:11px 22px;border-radius:10px;font-size:14px;font-weight:800;cursor:pointer;font-family:inherit;white-space:nowrap;transition:opacity .2s;}
-.btn-cta:hover{opacity:.88;}
-/* cert ready */
-.cert-ready{background:linear-gradient(135deg,var(--surf),#d1fae5);border:1.5px solid var(--bdr);border-radius:14px;padding:22px;text-align:center;margin-top:18px;}
-.cert-ready h4{font-family:'Sora',sans-serif;font-size:17px;font-weight:800;color:var(--teal);margin-bottom:6px;}
-.cert-ready p{font-size:13px;color:var(--mut);margin-bottom:14px;}
-.btn-verify-cert{padding:10px 22px;background:var(--grad);color:#fff;border:none;border-radius:9px;font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit;}
-/* TIMELINE */
-.timeline-card{background:#fff;border-radius:14px;border:1.5px solid var(--bdr);padding:20px 22px;margin-bottom:22px;box-shadow:0 2px 10px rgba(26,92,70,.06);}
-.tl-title{font-size:14px;font-weight:800;color:var(--ink);margin-bottom:16px;}
-.tl-items{display:flex;flex-direction:column;gap:0;}
-.tl-item{display:flex;gap:14px;}
-.tl-dot-col{display:flex;flex-direction:column;align-items:center;}
-.tl-dot{width:12px;height:12px;border-radius:50%;background:var(--bdr);flex-shrink:0;margin-top:3px;transition:background .3s;}
-.tl-dot.done{background:var(--teal3);}
-.tl-dot.active{background:var(--teal);box-shadow:0 0 0 3px rgba(26,92,70,.15);}
-.tl-line{width:2px;flex:1;background:var(--bdr);margin:3px 0;}
-.tl-content{padding-bottom:18px;flex:1;}
-.tl-nm{font-size:13.5px;font-weight:700;color:var(--ink);}
-.tl-sub{font-size:11.5px;color:var(--mut);margin-top:2px;}
-/* PROFILE CARD */
-.profile-card{background:#fff;border-radius:14px;border:1.5px solid var(--bdr);padding:20px 22px;margin-bottom:22px;box-shadow:0 2px 10px rgba(26,92,70,.06);}
-.profile-card h4{font-size:14px;font-weight:800;color:var(--ink);margin-bottom:14px;}
-.profile-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--surf);font-size:13.5px;}
-.profile-row:last-child{border-bottom:none;}
+:root{
+  --bg:#f4f7f5;
+  --bg2:#0a1b15;
+  --surface:#ffffff;
+  --accent:#1a5c46;
+  --accent2:#38d996;
+  --accent3:#0b2e22;
+  --ink:#0b1f18;
+  --mut:#5a7a6e;
+  --line:#dce8e1;
+  --soft:#f0faf6;
+  --danger:#e11d48;
+  --warn:#f59e0b;
+  --info:#3b82f6;
+  --grad:linear-gradient(135deg,#1a5c46,#0b2e22);
+  --grad2:linear-gradient(135deg,#38d996,#1a5c46);
+}
+html,body{min-height:100%;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--ink);}
+
+/* Top bar */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(18px);border-bottom:1px solid var(--line);height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;}
+.brand{display:flex;align-items:center;gap:10px;}
+.brand-ic{width:34px;height:34px;border-radius:10px;background:var(--grad);color:#38d996;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;}
+.brand-name{font-family:'Sora',sans-serif;font-weight:800;font-size:17px;color:var(--accent3);letter-spacing:-.3px;}
+.brand-name span{color:var(--accent);}
+.brand-sub{font-size:10px;color:var(--mut);letter-spacing:.14em;text-transform:uppercase;}
+.top-right{display:flex;align-items:center;gap:12px;}
+.cert-chip{background:var(--accent3);color:var(--accent2);padding:7px 13px;border-radius:8px;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12.5px;letter-spacing:1px;}
+.btn-ghost{display:inline-flex;align-items:center;gap:6px;background:var(--soft);color:var(--accent);border:1px solid var(--line);padding:8px 14px;border-radius:9px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .2s;}
+.btn-ghost:hover{background:var(--accent);color:#fff;border-color:var(--accent);}
+.btn-logout{display:inline-flex;align-items:center;gap:6px;background:#fff0f0;color:var(--danger);border:1px solid #ffd5d5;padding:8px 14px;border-radius:9px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .2s;}
+.btn-logout:hover{background:var(--danger);color:#fff;border-color:var(--danger);}
+
+/* Layout */
+.wrap{max-width:1180px;margin:0 auto;padding:28px;display:grid;grid-template-columns:240px 1fr;gap:28px;align-items:flex-start;}
+@media (max-width:920px){.wrap{grid-template-columns:1fr;padding:20px;}.sidebar{position:relative !important;top:0 !important;}}
+
+/* Sidebar */
+.sidebar{position:sticky;top:88px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px 14px;}
+.sb-profile{padding:12px 6px 16px;border-bottom:1px solid var(--line);margin-bottom:12px;}
+.sb-avatar{width:44px;height:44px;border-radius:50%;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;margin-bottom:8px;}
+.sb-name{font-weight:800;color:var(--ink);font-size:14.5px;line-height:1.3;}
+.sb-email{font-size:11.5px;color:var(--mut);margin-top:2px;overflow:hidden;text-overflow:ellipsis;}
+.sb-nav{display:flex;flex-direction:column;gap:2px;}
+.sb-link{text-align:left;background:none;border:none;padding:10px 12px;font-size:13.5px;font-weight:600;color:var(--ink);border-radius:9px;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:10px;transition:all .15s;width:100%;}
+.sb-link:hover{background:var(--soft);color:var(--accent);}
+.sb-link .sb-ico{width:18px;text-align:center;font-size:14px;}
+.sb-badge{margin-left:auto;background:var(--danger);color:#fff;font-size:10px;font-weight:800;width:18px;height:18px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;}
+
+/* Cards */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px 26px;margin-bottom:20px;}
+.card h2{font-family:'Sora',sans-serif;font-size:20px;font-weight:800;color:var(--ink);letter-spacing:-.3px;}
+.card h3{font-size:14.5px;font-weight:800;color:var(--ink);}
+.muted{color:var(--mut);font-size:13.5px;line-height:1.65;}
+
+/* Status banner */
+.status-banner{display:flex;gap:16px;align-items:flex-start;padding:22px 26px;background:linear-gradient(135deg,#0b2e22,#143a2c);color:#fff;border-radius:18px;margin-bottom:20px;position:relative;overflow:hidden;}
+.status-banner::after{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(56,217,150,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(56,217,150,.05) 1px,transparent 1px);background-size:32px 32px;pointer-events:none;}
+.sb-icon{position:relative;flex:0 0 52px;height:52px;border-radius:12px;background:rgba(56,217,150,.15);border:1px solid rgba(56,217,150,.3);color:var(--accent2);display:flex;align-items:center;justify-content:center;font-size:22px;}
+.sb-text{position:relative;flex:1;}
+.sb-text h3{font-size:18px;font-weight:800;color:#fff;letter-spacing:-.2px;}
+.sb-text p{font-size:13.5px;color:rgba(255,255,255,.65);margin-top:4px;line-height:1.6;}
+
+/* Stats grid */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px;}
+@media (max-width:640px){.stats{grid-template-columns:1fr;}}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 18px;display:flex;flex-direction:column;gap:6px;}
+.stat .ico{font-size:18px;width:34px;height:34px;border-radius:9px;background:var(--soft);color:var(--accent);display:flex;align-items:center;justify-content:center;}
+.stat .lbl{font-size:11.5px;color:var(--mut);letter-spacing:.06em;text-transform:uppercase;font-weight:700;margin-top:6px;}
+.stat .val{font-size:15px;font-weight:800;color:var(--ink);line-height:1.3;}
+.stat .sub{font-size:12px;color:var(--mut);}
+
+/* Payment */
+.pay-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:14px;}
+@media (max-width:760px){.pay-grid{grid-template-columns:1fr;}}
+.qr-wrap{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center;}
+.qr-wrap img{width:100%;max-width:230px;border-radius:10px;}
+.qr-name{font-weight:800;color:var(--accent3);margin-top:10px;font-size:14px;}
+.qr-upi{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--accent);background:#fff;display:inline-block;padding:4px 10px;border-radius:6px;margin-top:6px;}
+.qr-amount{font-family:'Sora',sans-serif;font-size:26px;font-weight:800;color:var(--accent3);margin-top:8px;}
+
+.pay-steps{display:flex;flex-direction:column;gap:8px;margin-bottom:14px;}
+.pay-step{display:flex;gap:10px;font-size:13px;color:var(--ink);align-items:flex-start;}
+.pay-step-num{flex:0 0 22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;}
+.pay-form .fg{margin-bottom:14px;}
+.pay-form label{display:block;font-size:12px;font-weight:700;color:var(--ink);margin-bottom:6px;}
+.pay-form .fi{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:9px;font-size:13.5px;background:#fff;font-family:inherit;transition:all .2s;}
+.pay-form .fi:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(26,92,70,.1);}
+.btn-pay{width:100%;background:var(--grad);color:#fff;border:none;padding:14px;border-radius:11px;font-size:14.5px;font-weight:800;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 8px 22px rgba(26,92,70,.25);transition:all .2s;}
+.btn-pay:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 12px 28px rgba(26,92,70,.35);}
+.btn-pay:disabled{opacity:.6;cursor:not-allowed;}
+.btn-gateway{padding:12px 18px;border-radius:10px;font-size:13.5px;font-weight:800;cursor:pointer;font-family:inherit;border:none;color:#fff;margin-right:8px;}
+.btn-gateway.razorpay{background:#3b82f6;}
+.btn-gateway.cashfree{background:#7c3aed;}
+
+.spin{display:none;width:14px;height:14px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:rot .7s linear infinite;}
+@keyframes rot{to{transform:rotate(360deg);}}
+
+/* Tasks */
+.task-list{margin-top:14px;display:flex;flex-direction:column;gap:8px;}
+.task{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;background:var(--soft);border:1px solid var(--line);border-radius:10px;transition:all .2s;}
+.task.done{opacity:.7;background:#e8f5ee;}
+.task-check{flex:0 0 22px;height:22px;border-radius:50%;border:2px solid var(--mut);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;}
+.task.done .task-check{background:var(--accent);border-color:var(--accent);}
+.task-title{font-size:13.5px;font-weight:700;color:var(--ink);}
+.task-desc{font-size:12px;color:var(--mut);margin-top:2px;}
+
+.prog-bar{height:8px;background:var(--soft);border-radius:6px;overflow:hidden;margin:14px 0;border:1px solid var(--line);}
+.prog-fill{height:100%;background:var(--grad2);transition:width .6s ease-out;}
+.prog-row{display:flex;justify-content:space-between;align-items:center;}
+.prog-lbl{font-size:13px;color:var(--mut);}
+.prog-pct{font-family:'Sora',sans-serif;font-weight:800;color:var(--accent3);font-size:18px;}
+
+.cta-row{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;}
+.btn-cta{background:var(--grad);color:#fff;border:none;padding:12px 22px;border-radius:10px;font-size:14px;font-weight:800;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:8px;box-shadow:0 8px 22px rgba(26,92,70,.22);}
+.btn-cta:hover{transform:translateY(-1px);}
+.btn-cta.li{background:#0a66c2;box-shadow:0 8px 22px rgba(10,102,194,.22);}
+.btn-cta.outline{background:#fff;color:var(--accent3);border:1.5px solid var(--line);box-shadow:none;}
+.btn-cta.outline:hover{border-color:var(--accent);color:var(--accent);}
+
+/* Modal */
+.modal{position:fixed;inset:0;background:rgba(11,32,24,.55);backdrop-filter:blur(10px);z-index:9999;display:none;align-items:center;justify-content:center;padding:20px;}
+.modal.show{display:flex;animation:fadeIn .2s ease-out;}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+.modal-card{background:#fff;border-radius:18px;max-width:440px;width:100%;overflow:hidden;animation:scaleIn .3s ease-out;}
+@keyframes scaleIn{from{opacity:0;transform:scale(.94);}to{opacity:1;transform:scale(1);}}
+.modal-head{padding:22px 26px;border-bottom:1px solid var(--line);}
+.modal-head h3{font-family:'Sora',sans-serif;font-size:19px;font-weight:800;color:var(--ink);}
+.modal-head p{font-size:13px;color:var(--mut);margin-top:4px;line-height:1.55;}
+.modal-body{padding:22px 26px;}
+.modal-foot{padding:0 26px 24px;display:flex;gap:10px;}
+.modal-foot button{flex:1;padding:11px;border-radius:9px;font-size:13.5px;font-weight:800;cursor:pointer;font-family:inherit;}
+.btn-cancel{background:var(--soft);color:var(--mut);border:1px solid var(--line);}
+.btn-confirm{background:var(--grad);color:#fff;border:none;}
+
+/* Toast */
+.toast{position:fixed;top:80px;right:24px;background:var(--accent3);color:#fff;padding:13px 20px;border-radius:11px;font-size:13.5px;font-weight:600;box-shadow:0 12px 32px rgba(0,0,0,.18);transform:translateX(120%);transition:transform .3s;z-index:10000;max-width:340px;}
+.toast.show{transform:translateX(0);}
+.toast.err{background:var(--danger);}
+
+/* Loading */
+.loading{text-align:center;padding:80px 20px;color:var(--mut);font-size:14px;}
+.loading::before{content:'';display:block;width:42px;height:42px;border:3px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:rot .8s linear infinite;margin:0 auto 16px;}
+
+/* Helper */
+.profile-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px;}
+.profile-row:last-child{border:none;}
 .profile-row .lbl{color:var(--mut);}
 .profile-row .val{font-weight:700;color:var(--ink);}
-/* TOAST */
-.toast{position:fixed;bottom:24px;right:24px;background:var(--teal2);color:#fff;padding:13px 20px;border-radius:12px;font-size:14px;box-shadow:0 8px 32px rgba(0,0,0,.2);transform:translateY(100px);opacity:0;transition:all .4s;z-index:999;max-width:340px;border:1px solid rgba(56,217,150,.18);}
-.toast.show{transform:translateY(0);opacity:1;}
-.toast.err{background:#7f1d1d;}
-/* MODAL */
-.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;display:none;align-items:center;justify-content:center;padding:20px;}
-.modal-overlay.show{display:flex;}
-.modal{background:#fff;border-radius:16px;padding:28px;max-width:440px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.25);}
-.modal h3{font-family:'Sora',sans-serif;font-size:18px;font-weight:800;color:var(--ink);margin-bottom:8px;}
-.modal p{font-size:13.5px;color:var(--mut);margin-bottom:18px;line-height:1.65;}
-.modal-btns{display:flex;gap:10px;}
-.btn-modal-confirm{flex:1;padding:11px;background:var(--grad);color:#fff;border:none;border-radius:9px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;}
-.btn-modal-cancel{flex:1;padding:11px;background:var(--surf);color:var(--teal);border:1.5px solid var(--bdr);border-radius:9px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;}
-@media(max-width:900px){.sb{display:none;}.main{margin-left:0;}.pay-grid{grid-template-columns:1fr;}.grid-3{grid-template-columns:1fr 1fr;}.content{padding:16px;}}
+
+.badge{display:inline-block;padding:4px 11px;border-radius:20px;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;}
+.badge.warn{background:#fef3c7;color:#92400e;}
+.badge.info{background:#dbeafe;color:#1e40af;}
+.badge.ok{background:#d1fae5;color:#065f46;}
+.badge.danger{background:#fee2e2;color:#991b1b;}
+
+.tl-items{display:flex;flex-direction:column;gap:14px;margin-top:14px;}
+.tl-item{display:flex;gap:14px;}
+.tl-dot{flex:0 0 12px;width:12px;height:12px;border-radius:50%;border:2px solid var(--line);background:#fff;margin-top:4px;}
+.tl-item.done .tl-dot{background:var(--accent);border-color:var(--accent);}
+.tl-text{flex:1;font-size:13.5px;color:var(--ink);}
+.tl-text .when{font-size:12px;color:var(--mut);}
 </style>
 </head>
 <body>
-
-<!-- SIDEBAR -->
-<div class="sb">
-  <div class="sb-logo">
-    <div class="sb-logo-ic">🎓</div>
-    <div><div class="sb-logo-nm">CertifyPro</div><span class="sb-logo-sub">Student Portal</span></div>
-  </div>
-  <div class="sb-user">
-    <div class="sb-av">👤</div>
-    <div class="sb-nm" id="sb-name">Loading...</div>
-    <div class="sb-em" id="sb-email">—</div>
-  </div>
-  <div class="sb-nav">
-    <div class="sb-sec">Navigation</div>
-    <button class="sb-link active"><span class="sb-ico">🏠</span> Dashboard</button>
-    <button class="sb-link" onclick="scrollTo('#payment-section')"><span class="sb-ico">💳</span> Payment <span class="sb-badge" id="pay-alert" style="display:none;">!</span></button>
-    <button class="sb-link" onclick="scrollTo('#domain-section')"><span class="sb-ico">📋</span> My Internship</button>
-    <button class="sb-link" onclick="scrollTo('#timeline-section')"><span class="sb-ico">📅</span> Timeline</button>
-    <div class="sb-sec">Account</div>
-    <button class="sb-link" onclick="showChangePassword()"><span class="sb-ico">🔐</span> Change Password</button>
-    <button class="sb-link" onclick="window.open('/verify?id='+certId)"><span class="sb-ico">🔍</span> Verify Certificate</button>
-    <button class="sb-link" onclick="location.href='/'"><span class="sb-ico">🌐</span> Main Website</button>
-  </div>
-  <div class="sb-bottom">
-    <button class="btn-logout" onclick="logout()">🚪 Logout</button>
-  </div>
-</div>
-
-<!-- MAIN -->
-<div class="main">
-  <div class="topbar">
-    <div class="topbar-left">
-      <h1 id="topbar-title">My Dashboard</h1>
-      <p id="topbar-sub">CertifyPro Student Portal</p>
-    </div>
-    <div class="topbar-right">
-      <span class="cert-chip" id="cert-chip">Loading...</span>
-      <button class="btn-sm outline" onclick="refreshDashboard()">↻ Refresh</button>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-ic">aR</div>
+    <div>
+      <div class="brand-name">av<span>Ro</span>N <span class="brand-sub">Technologies</span></div>
     </div>
   </div>
+  <div class="top-right">
+    <span class="cert-chip" id="cert-chip" data-testid="cert-id-chip">Loading…</span>
+    <button data-testid="refresh-btn" class="btn-ghost" onclick="loadDashboard()">↻ Refresh</button>
+    <button data-testid="logout-btn" class="btn-logout" onclick="logout()">🚪 Logout</button>
+  </div>
+</header>
 
-  <div class="content">
-    <!-- Loading -->
-    <div class="loading" id="loadingScreen">
-      <div class="loader"></div>
-      <p style="color:var(--mut);font-size:14px;">Loading your dashboard...</p>
+<div class="wrap">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sb-profile">
+      <div class="sb-avatar" id="sb-avatar">—</div>
+      <div class="sb-name" id="sb-name">Loading...</div>
+      <div class="sb-email" id="sb-email">—</div>
     </div>
+    <div class="sb-nav">
+      <button class="sb-link" onclick="scrollToSec('status')"><span class="sb-ico">📊</span> Overview</button>
+      <button class="sb-link" onclick="scrollToSec('payment')"><span class="sb-ico">💳</span> Payment<span class="sb-badge" id="pay-alert" style="display:none;">!</span></button>
+      <button class="sb-link" onclick="scrollToSec('tasks')"><span class="sb-ico">📋</span> My Tasks</button>
+      <button class="sb-link" onclick="scrollToSec('cert')"><span class="sb-ico">🎓</span> Certificate</button>
+      <button class="sb-link" onclick="scrollToSec('profile')"><span class="sb-ico">👤</span> Profile</button>
+      <button data-testid="change-pw-btn" class="sb-link" onclick="openModal('pwModal')"><span class="sb-ico">🔐</span> Change Password</button>
+      <button class="sb-link" onclick="location.href='/'"><span class="sb-ico">🌐</span> Main Site</button>
+    </div>
+  </aside>
 
-    <!-- Dashboard -->
+  <!-- Main -->
+  <main>
+    <div id="loadingScreen" class="loading">Loading your dashboard…</div>
+
     <div id="dashContent" style="display:none;">
 
-      <!-- Status Banner -->
-      <div class="status-banner" id="statusBanner">
+      <!-- STATUS BANNER -->
+      <div class="status-banner" id="status">
         <div class="sb-icon" id="statusIcon">⏳</div>
-        <div class="sb-info">
-          <h3 id="statusTitle">—</h3>
+        <div class="sb-text">
+          <h3 id="statusTitle" data-testid="status-title">—</h3>
           <p id="statusDesc">—</p>
         </div>
       </div>
 
-      <!-- Stats -->
-      <div class="grid-3">
-        <div class="stat-card"><div class="sc-ico">📚</div><div class="sc-lbl">Domain</div><div class="sc-val" id="sc-domain" style="font-size:14px;">—</div></div>
-        <div class="stat-card"><div class="sc-ico">⏱</div><div class="sc-lbl">Duration</div><div class="sc-val" id="sc-duration">—</div></div>
-        <div class="stat-card"><div class="sc-ico">📅</div><div class="sc-lbl">Period</div><div class="sc-val" id="sc-period" style="font-size:13px;">—</div><div class="sc-sub" id="sc-college">—</div></div>
+      <!-- STATS -->
+      <div class="stats">
+        <div class="stat"><div class="ico">📚</div><div class="lbl">Domain</div><div class="val" id="sc-domain">—</div></div>
+        <div class="stat"><div class="ico">⏱</div><div class="lbl">Duration</div><div class="val" id="sc-duration">—</div></div>
+        <div class="stat"><div class="ico">📅</div><div class="lbl">Period</div><div class="val" id="sc-period">—</div><div class="sub" id="sc-college">—</div></div>
       </div>
 
-      <!-- PAYMENT SECTION -->
-      <div class="pay-card" id="payment-section">
-        <div class="pay-hdr">
+      <!-- PAYMENT -->
+      <section class="card" id="payment">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;">
           <div>
-            <h3>💳 Payment</h3>
-            <p>Pay via UPI to activate your internship</p>
+            <h2>💳 Payment</h2>
+            <p class="muted" style="margin-top:4px;">Complete UPI payment to activate your internship.</p>
           </div>
-          <span class="pay-badge" id="pay-status-badge">Pending</span>
+          <span class="badge warn" id="pay-status-badge">Pending</span>
         </div>
-        <div class="pay-body" id="pay-body">
 
-          <!-- Payment Form (shown when status = payment_pending) -->
-          <div id="pay-form-section">
-            <!-- Instant gateway payment -->
-            <div id="gateway-section" style="display:none;margin-bottom:20px;">
-              <div style="text-align:center;margin-bottom:14px;">
-                <div style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin-bottom:10px;">⚡ Instant Activation — No Admin Wait</div>
-                <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
-                  <button class="btn-gateway razorpay" id="btn-razorpay" onclick="payWithRazorpay()" style="display:none;">💳 Pay with Razorpay</button>
-                  <button class="btn-gateway cashfree" id="btn-cashfree" onclick="payWithCashfree()" style="display:none;">💳 Pay with Cashfree</button>
-                </div>
+        <!-- form -->
+        <div id="payForm" style="display:none;">
+          <div id="gatewayBtns" style="display:none;margin-top:16px;">
+            <h3 style="margin-bottom:8px;">Pay online (instant)</h3>
+            <button data-testid="razorpay-btn" class="btn-gateway razorpay" id="btn-razorpay" onclick="payWithRazorpay()" style="display:none;">💳 Pay with Razorpay</button>
+            <button data-testid="cashfree-btn" class="btn-gateway cashfree" id="btn-cashfree" onclick="payWithCashfree()" style="display:none;">💳 Pay with Cashfree</button>
+            <p class="muted" style="margin-top:8px;font-size:12px;">— or pay manually with UPI below —</p>
+          </div>
+
+          <div class="pay-grid" style="margin-top:18px;">
+            <div class="qr-wrap">
+              <div id="qrContainer"><div class="loading" style="padding:30px 0;">Loading QR…</div></div>
+              <div class="qr-name" id="upiName">avRoN Technologies</div>
+              <div class="qr-upi" id="upiId">—</div>
+              <div class="qr-amount" id="upiAmount">₹199</div>
+              <div class="muted" style="margin-top:6px;font-size:11.5px;">Scan with GPay / PhonePe / Paytm</div>
+            </div>
+
+            <div class="pay-form">
+              <div class="pay-steps">
+                <div class="pay-step"><div class="pay-step-num">1</div><span>Scan the QR or pay to <strong id="payTo">avRoN Technologies</strong></span></div>
+                <div class="pay-step"><div class="pay-step-num">2</div><span>Pay exactly <strong id="payAmount">₹199</strong></span></div>
+                <div class="pay-step"><div class="pay-step-num">3</div><span>Copy the UTR number from your bank app</span></div>
+                <div class="pay-step"><div class="pay-step-num">4</div><span>Paste it below + screenshot, then submit</span></div>
               </div>
-              <div style="display:flex;align-items:center;gap:12px;margin:16px 0;color:var(--mut);font-size:12px;">
-                <div style="flex:1;height:1px;background:var(--bdr);"></div><span>OR pay via UPI manually</span><div style="flex:1;height:1px;background:var(--bdr);"></div>
+
+              <div class="fg">
+                <label>UTR Number <span style="color:var(--danger)">*</span></label>
+                <input data-testid="utr-input" type="text" class="fi" id="utrInput" placeholder="e.g. 407812345678" style="text-transform:uppercase;">
               </div>
-            </div>
-            <div class="pay-grid">
-              <div class="qr-box">
-                <div class="qr-img" id="qr-container">
-                  <div style="text-align:center;color:var(--mut);font-size:12px;">Loading QR...</div>
-                </div>
-                <div class="qr-label" id="upi-name">CertifyPro</div>
-                <div class="qr-upi" id="upi-id">Loading...</div>
-                <div class="qr-amount" id="upi-amount">₹199</div>
+              <div class="fg">
+                <label>Screenshot (optional)</label>
+                <input data-testid="paymentscreenshot-input" type="file" class="fi" id="payScreenshot" accept="image/*">
               </div>
-              <div class="pay-form">
-                <div class="pay-steps">
-                  <div class="pay-step"><div class="pay-step-num">1</div><span>Open any UPI app (GPay, PhonePe, Paytm, BHIM)</span></div>
-                  <div class="pay-step"><div class="pay-step-num">2</div><span>Scan the QR code or send to UPI ID shown</span></div>
-                  <div class="pay-step"><div class="pay-step-num">3</div><span>Enter amount <strong id="step-amount">₹199</strong> and complete payment</span></div>
-                  <div class="pay-step"><div class="pay-step-num">4</div><span>Copy the UTR/Transaction ID from the success screen</span></div>
-                  <div class="pay-step"><div class="pay-step-num">5</div><span>Paste UTR below, upload screenshot and submit</span></div>
-                </div>
-                <div class="fg2">
-                  <div>
-                    <label class="fl">UTR Number <span style="color:#e11d48;">*</span></label>
-                    <input type="text" class="fi" id="utr-input" placeholder="e.g. 407812345678" style="text-transform:uppercase;">
-                    <div style="font-size:11px;color:var(--mut);margin-top:3px;">12-digit transaction reference</div>
-                  </div>
-                  <div>
-                    <label class="fl">Payment Screenshot <span style="color:#e11d48;">*</span></label>
-                    <input type="file" class="fi" id="pay-screenshot" accept="image/*">
-                    <div class="file-hint">Max 5MB · JPG/PNG</div>
-                  </div>
-                </div>
-                <div class="fg1">
-                  <label class="fl">Notes (optional)</label>
-                  <input type="text" class="fi" id="pay-notes" placeholder="Any additional info...">
-                </div>
-                <div class="pay-note">ℹ️ After submission, admin will verify your payment (usually within 2-4 hours) and activate your internship. You'll receive an email confirmation.</div>
-                <button class="btn-pay" id="pay-btn" onclick="submitPayment()">
-                  <span id="pay-btn-txt">💳 Submit Payment Details</span>
-                  <div class="spin" id="pay-spin"></div>
-                </button>
+              <div class="fg">
+                <label>Notes (optional)</label>
+                <input type="text" class="fi" id="payNotes" placeholder="Anything to share…">
               </div>
+              <button data-testid="submit-payment-btn" class="btn-pay" id="payBtn" onclick="submitPayment()">
+                <span id="payBtnTxt">Submit Payment</span>
+                <div class="spin" id="paySpin"></div>
+              </button>
             </div>
-          </div>
-
-          <!-- Payment submitted state -->
-          <div id="pay-submitted-section" style="display:none;">
-            <div class="pay-submitted">
-              <div class="ps-ico">⏳</div>
-              <div class="ps-title">Payment Submitted – Awaiting Verification</div>
-              <div class="ps-sub">Your payment details have been submitted. Admin will verify the UTR number and activate your internship within 2-4 hours.</div>
-              <div class="utr-display" id="submitted-utr">—</div>
-              <br>
-              <button class="btn-receipt" onclick="downloadReceipt()">📥 Download Receipt</button>
-            </div>
-          </div>
-
-          <!-- Payment verified state -->
-          <div id="pay-verified-section" style="display:none;">
-            <div class="pay-submitted" style="background:linear-gradient(135deg,var(--surf),#d1fae5);border-color:var(--bdr);">
-              <div class="ps-ico">✅</div>
-              <div class="ps-title" style="color:var(--teal);">Payment Verified!</div>
-              <div class="ps-sub">Your payment has been verified. Your internship is now active!</div>
-              <div class="utr-display" id="verified-utr">—</div>
-              <br>
-              <button class="btn-receipt" onclick="downloadReceipt()">📥 Download Receipt</button>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- DOMAIN / TASKS CARD -->
-      <div class="domain-card" id="domain-section">
-        <div class="dc-hdr">
-          <div class="dc-badge">🎓 Your Internship</div>
-          <h2 id="domain-title">—</h2>
-          <p>Complete all tasks to receive your QR-verified certificate</p>
-        </div>
-        <div class="dc-body">
-          <div class="prog-wrap">
-            <div class="prog-top">
-              <span class="prog-label">Overall Progress</span>
-              <span class="prog-pct" id="prog-pct">0%</span>
-            </div>
-            <div class="prog-bar"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
-          </div>
-          <div class="tasks-title">📋 Internship Tasks</div>
-          <div class="task-list" id="task-list">
-            <!-- Tasks rendered by JS -->
-          </div>
-          <div id="complete-cta" class="complete-cta" style="display:none;">
-            <div class="cta-txt">
-              <h4>Ready to Complete?</h4>
-              <p>Click to mark your internship as complete and request your certificate from admin.</p>
-            </div>
-            <button class="btn-cta" onclick="markComplete()">✅ Mark Complete</button>
-          </div>
-          <div id="cert-ready" class="cert-ready" style="display:none;">
-            <div style="font-size:48px;margin-bottom:8px;">🎉</div>
-            <h4>Certificate is on its way!</h4>
-            <p>You've completed the internship. Admin will issue your QR-verified certificate shortly.</p>
-            <button class="btn-verify-cert" onclick="window.open('/verify?id='+certId)">🔍 Verify My Certificate</button>
-          </div>
-          <div id="cert-sent" class="cert-ready" style="display:none;">
-            <div style="font-size:48px;margin-bottom:8px;">🏆</div>
-            <h4>Certificate Sent to Your Email!</h4>
-            <p>Download your QR-verified PDF from your inbox and share it on LinkedIn.</p>
-            <button class="btn-verify-cert" onclick="window.open('/verify?id='+certId)">🔍 Verify My Certificate</button>
           </div>
         </div>
-      </div>
 
-      <!-- TIMELINE -->
-      <div class="timeline-card" id="timeline-section">
-        <div class="tl-title">📅 Internship Timeline</div>
-        <div class="tl-items" id="timeline"></div>
-      </div>
+        <!-- already submitted / active -->
+        <div id="payReceived" style="display:none;margin-top:14px;">
+          <div style="background:linear-gradient(135deg,#d1fae5,#a7f3d0);border:1px solid #6ee7b7;border-radius:14px;padding:18px;">
+            <h3 style="color:#065f46;">✓ Payment received</h3>
+            <p class="muted" style="margin-top:6px;color:#047857;">Your payment is being reviewed. Your certificate will be issued once your tasks are complete.</p>
+            <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:14px;font-size:13px;">
+              <span style="color:#065f46;">UTR: <strong id="paidUtr" style="font-family:monospace;">—</strong></span>
+              <span style="color:#065f46;">Amount: <strong id="paidAmt">—</strong></span>
+            </div>
+            <button data-testid="receipt-btn" class="btn-cta outline" style="margin-top:14px;" onclick="downloadReceipt()">📥 Download Receipt</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TASKS -->
+      <section class="card" id="tasks">
+        <h2 id="domainTitle">Your internship</h2>
+        <p class="muted" style="margin-top:4px;">Complete each task to unlock your certificate.</p>
+
+        <div class="prog-row" style="margin-top:18px;">
+          <div class="prog-lbl">Progress</div>
+          <div class="prog-pct" id="progPct">0%</div>
+        </div>
+        <div class="prog-bar"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+
+        <div class="task-list" id="taskList"></div>
+
+        <div class="cta-row" id="markCompleteCta" style="display:none;">
+          <button data-testid="mark-complete-btn" class="btn-cta" onclick="markComplete()">✅ Mark internship complete</button>
+        </div>
+      </section>
+
+      <!-- CERTIFICATE -->
+      <section class="card" id="cert" style="display:none;">
+        <h2>🎓 Your certificate is ready</h2>
+        <p class="muted" style="margin-top:4px;">Your QR-verifiable certificate has been generated. Download it, share on LinkedIn, or verify it online.</p>
+        <div class="cta-row">
+          <button data-testid="download-cert-btn" class="btn-cta" onclick="downloadCertificate()">📥 Download Certificate</button>
+          <button data-testid="linkedin-share-btn" class="btn-cta li" onclick="shareOnLinkedIn()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+            Share on LinkedIn
+          </button>
+          <button data-testid="verify-cert-btn" class="btn-cta outline" onclick="verifyMyCert()">🔍 Verify Online</button>
+        </div>
+      </section>
 
       <!-- PROFILE -->
-      <div class="profile-card">
-        <h4>👤 My Profile</h4>
-        <div class="profile-row"><span class="lbl">Full Name</span><span class="val" id="pr-name">—</span></div>
-        <div class="profile-row"><span class="lbl">Email</span><span class="val" id="pr-email">—</span></div>
-        <div class="profile-row"><span class="lbl">Mobile</span><span class="val" id="pr-mobile">—</span></div>
-        <div class="profile-row"><span class="lbl">College</span><span class="val" id="pr-college">—</span></div>
-        <div class="profile-row"><span class="lbl">Course</span><span class="val" id="pr-course">—</span></div>
-        <div class="profile-row"><span class="lbl">Certificate ID</span><span class="val" id="pr-certid" style="font-family:monospace;">—</span></div>
-      </div>
+      <section class="card" id="profile">
+        <h2>👤 Profile</h2>
+        <div style="margin-top:10px;">
+          <div class="profile-row"><span class="lbl">Full Name</span><span class="val" id="pr-name">—</span></div>
+          <div class="profile-row"><span class="lbl">Email</span><span class="val" id="pr-email">—</span></div>
+          <div class="profile-row"><span class="lbl">Mobile</span><span class="val" id="pr-mobile">—</span></div>
+          <div class="profile-row"><span class="lbl">College</span><span class="val" id="pr-college">—</span></div>
+          <div class="profile-row"><span class="lbl">Course</span><span class="val" id="pr-course">—</span></div>
+          <div class="profile-row"><span class="lbl">Certificate ID</span><span class="val" id="pr-certid" style="font-family:monospace;">—</span></div>
+        </div>
+      </section>
 
-    </div><!-- /dashContent -->
+      <!-- TIMELINE -->
+      <section class="card">
+        <h2>📅 Timeline</h2>
+        <div class="tl-items" id="timeline"></div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<!-- PAYMENT REVIEW POPUP -->
+<div class="modal" id="payReviewModal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3>✓ Payment received!</h3>
+      <p>Your internship is now active. We are reviewing your payment in the background — your certificate will be issued shortly once your tasks are complete.</p>
+    </div>
+    <div class="modal-body">
+      <div style="background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:13px;color:var(--ink);line-height:1.7;">
+        <strong>What's next:</strong>
+        <div style="margin-top:8px;">1. Complete your internship tasks.</div>
+        <div>2. Hit <em>Mark internship complete</em> when done.</div>
+        <div>3. Receive your QR-verified certificate via email.</div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button data-testid="payreview-close" class="btn-confirm" onclick="closeModal('payReviewModal')">Got it ✓</button>
+    </div>
+  </div>
+</div>
+
+<!-- MARK COMPLETE CONFIRM -->
+<div class="modal" id="completeModal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3>Mark internship as complete?</h3>
+      <p>This will issue your certificate. You'll receive it on email and it will appear here too. This action cannot be undone.</p>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-cancel" onclick="closeModal('completeModal')">Cancel</button>
+      <button data-testid="confirm-complete-btn" class="btn-confirm" onclick="confirmMarkComplete()">Yes, issue my certificate</button>
+    </div>
   </div>
 </div>
 
 <!-- CHANGE PASSWORD MODAL -->
-<div class="modal-overlay" id="pwModal">
-  <div class="modal">
-    <h3>🔐 Change Password</h3>
-    <p>Enter your current password and choose a new one.</p>
-    <div style="margin-bottom:12px;">
-      <label class="fl">Current Password</label>
-      <input type="password" class="fi" id="cur-pw" placeholder="Current password">
+<div class="modal" id="pwModal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3>Change password</h3>
+      <p>Set a new password for your account.</p>
     </div>
-    <div style="margin-bottom:12px;">
-      <label class="fl">New Password</label>
-      <input type="password" class="fi" id="new-pw" placeholder="Min 6 characters">
+    <div class="modal-body">
+      <div class="pay-form">
+        <div class="fg"><label>Current password</label><input data-testid="cur-pw-input" type="password" class="fi" id="curPw" placeholder="Current password"></div>
+        <div class="fg"><label>New password</label><input data-testid="new-pw-input" type="password" class="fi" id="newPw" placeholder="Min 6 characters"></div>
+        <div class="fg"><label>Confirm new password</label><input data-testid="confirm-pw-input" type="password" class="fi" id="confPw" placeholder="Repeat new password"></div>
+        <div id="pwModalErr" style="display:none;font-size:12.5px;color:var(--danger);padding:8px 12px;background:#fff0f0;border-radius:7px;border-left:3px solid var(--danger);margin-bottom:6px;"></div>
+      </div>
     </div>
-    <div style="margin-bottom:18px;">
-      <label class="fl">Confirm New Password</label>
-      <input type="password" class="fi" id="conf-pw" placeholder="Repeat new password">
+    <div class="modal-foot">
+      <button class="btn-cancel" onclick="closeModal('pwModal')">Cancel</button>
+      <button data-testid="update-pw-btn" class="btn-confirm" onclick="changePassword()">Update password</button>
     </div>
-    <div class="err" id="pw-modal-err" style="display:none;margin-bottom:12px;padding:8px 12px;background:#fff0f0;border-radius:7px;border-left:3px solid #e11d48;font-size:12px;color:#e11d48;"></div>
-    <div class="modal-btns">
-      <button class="btn-modal-cancel" onclick="closeModal()">Cancel</button>
-      <button class="btn-modal-confirm" onclick="changePassword()">Update Password</button>
+  </div>
+</div>
+
+<!-- SESSION TIMEOUT WARNING -->
+<div class="modal" id="sessionModal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3>⏰ Session about to expire</h3>
+      <p>Your login session expires in <strong id="sessionMins">5</strong> minutes. Stay signed in or you'll be logged out automatically.</p>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-cancel" onclick="logout()">Logout now</button>
+      <button data-testid="extend-session-btn" class="btn-confirm" onclick="extendSession()">Stay signed in</button>
     </div>
   </div>
 </div>
@@ -443,352 +427,332 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:#f4f7f5;min-height:10
 <div class="toast" id="toast"></div>
 
 <script>
+// ─────────────────────────────────────────────────────────────────────────────
+// Bootstrap
+// ─────────────────────────────────────────────────────────────────────────────
 const token = localStorage.getItem('cp_token');
-let userData = null, regData = null, certId = '';
+if (!token) location.href = '/portal';
+
+let regData = null, certId = '', upiInfo = null;
 
 function showToast(msg, err=false){
-  const t=document.getElementById('toast');
-  t.textContent=msg;t.className='toast show'+(err?' err':'');
-  setTimeout(()=>t.className='toast',4500);
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show' + (err ? ' err' : '');
+  clearTimeout(t._h); t._h = setTimeout(()=> t.className = 'toast' + (err ? ' err' : ''), 4000);
 }
+function openModal(id){document.getElementById(id).classList.add('show');}
+function closeModal(id){document.getElementById(id).classList.remove('show');}
+function scrollToSec(id){const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});}
+function logout(){localStorage.removeItem('cp_token');localStorage.removeItem('cp_user');location.href='/portal';}
 
-function scrollTo(sel){
-  const el=document.querySelector(sel);
-  if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
-}
+// ─────────────────────────────────────────────────────────────────────────────
+// Status meta
+// ─────────────────────────────────────────────────────────────────────────────
+const STATUS = {
+  payment_pending:    {ic:'💳', t:'Payment pending', d:'Complete your UPI payment below to activate your internship.', badge:'warn'},
+  payment_submitted:  {ic:'⏳', t:'Payment under review', d:'We are verifying your payment. Your internship will be activated shortly.', badge:'info'},
+  payment_verified:   {ic:'✓', t:'Payment verified', d:'Your internship is active. Work through your tasks below.', badge:'ok'},
+  active:             {ic:'🚀', t:'Internship active', d:'You\'re all set. Complete the tasks to receive your certificate.', badge:'ok'},
+  completed:          {ic:'🏁', t:'All tasks done', d:'Mark the internship complete to issue your certificate.', badge:'ok'},
+  certificate_sent:   {ic:'🎓', t:'Certificate issued!', d:'Your QR-verified certificate has been emailed and is ready to download.', badge:'ok'},
+  rejected:           {ic:'⚠️', t:'Registration rejected', d:'Please contact support.', badge:'danger'},
+  pending:            {ic:'⏳', t:'Pending', d:'Awaiting next step.', badge:'warn'},
+};
 
-function logout(){
-  localStorage.removeItem('cp_token');
-  localStorage.removeItem('cp_user');
-  location.href='/portal';
-}
-
-function fmt(d){return d?new Date(d).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}):'—';}
-
+// ─────────────────────────────────────────────────────────────────────────────
+// Load dashboard
+// ─────────────────────────────────────────────────────────────────────────────
 async function loadDashboard(){
-  if(!token){location.href='/portal';return;}
   try{
-    const res = await fetch('/api/student/dashboard',{headers:{'Authorization':'Bearer '+token}});
-    if(res.status===401){logout();return;}
+    const res = await fetch('/api/student/dashboard', {headers:{'Authorization':'Bearer '+token}});
+    if(res.status === 401){logout();return;}
     const data = await res.json();
-    if(!data.success){showToast('Error loading dashboard',true);return;}
-
-    userData = data.user;
-    regData = data.registration;
-    certId = regData?.certId || '';
-
-    // Sidebar
-    document.getElementById('sb-name').textContent = userData.fullName;
-    document.getElementById('sb-email').textContent = userData.email;
-    document.getElementById('cert-chip').textContent = certId || 'No Registration';
-    document.getElementById('topbar-title').textContent = 'Welcome, '+userData.fullName.split(' ')[0]+'!';
-    document.getElementById('topbar-sub').textContent = certId ? 'Certificate ID: '+certId : 'CertifyPro Student Portal';
+    if(!data.success){showToast(data.message||'Could not load dashboard', true);return;}
+    regData = data.registration; const user = data.user;
+    if(!regData){showToast('No active registration', true);return;}
+    certId = regData.certId;
 
     // Profile
-    document.getElementById('pr-name').textContent = userData.fullName;
-    document.getElementById('pr-email').textContent = userData.email;
-    document.getElementById('pr-mobile').textContent = userData.mobile || '—';
-    document.getElementById('pr-college').textContent = userData.college || '—';
-    document.getElementById('pr-course').textContent = userData.course || '—';
-    document.getElementById('pr-certid').textContent = certId || '—';
+    document.getElementById('sb-avatar').textContent = (user.fullName||'?').slice(0,2).toUpperCase();
+    document.getElementById('sb-name').textContent  = user.fullName;
+    document.getElementById('sb-email').textContent = user.email;
+    document.getElementById('cert-chip').textContent = certId;
+    document.getElementById('pr-name').textContent    = user.fullName;
+    document.getElementById('pr-email').textContent   = user.email;
+    document.getElementById('pr-mobile').textContent  = user.mobile || '—';
+    document.getElementById('pr-college').textContent = user.college || '—';
+    document.getElementById('pr-course').textContent  = user.course || '—';
+    document.getElementById('pr-certid').textContent  = certId;
 
-    if(regData){
-      document.getElementById('sc-domain').textContent = regData.domain;
-      document.getElementById('sc-duration').textContent = regData.duration || '—';
-      document.getElementById('sc-period').textContent = fmt(regData.startDate)+' → '+fmt(regData.endDate);
-      document.getElementById('sc-college').textContent = userData.college || '';
-      document.getElementById('domain-title').textContent = regData.domain;
+    // Stats
+    document.getElementById('sc-domain').textContent   = regData.domain;
+    document.getElementById('sc-duration').textContent = regData.duration || '—';
+    document.getElementById('sc-period').textContent   = fmtDate(regData.startDate) + ' → ' + fmtDate(regData.endDate);
+    document.getElementById('sc-college').textContent  = user.college || '';
 
-      renderStatus(regData.status);
-      renderPayment(regData, data.upiDetails);
-      renderTasks(regData.tasks || [], regData.status, data.progress);
-      renderTimeline(regData);
-    } else {
-      renderNoRegistration();
+    document.getElementById('domainTitle').textContent = regData.domain + ' internship';
+
+    // Status banner
+    const meta = STATUS[regData.status] || STATUS.pending;
+    document.getElementById('statusIcon').textContent  = meta.ic;
+    document.getElementById('statusTitle').textContent = meta.t;
+    document.getElementById('statusDesc').textContent  = meta.d;
+    const badge = document.getElementById('pay-status-badge');
+    badge.className = 'badge ' + meta.badge;
+    badge.textContent = meta.t;
+
+    // Payment section
+    const isPaid = ['payment_submitted','payment_verified','active','completed','certificate_sent'].includes(regData.status);
+    document.getElementById('payForm').style.display    = isPaid ? 'none' : 'block';
+    document.getElementById('payReceived').style.display = isPaid ? 'block' : 'none';
+    document.getElementById('pay-alert').style.display  = isPaid ? 'none' : 'inline-flex';
+
+    if (isPaid && regData.payment && regData.payment.utrNumber) {
+      document.getElementById('paidUtr').textContent = regData.payment.utrNumber;
+      document.getElementById('paidAmt').textContent = '₹' + regData.payment.amount;
     }
+    if (!isPaid){ await loadUPI(); loadGateways(); }
 
-    document.getElementById('loadingScreen').style.display='none';
-    document.getElementById('dashContent').style.display='block';
+    // Tasks
+    renderTasks(regData);
+    renderTimeline(regData);
+
+    // Mark complete CTA
+    const canComplete = regData.status === 'active' && !regData.revoked;
+    document.getElementById('markCompleteCta').style.display = canComplete ? 'flex' : 'none';
+
+    // Certificate section
+    document.getElementById('cert').style.display = regData.status === 'certificate_sent' ? 'block' : 'none';
+
+    document.getElementById('loadingScreen').style.display = 'none';
+    document.getElementById('dashContent').style.display = 'block';
   }catch(e){
-    showToast('Network error. Is server running?',true);
     console.error(e);
+    document.getElementById('loadingScreen').textContent = 'Failed to load. ' + e.message;
   }
 }
+function fmtDate(d){if(!d)return '—';return new Date(d).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});}
 
-function renderStatus(status){
-  const configs = {
-    pending:{cls:'status-pending',icon:'⏳',title:'Application Under Review',desc:'Your application is being processed. Check back soon.'},
-    payment_pending:{cls:'status-payment_pending',icon:'💳',title:'Payment Required',desc:'Please complete your UPI payment below to activate your internship.'},
-    payment_submitted:{cls:'status-payment_submitted',icon:'🔍',title:'Payment Under Verification',desc:'Your payment details are submitted. Admin will verify within 2-4 hours.'},
-    payment_verified:{cls:'status-active',icon:'✅',title:'Payment Verified – Internship Active!',desc:'Your payment is confirmed. Complete your internship tasks to earn your certificate.'},
-    active:{cls:'status-active',icon:'🚀',title:'Internship Active – Complete Your Tasks!',desc:'Work through your internship program and mark complete when done.'},
-    completed:{cls:'status-completed',icon:'🎓',title:'Internship Completed – Certificate Pending',desc:'You\'ve completed the internship! Admin will issue your certificate shortly.'},
-    certificate_sent:{cls:'status-certificate_sent',icon:'🏆',title:'Certificate Sent to Your Email!',desc:'Congratulations! Download your QR-verified PDF from your inbox.'},
-    rejected:{cls:'status-pending',icon:'❌',title:'Application Rejected',desc:'Your application was not approved. Contact support for more information.'},
-  };
-  const cfg = configs[status] || configs.pending;
-  const banner = document.getElementById('statusBanner');
-  banner.className = 'status-banner '+cfg.cls;
-  document.getElementById('statusIcon').textContent = cfg.icon;
-  document.getElementById('statusTitle').textContent = cfg.title;
-  document.getElementById('statusDesc').textContent = cfg.desc;
-
-  // Show payment alert in sidebar
-  if(status==='payment_pending'){
-    document.getElementById('pay-alert').style.display='inline';
-  }
+function renderTasks(reg){
+  const list = document.getElementById('taskList');
+  list.innerHTML = '';
+  reg.tasks.forEach(t=>{
+    const div = document.createElement('div');
+    div.className = 'task' + (t.completed ? ' done' : '');
+    div.innerHTML = `<div class="task-check">${t.completed?'✓':''}</div><div><div class="task-title">${t.title}</div><div class="task-desc">${t.description||''}</div></div>`;
+    list.appendChild(div);
+  });
+  const done = reg.tasks.filter(t=>t.completed).length;
+  const pct  = Math.round(done / reg.tasks.length * 100);
+  document.getElementById('progPct').textContent  = pct + '%';
+  document.getElementById('progFill').style.width = pct + '%';
 }
-
-async function renderPayment(reg, upi){
-  const statusBadge = document.getElementById('pay-status-badge');
-  const badges = {
-    payment_pending:{txt:'⚠️ Pending',bg:'#fff7ed',color:'#c2410c'},
-    payment_submitted:{txt:'⏳ Verifying',bg:'#eff6ff',color:'#1d4ed8'},
-    payment_verified:{txt:'✅ Verified',bg:'#d1fae5',color:'#065f46'},
-    active:{txt:'✅ Verified',bg:'#d1fae5',color:'#065f46'},
-    completed:{txt:'✅ Paid',bg:'#d1fae5',color:'#065f46'},
-    certificate_sent:{txt:'✅ Paid',bg:'#d1fae5',color:'#065f46'},
-  };
-  const b = badges[reg.status] || {txt:'—',bg:'#f5f5f5',color:'#666'};
-  statusBadge.textContent = b.txt;
-  statusBadge.style.background = b.bg;
-  statusBadge.style.color = b.color;
-  statusBadge.style.border = '1px solid '+b.color+'44';
-
-  if(reg.status === 'payment_pending'){
-    // Load payment gateways
-    loadPaymentGateways();
-    // Load QR
-    try{
-      const qRes = await fetch('/api/upi-qr');
-      const qData = await qRes.json();
-      if(qData.success){
-        document.getElementById('qr-container').innerHTML = `<img src="${qData.qr}" alt="UPI QR Code" style="width:160px;height:160px;">`;
-        document.getElementById('upi-name').textContent = qData.name;
-        document.getElementById('upi-id').textContent = qData.upiId;
-        document.getElementById('upi-amount').textContent = '₹'+qData.amount;
-        document.getElementById('step-amount').textContent = '₹'+qData.amount;
-      }
-    }catch(e){document.getElementById('qr-container').innerHTML='<div style="font-size:12px;color:var(--mut);">QR unavailable</div>';}
-    document.getElementById('pay-form-section').style.display='block';
-    document.getElementById('pay-submitted-section').style.display='none';
-    document.getElementById('pay-verified-section').style.display='none';
-  } else if(reg.status === 'payment_submitted'){
-    document.getElementById('pay-form-section').style.display='none';
-    document.getElementById('pay-submitted-section').style.display='block';
-    document.getElementById('pay-verified-section').style.display='none';
-    document.getElementById('submitted-utr').textContent = reg.payment?.utrNumber || '—';
-  } else {
-    document.getElementById('pay-form-section').style.display='none';
-    document.getElementById('pay-submitted-section').style.display='none';
-    document.getElementById('pay-verified-section').style.display='block';
-    document.getElementById('verified-utr').textContent = reg.payment?.utrNumber || '—';
-  }
-}
-
-function renderTasks(tasks, status, progress){
-  document.getElementById('prog-pct').textContent = (progress||0)+'%';
-  setTimeout(()=>document.getElementById('prog-fill').style.width=(progress||0)+'%',200);
-
-  const list = document.getElementById('task-list');
-  list.innerHTML = tasks.map((t,i) => `
-    <div class="task">
-      <div class="tck ${t.completed?'done':''}">${t.completed?'✓':''}</div>
-      <div class="task-info">
-        <div class="task-nm ${t.completed?'done':''}">${t.title}</div>
-        <div class="task-desc">${t.description||''}</div>
-      </div>
-      <span class="task-badge ${t.completed?'tbdone':t.required?'tbpend':'tbnorm'}">${t.completed?'Done ✅':t.required?'Required':'Optional'}</span>
-    </div>
-  `).join('');
-
-  // Show correct CTA
-  if(status==='active'){
-    document.getElementById('complete-cta').style.display='flex';
-  } else if(status==='completed'){
-    document.getElementById('cert-ready').style.display='block';
-  } else if(status==='certificate_sent'){
-    document.getElementById('cert-sent').style.display='block';
-  }
-}
-
 function renderTimeline(reg){
-  const status = reg.status;
-  const steps = [
-    {nm:'Registration Submitted',sub:fmt(reg.createdAt),done:true,active:false},
-    {nm:'Confirmation Email Sent',sub:'Received confirmation',done:true,active:false},
-    {nm:'Payment Submitted',sub:reg.payment?.utrNumber?'UTR: '+reg.payment.utrNumber:'Submit UPI payment',done:!!reg.payment?.submittedAt,active:status==='payment_pending'},
-    {nm:'Payment Verified',sub:reg.payment?.verifiedAt?fmt(reg.payment.verifiedAt):'Pending admin verification',done:!!reg.payment?.verifiedAt,active:status==='payment_submitted'},
-    {nm:'Internship Active',sub:'Working on '+reg.domain,done:['active','completed','certificate_sent'].includes(status),active:false},
-    {nm:'Internship Completed',sub:status==='completed'||status==='certificate_sent'?'Completed!':'Mark as complete in tasks',done:['completed','certificate_sent'].includes(status),active:status==='active'},
-    {nm:'Certificate Issued',sub:reg.sentAt?'Emailed on '+fmt(reg.sentAt):'Pending completion',done:status==='certificate_sent',active:status==='completed'},
+  const items = [
+    {t:'Registered',           when: reg.createdAt,                        done: true},
+    {t:'Payment submitted',    when: reg.payment && reg.payment.submittedAt, done: !!(reg.payment&&reg.payment.submittedAt)},
+    {t:'Internship activated', when: reg.payment && reg.payment.verifiedAt,  done: ['active','completed','certificate_sent'].includes(reg.status)},
+    {t:'Internship complete',  when: null, done: ['completed','certificate_sent'].includes(reg.status)},
+    {t:'Certificate issued',   when: reg.sentAt, done: reg.status === 'certificate_sent'},
   ];
-  document.getElementById('timeline').innerHTML = steps.map((s,i) => `
-    <div class="tl-item">
-      <div class="tl-dot-col">
-        <div class="tl-dot ${s.done?'done':s.active?'active':''}"></div>
-        ${i<steps.length-1?'<div class="tl-line"></div>':''}
-      </div>
-      <div class="tl-content">
-        <div class="tl-nm">${s.nm}</div>
-        <div class="tl-sub">${s.sub}</div>
-      </div>
-    </div>
-  `).join('');
+  const tl = document.getElementById('timeline');
+  tl.innerHTML = '';
+  items.forEach(it=>{
+    const d = document.createElement('div');
+    d.className = 'tl-item' + (it.done ? ' done' : '');
+    d.innerHTML = `<div class="tl-dot"></div><div class="tl-text">${it.t}${it.when?'<div class="when">'+fmtDate(it.when)+'</div>':''}</div>`;
+    tl.appendChild(d);
+  });
 }
 
-function renderNoRegistration(){
-  document.getElementById('statusBanner').className='status-banner status-payment_pending';
-  document.getElementById('statusIcon').textContent='⚠️';
-  document.getElementById('statusTitle').textContent='No Registration Found';
-  document.getElementById('statusDesc').textContent='You have not registered for an internship yet. Go to the main website to apply.';
+// ─────────────────────────────────────────────────────────────────────────────
+// UPI & gateways
+// ─────────────────────────────────────────────────────────────────────────────
+async function loadUPI(){
+  try{
+    const res = await fetch('/api/upi-qr');
+    const d   = await res.json();
+    if(!d.success)return;
+    upiInfo = d;
+    document.getElementById('qrContainer').innerHTML = `<img src="${d.qr}" alt="UPI QR">`;
+    document.getElementById('upiName').textContent   = d.name;
+    document.getElementById('upiId').textContent     = d.upiId;
+    document.getElementById('upiAmount').textContent = '₹' + d.amount;
+    document.getElementById('payTo').textContent     = d.name;
+    document.getElementById('payAmount').textContent = '₹' + d.amount;
+  }catch(e){
+    document.getElementById('qrContainer').innerHTML = '<p style="color:var(--danger);font-size:12px;">QR error</p>';
+  }
+}
+async function loadGateways(){
+  try{
+    const r = await fetch('/api/payment/config');
+    const d = await r.json();
+    if(!d.success)return;
+    if(d.gateways.razorpay){document.getElementById('btn-razorpay').style.display='inline-block';document.getElementById('gatewayBtns').style.display='block';}
+    if(d.gateways.cashfree){document.getElementById('btn-cashfree').style.display='inline-block';document.getElementById('gatewayBtns').style.display='block';}
+  }catch{}
+}
+async function payWithRazorpay(){
+  const r = await fetch('/api/payment/razorpay/create-order',{method:'POST',headers:{'Authorization':'Bearer '+token,'Content-Type':'application/json'}});
+  const d = await r.json();
+  if(!d.success){showToast(d.message||'Could not create order', true);return;}
+  if(!window.Razorpay){const s=document.createElement('script');s.src='https://checkout.razorpay.com/v1/checkout.js';s.onload=()=>openRazorpay(d);document.body.appendChild(s);}
+  else openRazorpay(d);
+}
+function openRazorpay(d){
+  const rzp = new Razorpay({
+    key: d.keyId, amount: d.amount, currency: 'INR', name: 'avRoN Technologies', description: 'Internship Fee',
+    order_id: d.orderId,
+    handler: async (resp)=>{
+      const v = await fetch('/api/payment/razorpay/verify',{method:'POST',headers:{'Authorization':'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(resp)});
+      const vd = await v.json();
+      if(vd.success){openModal('payReviewModal');setTimeout(loadDashboard,800);}
+      else showToast(vd.message||'Verification failed', true);
+    },
+    theme:{color:'#1a5c46'},
+  });
+  rzp.open();
+}
+async function payWithCashfree(){
+  const r = await fetch('/api/payment/cashfree/create-order',{method:'POST',headers:{'Authorization':'Bearer '+token,'Content-Type':'application/json'}});
+  const d = await r.json();
+  if(!d.success){showToast(d.message||'Could not create order', true);return;}
+  if(d.paymentLink) window.location.href = d.paymentLink;
 }
 
+// ─────────────────────────────────────────────────────────────────────────────
+// Submit manual UPI payment
+// ─────────────────────────────────────────────────────────────────────────────
 async function submitPayment(){
-  const utr = document.getElementById('utr-input').value.trim().toUpperCase();
-  const screenshot = document.getElementById('pay-screenshot').files[0];
-  const notes = document.getElementById('pay-notes').value.trim();
-
-  if(!utr || utr.length < 6){showToast('Please enter a valid UTR number.',true);return;}
-  if(!screenshot){showToast('Please upload a payment screenshot.',true);return;}
-
-  const btn=document.getElementById('pay-btn'),sp=document.getElementById('pay-spin'),bt=document.getElementById('pay-btn-txt');
-  btn.disabled=true;sp.style.display='block';bt.textContent='Submitting...';
+  const utr = document.getElementById('utrInput').value.trim();
+  if(utr.length < 6){showToast('Please enter a valid UTR number', true);return;}
+  const btn = document.getElementById('payBtn'),
+        sp  = document.getElementById('paySpin'),
+        bt  = document.getElementById('payBtnTxt');
+  btn.disabled = true; sp.style.display = 'block'; bt.textContent = 'Submitting…';
 
   const fd = new FormData();
-  fd.append('utrNumber',utr);
-  fd.append('paymentScreenshot',screenshot);
-  if(notes)fd.append('notes',notes);
+  fd.append('utrNumber', utr);
+  fd.append('notes', document.getElementById('payNotes').value);
+  const sc = document.getElementById('payScreenshot').files[0];
+  if(sc) fd.append('paymentScreenshot', sc);
 
   try{
-    const res = await fetch('/api/student/submit-payment',{method:'POST',headers:{'Authorization':'Bearer '+token},body:fd});
+    const res  = await fetch('/api/student/submit-payment',{method:'POST',headers:{'Authorization':'Bearer '+token},body:fd});
     const data = await res.json();
     if(data.success){
-      showToast('✅ Payment submitted! Admin will verify shortly.');
-      setTimeout(()=>refreshDashboard(),1000);
-    } else {
-      showToast(data.message||'Error submitting payment.',true);
-      btn.disabled=false;sp.style.display='none';bt.textContent='💳 Submit Payment Details';
+      openModal('payReviewModal');
+      setTimeout(loadDashboard, 600);
+    }else{
+      showToast(data.message||'Submission failed', true);
+      btn.disabled=false; sp.style.display='none'; bt.textContent='Submit Payment';
     }
   }catch(e){
-    showToast('Network error.',true);
-    btn.disabled=false;sp.style.display='none';bt.textContent='💳 Submit Payment Details';
+    showToast('Network error', true);
+    btn.disabled=false; sp.style.display='none'; bt.textContent='Submit Payment';
   }
 }
 
-async function loadPaymentGateways(){
-  try{
-    const res = await fetch('/api/payment/config');
-    const data = await res.json();
-    if(!data.success) return;
-    const g = data.gateways;
-    if(g.razorpay || g.cashfree){
-      document.getElementById('gateway-section').style.display='block';
-      if(g.razorpay) document.getElementById('btn-razorpay').style.display='inline-block';
-      if(g.cashfree) document.getElementById('btn-cashfree').style.display='inline-block';
-    }
-  }catch(e){}
-}
-
-async function payWithRazorpay(){
-  const btn = document.getElementById('btn-razorpay');
-  btn.disabled = true;
-  try{
-    const res = await fetch('/api/payment/razorpay/create-order',{method:'POST',headers:{'Authorization':'Bearer '+token,'Content-Type':'application/json'}});
-    const data = await res.json();
-    if(!data.success){showToast(data.message,true);btn.disabled=false;return;}
-    const options = {
-      key: data.keyId, amount: data.amount * 100, currency: data.currency,
-      name: data.name, description: data.description, order_id: data.orderId,
-      prefill: data.prefill, theme: { color: '#1a5c46' },
-      handler: async function(response){
-        const vRes = await fetch('/api/payment/razorpay/verify',{
-          method:'POST', headers:{'Authorization':'Bearer '+token,'Content-Type':'application/json'},
-          body: JSON.stringify(response)
-        });
-        const vData = await vRes.json();
-        if(vData.success){showToast('🎉 Payment confirmed! Internship activated.');setTimeout(()=>refreshDashboard(),1500);}
-        else showToast(vData.message||'Verification failed',true);
-      }
-    };
-    const rzp = new Razorpay(options);
-    rzp.on('payment.failed',()=>{showToast('Payment failed. Try again.',true);btn.disabled=false;});
-    rzp.open();
-  }catch(e){showToast('Payment error.',true);}
-  btn.disabled=false;
-}
-
-async function payWithCashfree(){
-  const btn = document.getElementById('btn-cashfree');
-  btn.disabled = true;
-  try{
-    const res = await fetch('/api/payment/cashfree/create-order',{method:'POST',headers:{'Authorization':'Bearer '+token,'Content-Type':'application/json'}});
-    const data = await res.json();
-    if(!data.success){showToast(data.message,true);btn.disabled=false;return;}
-    const cashfree = Cashfree({ mode: data.cashfreeEnv === 'production' ? 'production' : 'sandbox' });
-    await cashfree.checkout({ paymentSessionId: data.paymentSessionId, redirectTarget: '_self' });
-  }catch(e){showToast('Payment error.',true);btn.disabled=false;}
-}
-
-async function checkCashfreeReturn(){
-  const params = new URLSearchParams(window.location.search);
-  if(params.get('payment')==='cashfree' && params.get('order_id') && token){
-    try{
-      const res = await fetch('/api/payment/cashfree/verify',{
-        method:'POST', headers:{'Authorization':'Bearer '+token,'Content-Type':'application/json'},
-        body: JSON.stringify({ orderId: params.get('order_id') })
-      });
-      const data = await res.json();
-      if(data.success){showToast('🎉 Payment confirmed! Internship activated.');window.history.replaceState({},'','/dashboard');setTimeout(()=>refreshDashboard(),1500);}
-    }catch(e){}
-  }
-}
-
-async function markComplete(){
+// ─────────────────────────────────────────────────────────────────────────────
+// Mark internship complete → certificate auto-issued
+// ─────────────────────────────────────────────────────────────────────────────
+function markComplete(){openModal('completeModal');}
+async function confirmMarkComplete(){
+  closeModal('completeModal');
+  showToast('Issuing your certificate…');
   try{
     const res = await fetch('/api/student/mark-complete',{method:'POST',headers:{'Authorization':'Bearer '+token,'Content-Type':'application/json'}});
-    const data = await res.json();
-    if(data.success){showToast('✅ Internship marked as complete!');setTimeout(()=>refreshDashboard(),1000);}
-    else showToast(data.message,true);
-  }catch(e){showToast('Network error.',true);}
+    const d = await res.json();
+    if(d.success){
+      showToast('🎉 Certificate issued! Refreshing…');
+      setTimeout(loadDashboard, 1400);
+    }else{showToast(d.message||'Error', true);}
+  }catch(e){showToast('Network error', true);}
 }
 
 async function downloadReceipt(){
-  const res = await fetch('/api/student/receipt',{headers:{'Authorization':'Bearer '+token}});
-  if(res.ok){
+  try{
+    const res = await fetch('/api/student/receipt',{headers:{'Authorization':'Bearer '+token}});
+    if(!res.ok){const d = await res.json().catch(()=>({}));showToast(d.message||'Receipt not ready', true);return;}
     const blob = await res.blob();
     const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href=url;a.download=`Receipt_${certId}.pdf`;a.click();
-  } else {
-    showToast('Receipt not available yet.',true);
-  }
+    const a = document.createElement('a'); a.href = url; a.download = 'Receipt_'+certId+'.pdf'; a.click();
+    URL.revokeObjectURL(url);
+  }catch{showToast('Could not download receipt', true);}
+}
+async function downloadCertificate(){
+  try{
+    const res = await fetch('/api/student/certificate',{headers:{'Authorization':'Bearer '+token}});
+    if(!res.ok){const d = await res.json().catch(()=>({}));showToast(d.message||'Certificate not ready yet', true);return;}
+    const blob = await res.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = 'avRoN_Certificate_'+certId+'.pdf'; a.click();
+    URL.revokeObjectURL(url);
+  }catch{showToast('Could not download certificate', true);}
+}
+function verifyMyCert(){window.open('/verify?id='+certId, '_blank');}
+
+function shareOnLinkedIn(){
+  const url  = window.location.origin + '/verify?id=' + certId;
+  const text = `I just earned my ${regData.domain} internship certificate from avRoN Technologies! 🎓 Verify it here: ${url}`;
+  // LinkedIn's article share dialog
+  const liUrl = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(url);
+  window.open(liUrl, '_blank', 'width=720,height=620');
+  // Copy text to clipboard as a bonus
+  if(navigator.clipboard) navigator.clipboard.writeText(text).then(()=>showToast('📋 Caption copied to clipboard'));
 }
 
-function refreshDashboard(){loadDashboard();}
-
-function showChangePassword(){document.getElementById('pwModal').classList.add('show');}
-function closeModal(){document.getElementById('pwModal').classList.remove('show');}
-
+// ─────────────────────────────────────────────────────────────────────────────
+// Change password
+// ─────────────────────────────────────────────────────────────────────────────
 async function changePassword(){
-  const cur=document.getElementById('cur-pw').value;
-  const nw=document.getElementById('new-pw').value;
-  const cf=document.getElementById('conf-pw').value;
-  const err=document.getElementById('pw-modal-err');
-  if(!cur||!nw||!cf){err.textContent='All fields required.';err.style.display='block';return;}
-  if(nw!==cf){err.textContent='Passwords do not match.';err.style.display='block';return;}
-  if(nw.length<6){err.textContent='Min 6 characters.';err.style.display='block';return;}
-  err.style.display='none';
+  const cur  = document.getElementById('curPw').value;
+  const nw   = document.getElementById('newPw').value;
+  const cnf  = document.getElementById('confPw').value;
+  const errBox = document.getElementById('pwModalErr');
+  errBox.style.display = 'none';
+  if(nw.length < 6){errBox.textContent='Password must be at least 6 characters.';errBox.style.display='block';return;}
+  if(nw !== cnf){errBox.textContent='New passwords do not match.';errBox.style.display='block';return;}
   try{
-    const res=await fetch('/api/auth/change-password',{method:'POST',headers:{'Authorization':'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({currentPassword:cur,newPassword:nw})});
-    const data=await res.json();
-    if(data.success){showToast('✅ Password changed!');closeModal();}
-    else{err.textContent=data.message;err.style.display='block';}
-  }catch(e){err.textContent='Network error.';err.style.display='block';}
+    const res = await fetch('/api/auth/change-password',{method:'POST',headers:{'Authorization':'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({currentPassword:cur,newPassword:nw})});
+    const d = await res.json();
+    if(d.success){closeModal('pwModal');showToast('✓ Password updated');document.getElementById('curPw').value='';document.getElementById('newPw').value='';document.getElementById('confPw').value='';}
+    else{errBox.textContent=d.message||'Error';errBox.style.display='block';}
+  }catch{errBox.textContent='Network error.';errBox.style.display='block';}
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Session-expiry warning (decodes JWT exp claim)
+// ─────────────────────────────────────────────────────────────────────────────
+function decodeJWT(t){try{return JSON.parse(atob(t.split('.')[1]));}catch{return null;}}
+function watchSession(){
+  const p = decodeJWT(token); if(!p || !p.exp) return;
+  const expMs = p.exp * 1000;
+  const warnAt = expMs - 5 * 60 * 1000;     // 5 min before expiry
+  const check = ()=>{
+    const now = Date.now();
+    if(now >= expMs){logout();return;}
+    if(now >= warnAt){
+      const mins = Math.max(1, Math.round((expMs - now)/60000));
+      document.getElementById('sessionMins').textContent = mins;
+      openModal('sessionModal');
+    }
+  };
+  setInterval(check, 30 * 1000);  // check every 30s
+}
+async function extendSession(){
+  // /api/auth/me just validates the token. We don't have a refresh endpoint, so
+  // the friendliest thing we can do is re-login via OTP. For now we close the
+  // popup and tell the user.
+  closeModal('sessionModal');
+  showToast('Please use OTP login to extend your session.');
+  // Force a fresh login when token actually expires.
 }
 
 loadDashboard();
-checkCashfreeReturn();
+watchSession();
 </script>
 </body>
 </html>

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Admin Panel – CertifyPro</title>
+<title>Admin Panel – avRoN Technologies</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <style>
@@ -187,7 +187,7 @@ tr:hover td{background:#f9fbf9;}
   <div class="login-card">
     <div class="login-icon">🔒</div>
     <h2>Admin Login</h2>
-    <p>Enter your admin key to access the CertifyPro admin panel</p>
+    <p>Enter your admin key to access the avRoN Technologies admin panel</p>
     <input type="password" class="login-input" id="adminKey" placeholder="Enter admin key" onkeydown="if(event.key==='Enter')login()">
     <button class="btn-login" onclick="login()">Login to Admin Panel →</button>
     <div class="login-err" id="loginErr">Invalid admin key.</div>
@@ -319,6 +319,7 @@ tr:hover td{background:#f9fbf9;}
                 <option value="rejected">Rejected</option>
               </select>
               <button class="btn-ref" onclick="loadRegistrations()">↻</button>
+              <button data-testid="export-excel-btn" class="btn-ref" onclick="exportExcel()" title="Download Excel">📥 Excel</button>
             </div>
           </div>
           <div class="table-wrap">
@@ -639,6 +640,8 @@ async function loadRegistrations(){
             ${(r.status==='completed'||r.status==='active')?`<button class="act a-cert" onclick="sendCert('${r._id}',this)">📜 Send Cert</button>`:''}
             ${r.pdfPath?`<button class="act a-pdf" onclick="window.open('/certificates/${r.certId}.pdf')">📥 PDF</button>`:''}
             ${!['rejected','certificate_sent'].includes(r.status)?`<button class="act a-reject" onclick="rejectReg('${r._id}',this)">✕</button>`:''}
+            ${r.status==='certificate_sent' && !r.revoked ? `<button class="act a-reject" onclick="revokeCert('${r._id}')" title="Revoke certificate">⛔ Revoke</button>` : ''}
+            ${r.revoked ? `<button class="act a-verify" onclick="unrevokeCert('${r._id}')" title="Restore certificate">↺ Restore</button>` : ''}
             <button class="act a-view" onclick="viewDetail('${r._id}')">Detail</button>
           </div>
         </td>
@@ -931,6 +934,36 @@ function downloadPayReceipt(certId){
 
 function closeModal(){document.getElementById('detailModal').classList.remove('show');}
 document.getElementById('detailModal').addEventListener('click',function(e){if(e.target===this)closeModal();});
+
+// ── Excel export ──────────────────────────────────────────────────────────────
+async function exportExcel(){
+  try{
+    const res = await fetch('/api/admin/export-registrations',{headers:{'x-admin-key':adminKey}});
+    if(!res.ok){alert('Export failed: '+res.status);return;}
+    const blob = await res.blob();
+    const url  = URL.createObjectURL(blob);
+    const a    = document.createElement('a');
+    a.href = url; a.download = 'avRoN_registrations_'+new Date().toISOString().slice(0,10)+'.xlsx';
+    a.click(); URL.revokeObjectURL(url);
+  }catch(e){alert('Export error: '+e.message);}
+}
+
+// ── Revoke / restore certificate ──────────────────────────────────────────────
+async function revokeCert(id){
+  const reason = prompt('Reason for revoking this certificate?');
+  if(reason === null) return;
+  const res = await fetch('/api/admin/revoke/'+id,{method:'POST',headers:{'x-admin-key':adminKey,'Content-Type':'application/json'},body:JSON.stringify({reason})});
+  const d = await res.json();
+  alert(d.message || (d.success?'Revoked':'Error'));
+  if(d.success){loadRegistrations();}
+}
+async function unrevokeCert(id){
+  if(!confirm('Restore this certificate? It will become valid again.')) return;
+  const res = await fetch('/api/admin/unrevoke/'+id,{method:'POST',headers:{'x-admin-key':adminKey}});
+  const d = await res.json();
+  alert(d.message || (d.success?'Restored':'Error'));
+  if(d.success){loadRegistrations();}
+}
 </script>
 </body>
 </html>

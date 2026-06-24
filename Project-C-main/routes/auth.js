@@ -53,22 +53,8 @@ router.post('/register', upload.single('profilePhoto'), async (req, res) => {
     reg.initTasks();
     await reg.save();
 
-    // Respond IMMEDIATELY — email is dispatched in background (no await).
-    // This was the root cause of the "submit spinner spins forever" bug:
-    // awaiting Gmail SMTP on the request path made the response take 10-30s.
+    // Respond IMMEDIATELY — single welcome email is dispatched in background.
     queueEmail('confirmation', { user, reg });
-
-    // Portal invite after 2 minutes. setTimeout is best-effort (lost on restart)
-    // but it does not block the response. Wrapped in try/catch for safety.
-    setTimeout(() => {
-      try {
-        queueEmail('portalInvite', { user, reg });
-        reg.portalInviteSent = true;
-        user.portalInviteSent = true;
-        reg.save().catch(e => console.error('reg.save (portalInvite):', e.message));
-        user.save().catch(e => console.error('user.save (portalInvite):', e.message));
-      } catch (e) { console.error('Portal invite error:', e.message); }
-    }, 2 * 60 * 1000);
 
     return res.json({ success: true, message: 'Registration successful! Check your email.', certId, isNewUser });
   } catch (err) {

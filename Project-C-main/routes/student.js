@@ -6,7 +6,7 @@ const Registration = require('../models/Registration');
 const User = require('../models/User');
 const { authStudent } = require('../middleware/auth');
 const { queueEmail } = require('../utils/emailQueue');
-const { generateReceiptPDF } = require('../utils/pdfGenerator');
+const { generateReceiptPDF, generateCertificatePDF } = require('../utils/pdfGenerator');
 
 // Multer for payment screenshot
 const storage = multer.diskStorage({
@@ -31,8 +31,8 @@ router.get('/dashboard', authStudent, async (req, res) => {
       registration: reg,
       progress,
       upiDetails: {
-        upiId: process.env.UPI_ID || 'certifypro@upi',
-        name: process.env.UPI_NAME || 'CertifyPro',
+        upiId: process.env.UPI_ID || 'avron@upi',
+        name: process.env.UPI_NAME || 'avRoN Technologies',
         amount: reg.amount,
       }
     });
@@ -61,32 +61,34 @@ router.post('/submit-payment', authStudent, uploadPay.single('paymentScreenshot'
     reg.payment.utrNumber = utrNumber.trim().toUpperCase();
     reg.payment.screenshotPath = req.file ? req.file.filename : null;
     reg.payment.submittedAt = new Date();
+    reg.payment.verifiedAt = new Date();          // auto-verify (no admin step)
+    reg.payment.verifiedBy = 'auto';
     reg.payment.amount = reg.amount;
     reg.payment.upiId = process.env.UPI_ID;
     reg.payment.notes = notes || null;
-    reg.status = 'payment_submitted';
+    reg.status = 'active';                         // auto-activate internship
 
-    // Mark payment task done
+    // Mark payment + portal-login tasks done
     const payTask = reg.tasks.find(t => t.title === 'Make Payment');
     if (payTask) { payTask.completed = true; payTask.completedAt = new Date(); }
+    const portalTask = reg.tasks.find(t => t.title === 'Login to Portal');
+    if (portalTask) { portalTask.completed = true; portalTask.completedAt = new Date(); }
     reg.tasksCompletedCount = reg.tasks.filter(t => t.completed).length;
 
     await reg.save();
 
-    // Respond to the user IMMEDIATELY. PDF generation + emails happen in the
-    // background — they used to add 5-30s of latency on the request path.
     res.json({
       success: true,
-      message: 'Payment submitted! Admin will verify and activate your internship.',
-      receiptPath: `/certificates/receipt_${reg.certId}.pdf`
+      message: 'Payment received! Your internship is now active. We will review your submission and email your certificate shortly.',
+      status: reg.status,
+      receiptPath: `/certificates/receipt_${reg.certId}.pdf`,
     });
 
-    // Background work (errors logged, never thrown back to client)
+    // Background: generate PDF receipt. No emails — student already knows
+    // payment is received from the in-app popup.
     setImmediate(async () => {
       try { await generateReceiptPDF(req.user, reg); }
       catch (e) { console.error('Receipt PDF error:', e.message); }
-      queueEmail('paymentReceived', { user: req.user, reg });
-      queueEmail('adminPaymentAlert', { user: req.user, reg });
     });
   } catch (err) {
     console.error(err);
@@ -119,20 +121,70 @@ router.post('/complete-task', authStudent, async (req, res) => {
   }
 });
 
-// ── MARK INTERNSHIP COMPLETE ──────────────────────────────────────────────────
+// ── MARK INTERNSHIP COMPLETE  →  auto-issue certificate ──────────────────────
 router.post('/mark-complete', authStudent, async (req, res) => {
   try {
     const reg = await Registration.findOne({ user: req.user._id });
     if (!reg) return res.status(404).json({ success: false, message: 'Registration not found.' });
-    if (reg.status !== 'active') return res.status(400).json({ success: false, message: 'Cannot mark complete at this stage.' });
+    if (!['active', 'completed'].includes(reg.status)) {
+      return res.status(400).json({ success: false, message: 'Cannot mark complete at this stage.' });
+    }
+    if (reg.revoked) {
+      return res.status(400).json({ success: false, message: 'Certificate has been revoked. Contact support.' });
+    }
 
-    reg.status = 'completed';
     reg.tasks.forEach(t => { if (!t.completed) { t.completed = true; t.completedAt = new Date(); } });
     reg.tasksCompletedCount = reg.tasks.length;
+
+    if (!reg.expiresAt) {
+      const years = reg.validityYears || Number(process.env.CERT_VALIDITY_YEARS) || 2;
+      reg.expiresAt = new Date(Date.now() + years * 365 * 24 * 60 * 60 * 1000);
+    }
+    reg.status = 'certificate_sent';
+    reg.sentAt = reg.sentAt || new Date();
     await reg.save();
-    res.json({ success: true, message: 'Internship marked as complete! Certificate pending admin approval.' });
+
+    res.json({
+      success: true,
+      message: 'Internship complete! Your certificate has been generated and emailed to you.',
+      certId: reg.certId,
+      verifyUrl: `${process.env.BASE_URL || ''}/verify?id=${reg.certId}`,
+    });
+
+    // Background: generate PDF + email the certificate
+    setImmediate(async () => {
+      try {
+        const pdfPath = await generateCertificatePDF(req.user, reg);
+        reg.pdfPath = pdfPath;
+        await reg.save();
+        queueEmail('certificate', { user: req.user, reg, pdfPath });
+      } catch (e) {
+        console.error('Auto-certificate error:', e.message);
+      }
+    });
   } catch (err) {
     res.status(500).json({ success: false, message: 'Error.' });
+  }
+});
+
+// ── DOWNLOAD CERTIFICATE PDF (self-serve) ─────────────────────────────────────
+router.get('/certificate', authStudent, async (req, res) => {
+  try {
+    const reg = await Registration.findOne({ user: req.user._id });
+    if (!reg) return res.status(404).json({ success: false, message: 'Registration not found.' });
+    if (reg.revoked) return res.status(403).json({ success: false, message: 'Certificate revoked.' });
+    if (reg.status !== 'certificate_sent') {
+      return res.status(400).json({ success: false, message: 'Certificate not issued yet. Mark internship complete first.' });
+    }
+    let pdfPath = reg.pdfPath;
+    if (!pdfPath) {
+      pdfPath = await generateCertificatePDF(req.user, reg);
+      reg.pdfPath = pdfPath;
+      await reg.save();
+    }
+    res.download(pdfPath, `Certificate_${reg.certId}.pdf`);
+  } catch (err) {
+    res.status(500).json({ success: false, message: 'Could not download certificate.' });
   }
 });
 
@@ -152,9 +204,24 @@ router.get('/receipt', authStudent, async (req, res) => {
 router.get('/verify/:certId', async (req, res) => {
   try {
     const reg = await Registration.findOne({ certId: req.params.certId }).populate('user', 'fullName college course');
-    if (!reg) return res.json({ valid: false, message: 'Certificate not found.' });
+    if (!reg) return res.json({ valid: false, message: 'Certificate not found.', state: 'not_found' });
+
+    if (reg.revoked) {
+      return res.json({
+        valid: false, state: 'revoked',
+        name: reg.user.fullName, domain: reg.domain, certId: reg.certId,
+        revokedAt: reg.revokedAt, reason: reg.revokedReason || 'Revoked by issuer',
+      });
+    }
+    if (reg.status !== 'certificate_sent') {
+      return res.json({ valid: false, state: 'not_issued', message: 'Certificate has not been issued yet.' });
+    }
+    const now = Date.now();
+    const expired = reg.expiresAt && new Date(reg.expiresAt).getTime() < now;
+
     res.json({
-      valid: true,
+      valid: !expired,
+      state: expired ? 'expired' : 'valid',
       name: reg.user.fullName,
       domain: reg.domain,
       college: reg.user.college,
@@ -163,10 +230,11 @@ router.get('/verify/:certId', async (req, res) => {
       endDate: reg.endDate,
       certId: reg.certId,
       status: reg.status,
-      issuedAt: reg.sentAt
+      issuedAt: reg.sentAt,
+      expiresAt: reg.expiresAt,
     });
   } catch (err) {
-    res.status(500).json({ valid: false, message: 'Error verifying.' });
+    res.status(500).json({ valid: false, state: 'error', message: 'Error verifying.' });
   }
 });
 

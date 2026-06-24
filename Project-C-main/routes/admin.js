@@ -420,4 +420,111 @@ router.get('/search-utr', async (req, res) => {
   }
 });
 
+// ── REVOKE CERTIFICATE ────────────────────────────────────────────────────────
+router.post('/revoke/:id', async (req, res) => {
+  try {
+    const reg = await Registration.findById(req.params.id).populate('user', 'fullName email');
+    if (!reg) return res.status(404).json({ success: false, message: 'Not found' });
+    if (reg.revoked) return res.status(400).json({ success: false, message: 'Already revoked.' });
+
+    reg.revoked = true;
+    reg.revokedAt = new Date();
+    reg.revokedReason = (req.body && req.body.reason) || 'Revoked by admin';
+    await reg.save();
+
+    logActivity({
+      action: 'revoke_certificate',
+      targetId: reg._id,
+      targetLabel: reg.user ? reg.user.fullName : reg.certId,
+      details: { certId: reg.certId, reason: reg.revokedReason },
+      req,
+    });
+    res.json({ success: true, message: `Certificate ${reg.certId} revoked.` });
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message });
+  }
+});
+
+// ── UN-REVOKE (restore) ───────────────────────────────────────────────────────
+router.post('/unrevoke/:id', async (req, res) => {
+  try {
+    const reg = await Registration.findById(req.params.id);
+    if (!reg) return res.status(404).json({ success: false, message: 'Not found' });
+    reg.revoked = false;
+    reg.revokedAt = null;
+    reg.revokedReason = null;
+    await reg.save();
+    logActivity({ action: 'unrevoke_certificate', targetId: reg._id, targetLabel: reg.certId, req });
+    res.json({ success: true, message: `Certificate ${reg.certId} restored.` });
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message });
+  }
+});
+
+// ── EXPORT ALL REGISTRATIONS TO EXCEL ─────────────────────────────────────────
+router.get('/export-registrations', async (req, res) => {
+  try {
+    const ExcelJS = require('exceljs');
+    const regs = await Registration.find().populate('user', 'fullName email mobile college course location').sort({ createdAt: -1 });
+
+    const wb = new ExcelJS.Workbook();
+    wb.creator = 'avRoN Technologies';
+    wb.created = new Date();
+    const ws = wb.addWorksheet('Registrations');
+
+    ws.columns = [
+      { header: 'Cert ID',     key: 'certId',   width: 14 },
+      { header: 'Name',        key: 'name',     width: 24 },
+      { header: 'Email',       key: 'email',    width: 28 },
+      { header: 'Mobile',      key: 'mobile',   width: 14 },
+      { header: 'College',     key: 'college',  width: 24 },
+      { header: 'Course',      key: 'course',   width: 18 },
+      { header: 'Domain',      key: 'domain',   width: 26 },
+      { header: 'Duration',    key: 'duration', width: 12 },
+      { header: 'Start',       key: 'start',    width: 14 },
+      { header: 'End',         key: 'end',      width: 14 },
+      { header: 'Package',     key: 'package',  width: 22 },
+      { header: 'Amount',      key: 'amount',   width: 10 },
+      { header: 'UTR',         key: 'utr',      width: 22 },
+      { header: 'Status',      key: 'status',   width: 18 },
+      { header: 'Revoked',     key: 'revoked',  width: 10 },
+      { header: 'Issued At',   key: 'issuedAt', width: 18 },
+      { header: 'Created At',  key: 'createdAt',width: 18 },
+    ];
+    ws.getRow(1).font = { bold: true, color: { argb: 'FFFFFFFF' } };
+    ws.getRow(1).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF0B2E22' } };
+
+    regs.forEach(r => {
+      ws.addRow({
+        certId: r.certId,
+        name: r.user ? r.user.fullName : '—',
+        email: r.user ? r.user.email : '—',
+        mobile: r.user ? r.user.mobile : '—',
+        college: r.user ? r.user.college : '—',
+        course: r.user ? r.user.course : '—',
+        domain: r.domain,
+        duration: r.duration || '—',
+        start: r.startDate ? r.startDate.toISOString().slice(0,10) : '',
+        end:   r.endDate   ? r.endDate.toISOString().slice(0,10)   : '',
+        package: r.package,
+        amount: r.amount,
+        utr: r.payment && r.payment.utrNumber || '',
+        status: r.status,
+        revoked: r.revoked ? 'YES' : 'no',
+        issuedAt: r.sentAt ? r.sentAt.toISOString().slice(0,10) : '',
+        createdAt: r.createdAt ? r.createdAt.toISOString().slice(0,10) : '',
+      });
+    });
+
+    const filename = `avRoN_registrations_${new Date().toISOString().slice(0,10)}.xlsx`;
+    res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+    res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
+    await wb.xlsx.write(res);
+    res.end();
+  } catch (err) {
+    console.error('Excel export error:', err);
+    res.status(500).json({ success: false, message: err.message });
+  }
+});
+
 module.exports = router;

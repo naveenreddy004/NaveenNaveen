@@ -67,7 +67,7 @@ router.post('/razorpay/create-order', authStudent, async (req, res) => {
       amount: reg.amount,
       currency: 'INR',
       keyId: process.env.RAZORPAY_KEY_ID,
-      name: 'CertifyPro',
+      name: 'avRoN Technologies',
       description: `${reg.domain} Internship`,
       prefill: { name: req.user.fullName, email: req.user.email, contact: req.user.mobile || '' },
     });
