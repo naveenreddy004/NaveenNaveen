@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Student Portal – CertifyPro</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--teal:#1a5c46;--teal2:#0b2e22;--teal3:#38d996;--surf:#f0faf6;--bdr:#c3e6d8;--ink:#0b1f18;--mut:#5a7a6e;--grad:linear-gradient(135deg,#1a5c46,#0b2e22);}
+body{font-family:'Plus Jakarta Sans',sans-serif;min-height:100vh;background:var(--teal2);display:flex;flex-direction:column;}
+.mesh{position:fixed;inset:0;background-image:linear-gradient(rgba(56,217,150,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(56,217,150,.05) 1px,transparent 1px);background-size:44px 44px;pointer-events:none;}
+nav{position:relative;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:18px 48px;border-bottom:1px solid rgba(255,255,255,.07);}
+.nlogo{font-family:'Sora',sans-serif;font-size:19px;font-weight:800;color:#fff;display:flex;align-items:center;gap:9px;text-decoration:none;}
+.nlogo-ic{width:30px;height:30px;border-radius:8px;background:rgba(56,217,150,.2);border:1px solid rgba(56,217,150,.28);display:flex;align-items:center;justify-content:center;font-size:13px;}
+.btn-back{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.7);padding:9px 18px;border-radius:9px;font-size:13.5px;font-weight:600;cursor:pointer;font-family:inherit;}
+main{flex:1;display:flex;align-items:center;justify-content:center;padding:40px 20px;position:relative;z-index:1;}
+.wrap{width:100%;max-width:440px;}
+.hdr{text-align:center;margin-bottom:28px;}
+.hdr-icon{width:68px;height:68px;border-radius:18px;background:rgba(56,217,150,.14);border:2px solid rgba(56,217,150,.24);display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 16px;}
+.hdr h1{font-family:'Sora',sans-serif;font-size:26px;font-weight:800;color:#fff;margin-bottom:7px;}
+.hdr p{font-size:14px;color:rgba(255,255,255,.45);line-height:1.65;}
+.card{background:rgba(255,255,255,.97);border-radius:18px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.25);}
+/* Mode tabs */
+.mode-tabs{display:flex;background:#f5faf8;border-bottom:1px solid var(--bdr);}
+.mtab{flex:1;padding:13px;text-align:center;font-size:13px;font-weight:700;color:var(--mut);cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;}
+.mtab.active{color:var(--teal);border-bottom-color:var(--teal);}
+/* Step tabs */
+.step-row{display:flex;background:#f9fbf9;border-bottom:1px solid var(--bdr);}
+.stab{flex:1;padding:11px 6px;text-align:center;font-size:11px;font-weight:600;color:var(--mut);position:relative;}
+.stab::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:transparent;}
+.stab.active{color:var(--teal);}
+.stab.active::after{background:var(--teal);}
+.stab.done{color:var(--teal3);}
+.stab.done::after{background:var(--teal3);}
+.stab-n{width:20px;height:20px;border-radius:50%;background:rgba(26,92,70,.1);font-size:10px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;margin:0 auto 3px;}
+.stab.active .stab-n{background:var(--teal);color:#fff;}
+.stab.done .stab-n{background:var(--teal3);color:var(--teal2);}
+/* Form */
+.step{padding:24px;}
+.fl{display:block;font-size:12.5px;font-weight:700;color:var(--ink);margin-bottom:6px;}
+.fi{width:100%;padding:11px 14px;border:1.5px solid var(--bdr);border-radius:10px;font-size:14px;color:var(--ink);font-family:inherit;outline:none;transition:border-color .2s,box-shadow .2s;}
+.fi:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(26,92,70,.1);}
+.fi::placeholder{color:#b5c9c0;}
+.hint{font-size:11.5px;color:var(--mut);margin-top:5px;}
+.err{font-size:12px;color:#e11d48;margin-top:6px;display:none;padding:8px 12px;background:#fff0f0;border-radius:7px;border-left:3px solid #e11d48;}
+.btn-main{width:100%;padding:13px;border-radius:10px;background:var(--grad);color:#fff;border:none;font-size:14.5px;font-weight:700;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:8px;transition:opacity .2s;box-shadow:0 4px 20px rgba(26,92,70,.28);margin-top:18px;}
+.btn-main:hover{opacity:.9;}
+.btn-main:disabled{background:#9cb8af;cursor:not-allowed;}
+.spin{display:none;width:17px;height:17px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+/* OTP boxes */
+.otp-info{background:var(--surf);border:1px solid var(--bdr);border-radius:10px;padding:12px 14px;margin-bottom:18px;font-size:13px;color:var(--mut);line-height:1.65;}
+.otp-info strong{color:var(--teal);}
+.otp-boxes{display:flex;gap:9px;justify-content:center;margin:16px 0;}
+.ob{width:46px;height:54px;border:1.5px solid var(--bdr);border-radius:10px;text-align:center;font-size:22px;font-weight:800;font-family:'Sora',sans-serif;color:var(--ink);outline:none;transition:border-color .2s,box-shadow .2s;}
+.ob:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(26,92,70,.1);}
+.resend{text-align:center;font-size:12.5px;color:var(--mut);margin-top:12px;}
+.resend-btn{color:var(--teal);background:none;border:none;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;}
+.resend-btn:disabled{color:var(--mut);cursor:default;}
+/* Password input wrapper */
+.pw-wrap{position:relative;}
+.pw-wrap .fi{padding-right:44px;}
+.pw-toggle{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:16px;color:var(--mut);padding:4px;}
+/* New password section */
+.set-pw-box{background:var(--surf);border:1px solid var(--bdr);border-radius:10px;padding:14px;margin-top:16px;}
+.set-pw-box p{font-size:12.5px;color:var(--mut);margin-bottom:10px;line-height:1.6;}
+/* success */
+.succ{text-align:center;padding:32px 20px;}
+.succ-ico{font-size:60px;margin-bottom:12px;}
+.succ h3{font-family:'Sora',sans-serif;font-size:20px;font-weight:800;color:var(--teal);margin-bottom:7px;}
+.succ p{font-size:13.5px;color:var(--mut);margin-bottom:18px;}
+.btn-dash{display:inline-flex;align-items:center;gap:7px;padding:12px 28px;background:var(--grad);color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;box-shadow:0 4px 16px rgba(26,92,70,.28);}
+/* toast */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--teal2);color:#fff;padding:12px 18px;border-radius:11px;font-size:13.5px;box-shadow:0 6px 24px rgba(0,0,0,.2);transform:translateY(100px);opacity:0;transition:all .4s;z-index:999;border:1px solid rgba(56,217,150,.18);}
+.toast.show{transform:translateY(0);opacity:1;}
+.toast.err{background:#7f1d1d;}
+.footer{text-align:center;padding:16px;font-size:12px;color:rgba(255,255,255,.22);position:relative;z-index:1;}
+@media(max-width:600px){nav{padding:14px 16px;}}
+</style>
+</head>
+<body>
+<div class="mesh"></div>
+<nav>
+  <a href="/" class="nlogo"><div class="nlogo-ic">🎓</div>CertifyPro</a>
+  <button class="btn-back" onclick="location.href='/'">← Home</button>
+</nav>
+<main>
+  <div class="wrap">
+    <div class="hdr">
+      <div class="hdr-icon">🔑</div>
+      <h1>Student Portal Login</h1>
+      <p>First time? Use OTP to login and set your password.<br>Returning? Login with your password directly.</p>
+    </div>
+    <div class="card">
+      <!-- Mode tabs -->
+      <div class="mode-tabs" id="modeTabs">
+        <div class="mtab active" id="tab-pw" onclick="switchMode('password')">🔒 Password Login</div>
+        <div class="mtab" id="tab-otp" onclick="switchMode('otp')">📧 OTP Login</div>
+      </div>
+
+      <!-- PASSWORD MODE -->
+      <div id="mode-password">
+        <div class="step" id="pw-step1">
+          <label class="fl">Email Address</label>
+          <input type="email" class="fi" id="pw-email" placeholder="you@example.com">
+          <label class="fl" style="margin-top:14px;">Password</label>
+          <div class="pw-wrap">
+            <input type="password" class="fi" id="pw-pass" placeholder="Your password">
+            <button class="pw-toggle" onclick="togglePw('pw-pass',this)">👁</button>
+          </div>
+          <div class="err" id="pw-err"></div>
+          <button class="btn-main" id="pw-btn" onclick="loginPassword()">
+            <span id="pw-btn-txt">Login →</span><div class="spin" id="pw-spin"></div>
+          </button>
+          <div style="text-align:center;margin-top:14px;font-size:13px;color:var(--mut);">
+            Forgot password? <span style="color:var(--teal);cursor:pointer;font-weight:700;" onclick="switchMode('otp')">Use OTP instead</span>
+          </div>
+        </div>
+        <div class="succ" id="pw-success" style="display:none;">
+          <div class="succ-ico">✅</div>
+          <h3>Login Successful!</h3>
+          <p>Welcome back! Redirecting to your dashboard...</p>
+          <button class="btn-dash" onclick="location.href='/dashboard'">Go to Dashboard →</button>
+        </div>
+      </div>
+
+      <!-- OTP MODE -->
+      <div id="mode-otp" style="display:none;">
+        <div class="step-row" id="otp-steps">
+          <div class="stab active" id="os1"><div class="stab-n">1</div><div>Email</div></div>
+          <div class="stab" id="os2"><div class="stab-n">2</div><div>OTP</div></div>
+          <div class="stab" id="os3"><div class="stab-n">3</div><div>Password</div></div>
+          <div class="stab" id="os4"><div class="stab-n">4</div><div>Done</div></div>
+        </div>
+
+        <!-- Step 1: Email -->
+        <div class="step" id="otp-s1">
+          <label class="fl">Registered Email Address</label>
+          <input type="email" class="fi" id="otp-email" placeholder="you@example.com">
+          <div class="hint">Enter the email you used when registering</div>
+          <div class="err" id="otp-email-err"></div>
+          <button class="btn-main" id="otp-send-btn" onclick="sendOTP()">
+            <span id="otp-send-txt">Send OTP →</span><div class="spin" id="otp-send-spin"></div>
+          </button>
+        </div>
+
+        <!-- Step 2: OTP -->
+        <div class="step" id="otp-s2" style="display:none;">
+          <div class="otp-info">OTP sent to <strong id="otp-email-show">—</strong>. Check inbox + spam. Valid 10 minutes.</div>
+          <label class="fl">Enter 6-digit OTP</label>
+          <div class="otp-boxes">
+            <input class="ob" type="text" maxlength="1" id="ob1" oninput="onext(this,'ob2')" onkeydown="oback(event,this,'')">
+            <input class="ob" type="text" maxlength="1" id="ob2" oninput="onext(this,'ob3')" onkeydown="oback(event,this,'ob1')">
+            <input class="ob" type="text" maxlength="1" id="ob3" oninput="onext(this,'ob4')" onkeydown="oback(event,this,'ob2')">
+            <input class="ob" type="text" maxlength="1" id="ob4" oninput="onext(this,'ob5')" onkeydown="oback(event,this,'ob3')">
+            <input class="ob" type="text" maxlength="1" id="ob5" oninput="onext(this,'ob6')" onkeydown="oback(event,this,'ob4')">
+            <input class="ob" type="text" maxlength="1" id="ob6" oninput="onext(this,'')" onkeydown="oback(event,this,'ob5')">
+          </div>
+          <div class="err" id="otp-verify-err"></div>
+          <button class="btn-main" id="otp-verify-btn" onclick="verifyOTP()">
+            <span id="otp-verify-txt">Verify OTP →</span><div class="spin" id="otp-verify-spin"></div>
+          </button>
+          <div class="resend">Didn't receive? <button class="resend-btn" id="resend-btn" onclick="resendOTP()" disabled>Resend in <span id="resend-timer">30s</span></button></div>
+        </div>
+
+        <!-- Step 3: Set Password (first time only) -->
+        <div class="step" id="otp-s3" style="display:none;">
+          <div style="background:var(--surf);border:1px solid var(--bdr);border-radius:10px;padding:14px;margin-bottom:16px;">
+            <p style="font-size:13px;color:var(--mut);line-height:1.65;">✅ OTP verified! <strong>Set a password</strong> so you can login directly next time without OTP.</p>
+          </div>
+          <label class="fl">Set New Password</label>
+          <div class="pw-wrap">
+            <input type="password" class="fi" id="new-pass" placeholder="Min 6 characters">
+            <button class="pw-toggle" onclick="togglePw('new-pass',this)">👁</button>
+          </div>
+          <label class="fl" style="margin-top:12px;">Confirm Password</label>
+          <div class="pw-wrap">
+            <input type="password" class="fi" id="confirm-pass" placeholder="Repeat password">
+            <button class="pw-toggle" onclick="togglePw('confirm-pass',this)">👁</button>
+          </div>
+          <div class="err" id="set-pw-err"></div>
+          <button class="btn-main" onclick="setPassword()">
+            <span>Set Password & Login →</span>
+          </button>
+        </div>
+
+        <!-- Step 4: Success -->
+        <div class="succ" id="otp-success" style="display:none;">
+          <div class="succ-ico">🎉</div>
+          <h3>Welcome to CertifyPro!</h3>
+          <p id="success-msg">Login successful. Redirecting to your dashboard...</p>
+          <button class="btn-dash" onclick="location.href='/dashboard'">Go to Dashboard →</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+<div class="footer">© 2025 CertifyPro · Internship Certificate Platform</div>
+<div class="toast" id="toast"></div>
+
+<script>
+let currentEmail = '';
+let isFirstLogin = false;
+let resendInterval = null;
+let verifiedToken = null;
+
+function showToast(msg, err=false){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.className='toast show'+(err?' err':'');
+  setTimeout(()=>t.className='toast',4500);
+}
+
+function switchMode(mode){
+  document.getElementById('mode-password').style.display = mode==='password'?'block':'none';
+  document.getElementById('mode-otp').style.display = mode==='otp'?'block':'none';
+  document.getElementById('tab-pw').className = 'mtab'+(mode==='password'?' active':'');
+  document.getElementById('tab-otp').className = 'mtab'+(mode==='otp'?' active':'');
+}
+
+function togglePw(id, btn){
+  const el=document.getElementById(id);
+  el.type = el.type==='password'?'text':'password';
+  btn.textContent = el.type==='password'?'👁':'🙈';
+}
+
+function setOtpStep(n){
+  for(let i=1;i<=4;i++){
+    const el=document.getElementById('os'+i);
+    el.className='stab'+(i<n?' done':i===n?' active':'');
+  }
+}
+
+// ── PASSWORD LOGIN ────────────────────────────────────────────────────────────
+async function loginPassword(){
+  const email=document.getElementById('pw-email').value.trim();
+  const password=document.getElementById('pw-pass').value;
+  const err=document.getElementById('pw-err');
+  if(!email||!password){err.textContent='Please enter email and password.';err.style.display='block';return;}
+  err.style.display='none';
+  const btn=document.getElementById('pw-btn'),sp=document.getElementById('pw-spin'),bt=document.getElementById('pw-btn-txt');
+  btn.disabled=true;sp.style.display='block';bt.textContent='Logging in...';
+  try{
+    const res=await fetch('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password})});
+    const data=await res.json();
+    if(data.success){
+      localStorage.setItem('cp_token',data.token);
+      localStorage.setItem('cp_user',JSON.stringify(data.user));
+      document.getElementById('pw-step1').style.display='none';
+      document.getElementById('pw-success').style.display='block';
+      showToast('✅ Login successful!');
+      setTimeout(()=>location.href='/dashboard',1200);
+    } else {
+      if(data.requireOTP){switchMode('otp');document.getElementById('otp-email').value=email;showToast('Please use OTP for first login',true);}
+      else{err.textContent=data.message;err.style.display='block';}
+      btn.disabled=false;sp.style.display='none';bt.textContent='Login →';
+    }
+  }catch(e){err.textContent='Network error.';err.style.display='block';btn.disabled=false;sp.style.display='none';bt.textContent='Login →';}
+}
+
+// ── OTP FLOW ──────────────────────────────────────────────────────────────────
+async function sendOTP(){
+  const email=document.getElementById('otp-email').value.trim();
+  const err=document.getElementById('otp-email-err');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){err.textContent='Enter a valid email.';err.style.display='block';return;}
+  err.style.display='none';
+  const btn=document.getElementById('otp-send-btn'),sp=document.getElementById('otp-send-spin'),bt=document.getElementById('otp-send-txt');
+  btn.disabled=true;sp.style.display='block';bt.textContent='Sending...';
+  try{
+    const res=await fetch('/api/auth/send-otp',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email})});
+    const data=await res.json();
+    if(data.success){
+      currentEmail=email;
+      document.getElementById('otp-email-show').textContent=email;
+      document.getElementById('otp-s1').style.display='none';
+      document.getElementById('otp-s2').style.display='block';
+      setOtpStep(2);startResendTimer();
+      document.getElementById('ob1').focus();
+      showToast('✅ OTP sent to '+email);
+      if(data.hasPassword){
+        // Skip set-password step for returning users
+        isFirstLogin=false;
+      } else {
+        isFirstLogin=true;
+      }
+    } else {
+      err.textContent=data.message;err.style.display='block';
+      btn.disabled=false;sp.style.display='none';bt.textContent='Send OTP →';
+    }
+  }catch(e){err.textContent='Network error.';err.style.display='block';btn.disabled=false;sp.style.display='none';bt.textContent='Send OTP →';}
+}
+
+function onext(el,nextId){
+  el.value=el.value.replace(/\D/,'');
+  if(el.value&&nextId)document.getElementById(nextId).focus();
+  const otp=['ob1','ob2','ob3','ob4','ob5','ob6'].map(id=>document.getElementById(id).value).join('');
+  if(otp.length===6)setTimeout(verifyOTP,200);
+}
+function oback(e,el,prevId){if(e.key==='Backspace'&&!el.value&&prevId)document.getElementById(prevId).focus();}
+
+async function verifyOTP(){
+  const otp=['ob1','ob2','ob3','ob4','ob5','ob6'].map(id=>document.getElementById(id).value).join('');
+  const err=document.getElementById('otp-verify-err');
+  if(otp.length!==6){err.textContent='Enter all 6 digits.';err.style.display='block';return;}
+  err.style.display='none';
+  const btn=document.getElementById('otp-verify-btn'),sp=document.getElementById('otp-verify-spin'),bt=document.getElementById('otp-verify-txt');
+  btn.disabled=true;sp.style.display='block';bt.textContent='Verifying...';
+  try{
+    const res=await fetch('/api/auth/verify-otp',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:currentEmail,otp})});
+    const data=await res.json();
+    if(data.success){
+      verifiedToken=data.token;
+      localStorage.setItem('cp_token',data.token);
+      localStorage.setItem('cp_user',JSON.stringify(data.user));
+      if(resendInterval)clearInterval(resendInterval);
+      document.getElementById('otp-s2').style.display='none';
+      document.getElementById('otp-success').style.display='block';
+      setOtpStep(4);
+      document.getElementById('success-msg').textContent=data.isFirstLogin?'Welcome to CertifyPro! Your account is ready.':'Welcome back!';
+      showToast('✅ Login successful!');
+      setTimeout(()=>location.href='/dashboard',1500);
+    } else if(data.requirePassword){
+      // First time - need to set password
+      document.getElementById('otp-s2').style.display='none';
+      document.getElementById('otp-s3').style.display='block';
+      setOtpStep(3);
+      verifiedToken=null;
+    } else {
+      err.textContent=data.message;err.style.display='block';
+      btn.disabled=false;sp.style.display='none';bt.textContent='Verify OTP →';
+    }
+  }catch(e){err.textContent='Network error.';err.style.display='block';btn.disabled=false;sp.style.display='none';bt.textContent='Verify OTP →';}
+}
+
+async function setPassword(){
+  const otp=['ob1','ob2','ob3','ob4','ob5','ob6'].map(id=>document.getElementById(id).value).join('');
+  const newPass=document.getElementById('new-pass').value;
+  const confirmPass=document.getElementById('confirm-pass').value;
+  const err=document.getElementById('set-pw-err');
+  if(newPass.length<6){err.textContent='Password must be at least 6 characters.';err.style.display='block';return;}
+  if(newPass!==confirmPass){err.textContent='Passwords do not match.';err.style.display='block';return;}
+  err.style.display='none';
+  try{
+    const res=await fetch('/api/auth/verify-otp',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:currentEmail,otp,newPassword:newPass})});
+    const data=await res.json();
+    if(data.success){
+      localStorage.setItem('cp_token',data.token);
+      localStorage.setItem('cp_user',JSON.stringify(data.user));
+      document.getElementById('otp-s3').style.display='none';
+      document.getElementById('otp-success').style.display='block';
+      setOtpStep(4);
+      document.getElementById('success-msg').textContent='Password set! You can now login with email + password next time.';
+      showToast('✅ Account setup complete!');
+      setTimeout(()=>location.href='/dashboard',1500);
+    } else {
+      err.textContent=data.message;err.style.display='block';
+    }
+  }catch(e){err.textContent='Network error.';err.style.display='block';}
+}
+
+async function resendOTP(){
+  document.getElementById('resend-btn').disabled=true;
+  const res=await fetch('/api/auth/send-otp',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:currentEmail})});
+  const data=await res.json();
+  if(data.success)showToast('✅ New OTP sent!');
+  else showToast(data.message,true);
+  startResendTimer();
+}
+
+function startResendTimer(){
+  let t=30;const timerEl=document.getElementById('resend-timer'),btn=document.getElementById('resend-btn');
+  btn.disabled=true;
+  if(resendInterval)clearInterval(resendInterval);
+  resendInterval=setInterval(()=>{t--;timerEl.textContent=t+'s';if(t<=0){clearInterval(resendInterval);btn.disabled=false;btn.innerHTML='Resend OTP';}},1000);
+}
+
+// Check if already logged in
+window.addEventListener('DOMContentLoaded',()=>{
+  const token=localStorage.getItem('cp_token');
+  if(token){
+    fetch('/api/auth/me',{headers:{'Authorization':'Bearer '+token}})
+      .then(r=>r.json())
+      .then(d=>{if(d.success)location.href='/dashboard';})
+      .catch(()=>{});
+  }
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Enter'){
+    const mode=document.getElementById('mode-password').style.display==='none'?'otp':'pw';
+    if(mode==='pw')loginPassword();
+  }
+});
+</script>
+</body>
+</html>

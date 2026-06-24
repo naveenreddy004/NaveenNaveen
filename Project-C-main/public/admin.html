@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Admin Panel – CertifyPro</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --teal:#1a5c46;--teal2:#0a1612;--teal3:#38d996;--gold:#d4af37;--gold-light:#f0d78c;
+  --surf:#f0faf6;--bdr:rgba(56,217,150,.18);--ink:#0b1f18;--mut:#5a7a6e;
+  --grad:linear-gradient(135deg,#1a5c46 0%,#0b2e22 50%,#0a1612 100%);
+  --gold-grad:linear-gradient(135deg,#d4af37,#b8941f);
+  --red:#dc2626;--orange:#f97316;--blue:#1d4ed8;
+  --glass:rgba(255,255,255,.72);--glass-border:rgba(255,255,255,.35);
+  --shadow:0 8px 32px rgba(10,22,18,.12);
+  --glow:0 0 40px rgba(56,217,150,.15);
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes shimmer{0%{background-position:-200% center}100%{background-position:200% center}}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 20px rgba(212,175,55,.2)}50%{box-shadow:0 0 40px rgba(212,175,55,.4)}}
+@keyframes slideIn{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:translateX(0)}}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:linear-gradient(160deg,#eef5f2 0%,#e8f0ec 40%,#f4f7f5 100%);color:var(--ink);min-height:100vh;}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 20% 0%,rgba(56,217,150,.08) 0%,transparent 50%),radial-gradient(ellipse at 80% 100%,rgba(212,175,55,.06) 0%,transparent 50%);pointer-events:none;z-index:0;}
+/* LOGIN */
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0a1612 0%,#0b2e22 40%,#1a5c46 100%);padding:20px;position:relative;overflow:hidden;}
+.login-wrap::before{content:'';position:absolute;width:600px;height:600px;background:radial-gradient(circle,rgba(212,175,55,.12) 0%,transparent 70%);top:-100px;right:-100px;animation:pulseGlow 4s ease-in-out infinite;}
+.login-wrap::after{content:'';position:absolute;width:400px;height:400px;background:radial-gradient(circle,rgba(56,217,150,.1) 0%,transparent 70%);bottom:-50px;left:-50px;}
+.login-card{background:rgba(255,255,255,.95);backdrop-filter:blur(20px);border-radius:20px;padding:44px;width:100%;max-width:400px;text-align:center;box-shadow:0 24px 80px rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.2);position:relative;z-index:1;animation:fadeUp .6s ease;}
+.login-icon{font-size:52px;margin-bottom:16px;filter:drop-shadow(0 4px 12px rgba(212,175,55,.3));}
+.login-card h2{font-family:'Playfair Display',serif;font-size:26px;font-weight:800;color:var(--ink);margin-bottom:6px;}
+.login-card p{font-size:13.5px;color:var(--mut);margin-bottom:24px;}
+.login-input{width:100%;padding:13px 16px;border:1.5px solid var(--bdr);border-radius:12px;font-size:14px;color:var(--ink);font-family:inherit;outline:none;transition:all .25s;margin-bottom:12px;background:rgba(255,255,255,.8);}
+.login-input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,175,55,.15);}
+.btn-login{width:100%;padding:14px;border-radius:12px;background:var(--gold-grad);color:#0a1612;border:none;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;box-shadow:0 6px 24px rgba(212,175,55,.35);transition:all .25s;letter-spacing:.02em;}
+.btn-login:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(212,175,55,.45);}
+.login-err{color:var(--red);font-size:12.5px;margin-top:8px;display:none;}
+/* LAYOUT */
+.admin-wrap{display:none;min-height:100vh;position:relative;z-index:1;}
+.sidebar{position:fixed;top:0;left:0;bottom:0;width:240px;background:linear-gradient(180deg,#0a1612 0%,#0b2e22 100%);display:flex;flex-direction:column;z-index:50;border-right:1px solid rgba(212,175,55,.12);box-shadow:4px 0 24px rgba(0,0,0,.2);}
+.sb-logo{padding:20px 16px;border-bottom:1px solid rgba(212,175,55,.1);display:flex;align-items:center;gap:10px;}
+.sb-logo-ic{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,rgba(212,175,55,.25),rgba(56,217,150,.15));border:1px solid rgba(212,175,55,.3);display:flex;align-items:center;justify-content:center;font-size:13px;}
+.sb-logo-nm{font-family:'Playfair Display',serif;font-size:18px;font-weight:800;color:#fff;letter-spacing:.02em;}
+.sb-logo-nm span{color:var(--gold-light);}
+.sb-logo-sub{font-size:9px;color:rgba(212,175,55,.5);display:block;letter-spacing:.1em;text-transform:uppercase;}
+.sb-nav{flex:1;padding:12px 10px;overflow-y:auto;}
+.sb-sec{font-size:9.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.22);padding:0 8px;margin:12px 0 7px;}
+.sb-link{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;color:rgba(255,255,255,.5);font-size:13px;font-weight:600;cursor:pointer;border:none;background:none;width:100%;font-family:inherit;transition:all .25s;animation:slideIn .4s ease backwards;}
+.sb-link:hover{background:rgba(255,255,255,.06);color:#fff;transform:translateX(3px);}
+.sb-link.active{background:linear-gradient(90deg,rgba(212,175,55,.18),rgba(56,217,150,.1));color:var(--gold-light);border-left:3px solid var(--gold);}
+.sb-ico{font-size:14px;width:18px;text-align:center;}
+.sb-badge{margin-left:auto;background:var(--red);color:#fff;font-size:10px;font-weight:700;padding:2px 7px;border-radius:10px;}
+.sb-bottom{padding:12px 10px;border-top:1px solid rgba(255,255,255,.07);}
+.btn-lo{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:9px;color:rgba(255,255,255,.35);font-size:13px;cursor:pointer;border:none;background:none;width:100%;font-family:inherit;}
+.btn-lo:hover{background:rgba(220,38,38,.15);color:#fca5a5;}
+/* MAIN */
+.main{margin-left:240px;min-height:100vh;display:flex;flex-direction:column;}
+.topbar{background:rgba(255,255,255,.85);backdrop-filter:blur(16px);border-bottom:1px solid var(--bdr);padding:0 28px;height:64px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:40;box-shadow:0 2px 16px rgba(10,22,18,.06);}
+.topbar h1{font-family:'Playfair Display',serif;font-size:20px;font-weight:800;color:var(--ink);background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.tb-right{display:flex;gap:10px;align-items:center;}
+.admin-chip{background:linear-gradient(135deg,rgba(212,175,55,.15),rgba(56,217,150,.1));border:1px solid rgba(212,175,55,.3);color:var(--teal);font-size:12px;font-weight:700;padding:6px 16px;border-radius:20px;}
+.btn-sm{padding:8px 16px;border-radius:10px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;border:none;transition:all .25s;}
+.btn-sm.primary{background:var(--gold-grad);color:#0a1612;box-shadow:0 4px 16px rgba(212,175,55,.25);}
+.btn-sm.outline{background:rgba(255,255,255,.8);color:var(--teal);border:1.5px solid var(--bdr);}
+.btn-sm.outline:hover{background:var(--teal);color:#fff;border-color:var(--teal);}
+.btn-sm.gold{background:var(--gold-grad);color:#0a1612;}
+/* CONTENT */
+.content{padding:28px 28px;flex:1;}
+/* VIEWS */
+.view{display:none;animation:fadeUp .5s ease;}
+.view.active{display:block;}
+/* STATS GRID */
+.stats-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-bottom:24px;}
+.stat{background:var(--glass);backdrop-filter:blur(12px);border-radius:16px;border:1px solid var(--glass-border);padding:20px 22px;box-shadow:var(--shadow);transition:all .3s;position:relative;overflow:hidden;}
+.stat::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--gold-grad);opacity:0;transition:opacity .3s;}
+.stat:hover{transform:translateY(-4px);box-shadow:var(--glow);}
+.stat:hover::before{opacity:1;}
+.stat-num{font-family:'Playfair Display',serif;font-size:28px;font-weight:800;}
+.stat-lbl{font-size:11px;color:var(--mut);margin-top:4px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;}
+.stat-sub{font-size:10px;color:var(--mut);margin-top:3px;}
+/* CHARTS */
+.charts-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:24px;}
+.chart-card{background:var(--glass);backdrop-filter:blur(12px);border-radius:16px;border:1px solid var(--glass-border);padding:22px;box-shadow:var(--shadow);}
+.chart-card h4{font-family:'Sora',sans-serif;font-size:14px;font-weight:800;color:var(--ink);margin-bottom:16px;}
+.chart-wrap{position:relative;height:220px;}
+.chart-card.wide{grid-column:1/-1;}
+/* TABLE CARD */
+.table-card{background:var(--glass);backdrop-filter:blur(12px);border-radius:16px;border:1px solid var(--glass-border);overflow:hidden;box-shadow:var(--shadow);margin-bottom:24px;}
+.tc-hdr{padding:14px 20px;border-bottom:1px solid var(--bdr);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+.tc-title{font-family:'Sora',sans-serif;font-size:15px;font-weight:800;color:var(--ink);}
+.tc-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.filter-select{padding:7px 10px;border:1.5px solid var(--bdr);border-radius:8px;font-size:12.5px;color:var(--ink);font-family:inherit;outline:none;background:#fff;}
+.search-input{padding:7px 12px;border:1.5px solid var(--bdr);border-radius:8px;font-size:12.5px;color:var(--ink);font-family:inherit;outline:none;width:180px;}
+.search-input:focus,.filter-select:focus{border-color:var(--teal);}
+.btn-ref{padding:7px 14px;background:var(--grad);color:#fff;border:none;border-radius:8px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;}
+.table-wrap{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;}
+th{background:var(--surf);padding:10px 13px;text-align:left;font-size:10.5px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid var(--bdr);white-space:nowrap;}
+td{padding:11px 13px;font-size:12.5px;border-bottom:1px solid #f0f4f0;vertical-align:middle;}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:#f9fbf9;}
+/* BADGES */
+.badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:20px;font-size:10.5px;font-weight:700;white-space:nowrap;}
+.b-pending{background:#fef3c7;color:#92400e;}
+.b-payment_pending{background:#fff7ed;color:#c2410c;}
+.b-payment_submitted{background:#dbeafe;color:#1d4ed8;}
+.b-payment_verified,.b-active{background:#d1fae5;color:#065f46;}
+.b-completed{background:#ede9fe;color:#5b21b6;}
+.b-certificate_sent{background:var(--surf);color:var(--teal);}
+.b-rejected{background:#fee2e2;color:#991b1b;}
+/* ACTION BUTTONS */
+.acts{display:flex;gap:5px;flex-wrap:wrap;}
+.act{padding:5px 10px;border:none;border-radius:6px;font-size:11px;cursor:pointer;font-weight:700;font-family:inherit;transition:opacity .2s;white-space:nowrap;}
+.act:hover{opacity:.82;}
+.act:disabled{opacity:.4;cursor:not-allowed;}
+.a-verify{background:var(--teal);color:#fff;}
+.a-reject-pay{background:var(--orange);color:#fff;}
+.a-complete{background:var(--blue);color:#fff;}
+.a-cert{background:#7c3aed;color:#fff;}
+.a-reject{background:var(--red);color:#fff;}
+.a-pdf{background:#0891b2;color:#fff;}
+.a-view{background:var(--surf);color:var(--teal);border:1px solid var(--bdr);}
+/* PAYMENT ALERT SECTION */
+.pay-alert-section{background:linear-gradient(135deg,#fff7ed,#ffedd5);border:1.5px solid #fed7aa;border-radius:14px;padding:18px 20px;margin-bottom:18px;}
+.pa-hdr{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+.pa-hdr h3{font-size:15px;font-weight:800;color:#92400e;}
+.pa-badge{background:#c2410c;color:#fff;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;}
+/* DETAIL MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;display:none;align-items:flex-start;justify-content:center;padding:20px;overflow-y:auto;}
+.modal-overlay.show{display:flex;}
+.modal{background:#fff;border-radius:16px;padding:28px;max-width:560px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.3);margin-top:20px;}
+.modal h3{font-family:'Sora',sans-serif;font-size:18px;font-weight:800;color:var(--ink);margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--bdr);}
+.modal-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--surf);font-size:13.5px;}
+.modal-row:last-child{border-bottom:none;}
+.modal-row .lbl{color:var(--mut);}
+.modal-row .val{font-weight:700;color:var(--ink);text-align:right;}
+.modal-pay-box{background:var(--surf);border:1px solid var(--bdr);border-radius:10px;padding:14px;margin:14px 0;}
+.modal-pay-box h4{font-size:13px;font-weight:800;color:var(--teal);margin-bottom:10px;}
+.utr-big{background:var(--teal2);color:#fff;padding:10px 18px;border-radius:8px;font-family:'Sora',sans-serif;font-size:18px;letter-spacing:2px;text-align:center;margin:10px 0;}
+.modal-btns{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;}
+.btn-mod{flex:1;padding:11px;border-radius:9px;font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit;border:none;min-width:100px;}
+.btn-mod.primary{background:var(--grad);color:#fff;}
+.btn-mod.danger{background:var(--red);color:#fff;}
+.btn-mod.secondary{background:var(--surf);color:var(--teal);border:1.5px solid var(--bdr);}
+/* TOAST */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--teal2);color:#fff;padding:12px 18px;border-radius:11px;font-size:13.5px;box-shadow:0 6px 24px rgba(0,0,0,.2);transform:translateY(100px);opacity:0;transition:all .4s;z-index:999;border:1px solid rgba(56,217,150,.18);}
+.toast.show{transform:translateY(0);opacity:1;}
+.toast.err{background:#7f1d1d;}
+/* RECENT */
+.recent-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:22px;}
+.recent-card{background:#fff;border-radius:14px;border:1.5px solid var(--bdr);padding:18px;box-shadow:0 2px 8px rgba(26,92,70,.06);}
+.rc-title{font-size:14px;font-weight:800;color:var(--ink);margin-bottom:12px;}
+.rc-item{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--surf);font-size:12.5px;}
+.rc-item:last-child{border-bottom:none;}
+.rc-av{width:32px;height:32px;border-radius:50%;background:var(--surf);border:1px solid var(--bdr);display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;}
+.rc-info .rc-nm{font-weight:700;color:var(--ink);}
+.rc-info .rc-sub{font-size:11px;color:var(--mut);}
+.search-input.utr-search{width:220px;border-color:rgba(212,175,55,.4);font-family:monospace;font-weight:600;}
+.search-input.utr-search:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,175,55,.12);}
+.bulk-bar{display:none;padding:12px 20px;background:linear-gradient(90deg,rgba(212,175,55,.12),rgba(56,217,150,.08));border-bottom:1px solid var(--bdr);align-items:center;gap:12px;}
+.bulk-bar.show{display:flex;}
+.bulk-count{font-size:13px;font-weight:700;color:var(--teal);}
+.chk{width:16px;height:16px;accent-color:var(--gold);cursor:pointer;}
+.log-item{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid rgba(56,217,150,.1);font-size:13px;animation:fadeUp .4s ease;}
+.log-item:last-child{border-bottom:none;}
+.log-ico{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.log-ico.verify{background:rgba(56,217,150,.15);}
+.log-ico.reject{background:rgba(220,38,38,.12);}
+.log-ico.cert{background:rgba(124,58,237,.12);}
+.log-ico.auto{background:rgba(212,175,55,.15);}
+.log-ico.bulk{background:rgba(29,78,216,.12);}
+.log-time{font-size:11px;color:var(--mut);}
+.revenue-hero{background:linear-gradient(135deg,#0a1612,#1a5c46);border-radius:20px;padding:28px 32px;color:#fff;margin-bottom:24px;position:relative;overflow:hidden;box-shadow:0 12px 40px rgba(10,22,18,.25);}
+.revenue-hero::before{content:'';position:absolute;top:-50%;right:-20%;width:300px;height:300px;background:radial-gradient(circle,rgba(212,175,55,.2) 0%,transparent 70%);}
+.revenue-hero h2{font-family:'Playfair Display',serif;font-size:14px;color:rgba(212,175,55,.8);letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px;}
+.revenue-hero .rev-total{font-family:'Playfair Display',serif;font-size:42px;font-weight:800;color:var(--gold-light);}
+.revenue-hero .rev-sub{font-size:13px;color:rgba(255,255,255,.5);margin-top:4px;}
+.filter-bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px;}
+@media(max-width:900px){.sidebar{display:none;}.main{margin-left:0;}.stats-grid{grid-template-columns:repeat(2,1fr);}.charts-grid{grid-template-columns:1fr;}.recent-grid{grid-template-columns:1fr;}.content{padding:16px;}}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="login-wrap" id="loginWrap">
+  <div class="login-card">
+    <div class="login-icon">🔒</div>
+    <h2>Admin Login</h2>
+    <p>Enter your admin key to access the CertifyPro admin panel</p>
+    <input type="password" class="login-input" id="adminKey" placeholder="Enter admin key" onkeydown="if(event.key==='Enter')login()">
+    <button class="btn-login" onclick="login()">Login to Admin Panel →</button>
+    <div class="login-err" id="loginErr">Invalid admin key.</div>
+  </div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div class="admin-wrap" id="adminWrap">
+  <div class="sidebar">
+    <div class="sb-logo">
+      <div class="sb-logo-ic">🎓</div>
+      <div><div class="sb-logo-nm">Certify<span>Pro</span></div><span class="sb-logo-sub">Admin Panel</span></div>
+    </div>
+    <div class="sb-nav">
+      <div class="sb-sec">Dashboard</div>
+      <button class="sb-link active" onclick="showView('overview',this)"><span class="sb-ico">📊</span> Overview</button>
+      <button class="sb-link" onclick="showView('revenue',this)"><span class="sb-ico">💰</span> Revenue</button>
+      <button class="sb-link" onclick="showView('payments',this)"><span class="sb-ico">💳</span> Payments <span class="sb-badge" id="pay-count-badge" style="display:none;">0</span></button>
+      <div class="sb-sec">Management</div>
+      <button class="sb-link" onclick="showView('registrations',this)"><span class="sb-ico">📋</span> All Registrations</button>
+      <button class="sb-link" onclick="showView('certificates',this)"><span class="sb-ico">🏆</span> Certificates</button>
+      <button class="sb-link" onclick="showView('users',this)"><span class="sb-ico">👥</span> Students</button>
+      <div class="sb-sec">System</div>
+      <button class="sb-link" onclick="showView('activity',this)"><span class="sb-ico">📜</span> Activity Log</button>
+    </div>
+    <div class="sb-bottom">
+      <button class="btn-lo" onclick="logout()">🚪 Logout</button>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="topbar">
+      <h1 id="view-title">Overview</h1>
+      <div class="tb-right">
+        <span class="admin-chip">🔒 Admin</span>
+        <button class="btn-sm outline" onclick="loadCurrentView()">↻ Refresh</button>
+      </div>
+    </div>
+    <div class="content">
+
+      <!-- OVERVIEW -->
+      <div class="view active" id="view-overview">
+        <div class="stats-grid" id="stats-grid">
+          <div class="stat"><div class="stat-num" id="s-total" style="color:var(--teal);">—</div><div class="stat-lbl">Total Registrations</div></div>
+          <div class="stat"><div class="stat-num" id="s-pay-sub" style="color:#c2410c;">—</div><div class="stat-lbl">Payments Pending</div><div class="stat-sub">Awaiting verification</div></div>
+          <div class="stat"><div class="stat-num" id="s-active" style="color:var(--teal3);">—</div><div class="stat-lbl">Active Internships</div></div>
+          <div class="stat"><div class="stat-num" id="s-completed" style="color:var(--blue);">—</div><div class="stat-lbl">Completed</div></div>
+          <div class="stat"><div class="stat-num" id="s-revenue" style="color:var(--teal);">—</div><div class="stat-lbl">Revenue</div><div class="stat-sub">Verified payments</div></div>
+        </div>
+        <div class="charts-grid">
+          <div class="chart-card"><h4>📈 Registrations (Last 7 Days)</h4><div class="chart-wrap"><canvas id="dailyChart"></canvas></div></div>
+          <div class="chart-card"><h4>🍕 Top Domains</h4><div class="chart-wrap"><canvas id="domainChart"></canvas></div></div>
+        </div>
+        <div class="recent-grid">
+          <div class="recent-card"><div class="rc-title">🕐 Recent Registrations</div><div id="recent-regs">Loading...</div></div>
+          <div class="recent-card"><div class="rc-title">💳 Payments Needing Action</div><div id="pending-pays">Loading...</div></div>
+        </div>
+      </div>
+
+      <!-- REVENUE VIEW -->
+      <div class="view" id="view-revenue">
+        <div class="revenue-hero">
+          <h2>Total Revenue</h2>
+          <div class="rev-total" id="rev-total">₹0</div>
+          <div class="rev-sub" id="rev-count">0 verified payments</div>
+        </div>
+        <div class="filter-bar">
+          <select class="filter-select" id="rev-months" onchange="loadRevenue()">
+            <option value="6">Last 6 months</option>
+            <option value="12" selected>Last 12 months</option>
+            <option value="24">Last 24 months</option>
+          </select>
+          <select class="filter-select" id="rev-domain" onchange="loadRevenue()"><option value="all">All Domains</option></select>
+          <select class="filter-select" id="rev-package" onchange="loadRevenue()"><option value="all">All Packages</option></select>
+          <button class="btn-ref" onclick="loadRevenue()">↻ Refresh</button>
+        </div>
+        <div class="charts-grid">
+          <div class="chart-card wide"><h4>📈 Revenue by Month (₹)</h4><div class="chart-wrap" style="height:280px;"><canvas id="revMonthChart"></canvas></div></div>
+          <div class="chart-card"><h4>🎯 Revenue by Domain</h4><div class="chart-wrap"><canvas id="revDomainChart"></canvas></div></div>
+          <div class="chart-card"><h4>📦 Revenue by Package</h4><div class="chart-wrap"><canvas id="revPackageChart"></canvas></div></div>
+        </div>
+      </div>
+
+      <!-- PAYMENTS VIEW -->
+      <div class="view" id="view-payments">
+        <div class="pay-alert-section" id="pay-alert-box" style="display:none;">
+          <div class="pa-hdr"><h3>⚠️ Payments Awaiting Verification</h3><span class="pa-badge" id="pa-count">0</span></div>
+          <p style="font-size:13px;color:#78350f;">Verify each UTR in your UPI app or bank statement, then click Verify Payment or Reject accordingly.</p>
+        </div>
+        <div class="table-card">
+          <div class="tc-hdr">
+            <div class="tc-title">Payment Submissions</div>
+            <div class="tc-controls">
+              <input type="text" class="search-input utr-search" id="utr-search" placeholder="🔍 Search UTR number..." oninput="debounceUtrSearch()">
+              <select class="filter-select" id="pay-filter" onchange="loadPayments()">
+                <option value="payment_submitted">Awaiting Verification</option>
+                <option value="payment_verified">Verified</option>
+                <option value="active">Active</option>
+                <option value="all">All</option>
+              </select>
+              <button class="btn-ref" onclick="loadPayments()">↻ Refresh</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>#</th><th>Student</th><th>Domain</th><th>Amount</th><th>UTR Number</th><th>Submitted</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="pay-tbody"><tr><td colspan="8" style="text-align:center;color:var(--mut);padding:24px;">Loading...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- REGISTRATIONS VIEW -->
+      <div class="view" id="view-registrations">
+        <div class="table-card">
+          <div class="tc-hdr">
+            <div class="tc-title">All Registrations</div>
+            <div class="tc-controls">
+              <input type="text" class="search-input" id="reg-search" placeholder="Search name, email, UTR..." oninput="loadRegistrations()">
+              <select class="filter-select" id="reg-filter" onchange="loadRegistrations()">
+                <option value="all">All Status</option>
+                <option value="pending">Pending</option>
+                <option value="payment_pending">Payment Pending</option>
+                <option value="payment_submitted">Payment Submitted</option>
+                <option value="payment_verified">Payment Verified</option>
+                <option value="active">Active</option>
+                <option value="completed">Completed</option>
+                <option value="certificate_sent">Cert Sent</option>
+                <option value="rejected">Rejected</option>
+              </select>
+              <button class="btn-ref" onclick="loadRegistrations()">↻</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>#</th><th>Name</th><th>Email</th><th>Domain</th><th>Duration</th><th>Dates</th><th>Package</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="reg-tbody"><tr><td colspan="9" style="text-align:center;color:var(--mut);padding:24px;">Loading...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- CERTIFICATES VIEW -->
+      <div class="view" id="view-certificates">
+        <div class="table-card">
+          <div class="bulk-bar" id="bulk-bar">
+            <span class="bulk-count" id="bulk-count">0 selected</span>
+            <button class="btn-sm gold" onclick="bulkSendCerts()">📜 Send All Selected Certificates</button>
+            <button class="btn-sm outline" onclick="clearCertSelection()">Clear</button>
+          </div>
+          <div class="tc-hdr">
+            <div class="tc-title">Certificate Management</div>
+            <div class="tc-controls">
+              <select class="filter-select" id="cert-filter" onchange="loadCertificates()">
+                <option value="completed">Ready to Send</option>
+                <option value="active">Active (can send early)</option>
+                <option value="certificate_sent">Already Sent</option>
+              </select>
+              <button class="btn-ref" onclick="loadCertificates()">↻</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th><input type="checkbox" class="chk" id="cert-select-all" onchange="toggleAllCerts(this)"></th><th>#</th><th>Student</th><th>Domain</th><th>Period</th><th>Cert ID</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="cert-tbody"><tr><td colspan="8" style="text-align:center;color:var(--mut);padding:24px;">Loading...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACTIVITY LOG VIEW -->
+      <div class="view" id="view-activity">
+        <div class="table-card">
+          <div class="tc-hdr">
+            <div class="tc-title">Admin Activity Log</div>
+            <div class="tc-controls">
+              <select class="filter-select" id="act-filter" onchange="loadActivityLog()">
+                <option value="all">All Actions</option>
+                <option value="verify_payment">Payment Verified</option>
+                <option value="reject_payment">Payment Rejected</option>
+                <option value="auto_payment_verified">Auto Payment (Gateway)</option>
+                <option value="send_certificate">Certificate Sent</option>
+                <option value="bulk_send_certificates">Bulk Certificates</option>
+                <option value="mark_complete">Marked Complete</option>
+                <option value="reject_registration">Registration Rejected</option>
+              </select>
+              <button class="btn-ref" onclick="loadActivityLog()">↻ Refresh</button>
+            </div>
+          </div>
+          <div style="padding:16px 20px;" id="activity-list">Loading...</div>
+        </div>
+      </div>
+
+      <!-- USERS VIEW -->
+      <div class="view" id="view-users">
+        <div class="table-card">
+          <div class="tc-hdr">
+            <div class="tc-title">All Students</div>
+            <div class="tc-controls"><button class="btn-ref" onclick="loadUsers()">↻ Refresh</button></div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>#</th><th>Name</th><th>Email</th><th>Mobile</th><th>College</th><th>Registered</th><th>Last Login</th></tr></thead>
+              <tbody id="users-tbody"><tr><td colspan="7" style="text-align:center;color:var(--mut);padding:24px;">Loading...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- DETAIL MODAL -->
+<div class="modal-overlay" id="detailModal">
+  <div class="modal" id="modal-content">
+    <h3>Registration Details</h3>
+    <div id="modal-body"></div>
+    <div class="modal-btns" id="modal-btns"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+let adminKey = '';
+let allRegs = [];
+let currentView = 'overview';
+let charts = {};
+let selectedCerts = new Set();
+let utrSearchTimer = null;
+
+const fmt = d => d ? new Date(d).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}) : '—';
+const fmtTime = d => d ? new Date(d).toLocaleString('en-IN',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}) : '—';
+const headers = () => ({ 'Content-Type':'application/json', 'x-admin-key': adminKey });
+
+const actionLabels = {
+  verify_payment:'✅ Payment Verified', reject_payment:'✕ Payment Rejected',
+  auto_payment_verified:'⚡ Auto Payment (Gateway)', send_certificate:'📜 Certificate Sent',
+  bulk_send_certificates:'📦 Bulk Certificates Sent', mark_complete:'🎓 Marked Complete',
+  reject_registration:'❌ Registration Rejected'
+};
+const actionIcons = {
+  verify_payment:'verify', reject_payment:'reject', auto_payment_verified:'auto',
+  send_certificate:'cert', bulk_send_certificates:'bulk', mark_complete:'verify', reject_registration:'reject'
+};
+
+function showToast(msg, err=false){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.className='toast show'+(err?' err':'');
+  setTimeout(()=>t.className='toast',4500);
+}
+
+async function login(){
+  const key = document.getElementById('adminKey').value;
+  if(!key) return;
+  const res = await fetch('/api/admin/stats', { headers: {'x-admin-key': key} });
+  if(res.status === 401){ document.getElementById('loginErr').style.display='block'; return; }
+  adminKey = key;
+  document.getElementById('loginWrap').style.display = 'none';
+  document.getElementById('adminWrap').style.display = 'block';
+  loadOverview();
+}
+
+function logout(){
+  adminKey = '';
+  document.getElementById('loginWrap').style.display = 'flex';
+  document.getElementById('adminWrap').style.display = 'none';
+}
+
+function showView(view, btn){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.querySelectorAll('.sb-link').forEach(l=>l.classList.remove('active'));
+  document.getElementById('view-'+view).classList.add('active');
+  if(btn) btn.classList.add('active');
+  currentView = view;
+  const titles = {overview:'Overview',revenue:'Revenue Dashboard',payments:'Payment Verification',registrations:'All Registrations',certificates:'Certificates',users:'Students',activity:'Activity Log'};
+  document.getElementById('view-title').textContent = titles[view] || view;
+  loadCurrentView();
+}
+
+function loadCurrentView(){
+  if(currentView==='overview') loadOverview();
+  else if(currentView==='revenue') loadRevenue();
+  else if(currentView==='payments') loadPayments();
+  else if(currentView==='registrations') loadRegistrations();
+  else if(currentView==='certificates') loadCertificates();
+  else if(currentView==='users') loadUsers();
+  else if(currentView==='activity') loadActivityLog();
+}
+
+function debounceUtrSearch(){
+  clearTimeout(utrSearchTimer);
+  utrSearchTimer = setTimeout(()=>loadPayments(), 350);
+}
+
+async function loadOverview(){
+  try{
+    const res = await fetch('/api/admin/stats', { headers: {'x-admin-key': adminKey} });
+    const data = await res.json();
+    if(!data.success) return;
+    const s = data.stats;
+
+    document.getElementById('s-total').textContent = s.total;
+    document.getElementById('s-pay-sub').textContent = s.payment_submitted;
+    document.getElementById('s-active').textContent = (s.payment_verified||0) + (s.active||0);
+    document.getElementById('s-completed').textContent = (s.completed||0) + (s.certificate_sent||0);
+    document.getElementById('s-revenue').textContent = '₹'+(s.revenue||0).toLocaleString('en-IN');
+
+    // Payment badge
+    if(s.payment_submitted > 0){
+      document.getElementById('pay-count-badge').textContent = s.payment_submitted;
+      document.getElementById('pay-count-badge').style.display = 'inline';
+    }
+
+    // Charts
+    renderDailyChart(s.daily||[]);
+    renderDomainChart(s.domainStats||[]);
+
+    // Recent
+    const recentEl = document.getElementById('recent-regs');
+    recentEl.innerHTML = (s.recent||[]).map(r=>`
+      <div class="rc-item">
+        <div class="rc-av">👤</div>
+        <div class="rc-info">
+          <div class="rc-nm">${r.user?.fullName||'—'}</div>
+          <div class="rc-sub">${r.domain} · ${fmt(r.createdAt)}</div>
+        </div>
+        <span class="badge b-${r.status}" style="font-size:10px;">${r.status.replace('_',' ')}</span>
+      </div>
+    `).join('') || '<div style="color:var(--mut);font-size:13px;padding:8px 0;">No recent registrations</div>';
+
+    // Pending payments
+    const pendPay = document.getElementById('pending-pays');
+    if(s.payment_submitted > 0){
+      const payRes = await fetch('/api/admin/registrations?status=payment_submitted&limit=5', {headers:{'x-admin-key':adminKey}});
+      const payData = await payRes.json();
+      pendPay.innerHTML = (payData.data||[]).map(r=>`
+        <div class="rc-item">
+          <div class="rc-av">💳</div>
+          <div class="rc-info">
+            <div class="rc-nm">${r.user?.fullName||'—'}</div>
+            <div class="rc-sub">UTR: ${r.payment?.utrNumber||'—'} · ₹${r.payment?.amount||199}</div>
+          </div>
+          <button class="act a-verify" onclick="quickVerify('${r._id}')" style="font-size:10px;padding:4px 8px;">Verify</button>
+        </div>
+      `).join('');
+    } else {
+      pendPay.innerHTML = '<div style="color:var(--mut);font-size:13px;padding:8px 0;">No pending payments ✅</div>';
+    }
+  }catch(e){ console.error(e); }
+}
+
+function renderDailyChart(daily){
+  const ctx = document.getElementById('dailyChart').getContext('2d');
+  if(charts.daily) charts.daily.destroy();
+  const labels = daily.map(d=>d._id);
+  const values = daily.map(d=>d.count);
+  charts.daily = new Chart(ctx,{
+    type:'line',
+    data:{labels,datasets:[{label:'Registrations',data:values,borderColor:'#1a5c46',backgroundColor:'rgba(26,92,70,0.08)',tension:0.4,fill:true,pointBackgroundColor:'#1a5c46',pointRadius:4}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{stepSize:1},grid:{color:'#f0f4f0'}},x:{grid:{display:false}}}}
+  });
+}
+
+function renderDomainChart(domains){
+  const ctx = document.getElementById('domainChart').getContext('2d');
+  if(charts.domain) charts.domain.destroy();
+  const colors = ['#1a5c46','#38d996','#0b2e22','#c3e6d8','#5a7a6e'];
+  charts.domain = new Chart(ctx,{
+    type:'doughnut',
+    data:{
+      labels: domains.map(d=>d._id?.substring(0,20)||'Other'),
+      datasets:[{data:domains.map(d=>d.count),backgroundColor:colors,borderWidth:0}]
+    },
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'right',labels:{font:{size:11},padding:8}}}}
+  });
+}
+
+async function loadPayments(){
+  const filter = document.getElementById('pay-filter')?.value || 'payment_submitted';
+  const utr = document.getElementById('utr-search')?.value?.trim() || '';
+  let url;
+  if(utr.length >= 4){
+    url = `/api/admin/search-utr?utr=${encodeURIComponent(utr)}`;
+  } else {
+    url = filter==='all' ? '/api/admin/registrations' : `/api/admin/registrations?status=${filter}`;
+  }
+  try{
+    const res = await fetch(url, {headers:{'x-admin-key':adminKey}});
+    const data = await res.json();
+    const rows = data.data || [];
+
+    // Show alert for submitted
+    const submitted = rows.filter(r=>r.status==='payment_submitted');
+    const alertBox = document.getElementById('pay-alert-box');
+    if(submitted.length > 0){ alertBox.style.display='block'; document.getElementById('pa-count').textContent=submitted.length; }
+    else alertBox.style.display='none';
+
+    document.getElementById('pay-tbody').innerHTML = rows.length ? rows.map((r,i)=>`
+      <tr>
+        <td>${i+1}</td>
+        <td><strong>${r.user?.fullName||'—'}</strong><br><span style="font-size:10.5px;color:var(--mut);">${r.user?.email||'—'}</span></td>
+        <td style="font-size:11.5px;max-width:140px;">${r.domain}</td>
+        <td style="font-weight:700;color:var(--teal);">₹${r.payment?.amount||199}</td>
+        <td style="font-family:monospace;font-weight:700;color:var(--teal2);">${r.payment?.utrNumber||'—'}</td>
+        <td style="font-size:11.5px;">${fmt(r.payment?.submittedAt)}</td>
+        <td><span class="badge b-${r.status}">${r.status.replace(/_/g,' ')}</span></td>
+        <td>
+          <div class="acts">
+            ${r.status==='payment_submitted'?`
+              <button class="act a-verify" onclick="verifyPayment('${r._id}',this)">✅ Verify</button>
+              <button class="act a-reject-pay" onclick="rejectPayment('${r._id}',this)">✕ Reject</button>
+            `:''}
+            ${r.payment?.screenshotPath?`<button class="act a-view" onclick="viewScreenshot('${r.payment.screenshotPath}')">📸 Screenshot</button>`:''}
+            <button class="act a-view" onclick="viewDetail('${r._id}')">View</button>
+            ${r.status==='payment_submitted'||r.status==='payment_verified'?`<button class="act a-pdf" onclick="downloadPayReceipt('${r.certId}')">📥 Receipt</button>`:''}
+          </div>
+        </td>
+      </tr>
+    `).join('') : '<tr><td colspan="8" style="text-align:center;color:var(--mut);padding:24px;">No payment records found</td></tr>';
+  }catch(e){ console.error(e); }
+}
+
+async function loadRegistrations(){
+  const filter = document.getElementById('reg-filter')?.value || 'all';
+  const search = document.getElementById('reg-search')?.value || '';
+  let url = `/api/admin/registrations?limit=50`;
+  if(filter !== 'all') url += `&status=${filter}`;
+  if(search) url += `&search=${encodeURIComponent(search)}`;
+  try{
+    const res = await fetch(url, {headers:{'x-admin-key':adminKey}});
+    const data = await res.json();
+    const rows = data.data || [];
+    document.getElementById('reg-tbody').innerHTML = rows.length ? rows.map((r,i)=>`
+      <tr>
+        <td>${i+1}</td>
+        <td><strong>${r.user?.fullName||'—'}</strong><br><span style="font-size:10.5px;color:var(--mut);">${r.user?.mobile||''}</span></td>
+        <td style="font-size:11.5px;">${r.user?.email||'—'}</td>
+        <td style="font-size:11.5px;max-width:130px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="${r.domain}">${r.domain}</td>
+        <td>${r.duration||'—'}</td>
+        <td style="font-size:11px;">${fmt(r.startDate)}<br>→${fmt(r.endDate)}</td>
+        <td style="font-size:11.5px;">${r.package||'—'}</td>
+        <td><span class="badge b-${r.status}">${r.status.replace(/_/g,' ')}</span></td>
+        <td>
+          <div class="acts">
+            ${r.status==='payment_submitted'?`<button class="act a-verify" onclick="verifyPayment('${r._id}',this)">✅ Verify Pay</button>`:''}
+            ${r.status==='active'?`<button class="act a-complete" onclick="markComplete('${r._id}',this)">✅ Complete</button>`:''}
+            ${(r.status==='completed'||r.status==='active')?`<button class="act a-cert" onclick="sendCert('${r._id}',this)">📜 Send Cert</button>`:''}
+            ${r.pdfPath?`<button class="act a-pdf" onclick="window.open('/certificates/${r.certId}.pdf')">📥 PDF</button>`:''}
+            ${!['rejected','certificate_sent'].includes(r.status)?`<button class="act a-reject" onclick="rejectReg('${r._id}',this)">✕</button>`:''}
+            <button class="act a-view" onclick="viewDetail('${r._id}')">Detail</button>
+          </div>
+        </td>
+      </tr>
+    `).join('') : '<tr><td colspan="9" style="text-align:center;color:var(--mut);padding:24px;">No registrations found</td></tr>';
+  }catch(e){ console.error(e); }
+}
+
+async function loadCertificates(){
+  const filter = document.getElementById('cert-filter')?.value || 'completed';
+  selectedCerts.clear();
+  updateBulkBar();
+  try{
+    const res = await fetch(`/api/admin/registrations?status=${filter}&limit=50`, {headers:{'x-admin-key':adminKey}});
+    const data = await res.json();
+    const rows = data.data || [];
+    const canSelect = filter !== 'certificate_sent';
+    document.getElementById('cert-tbody').innerHTML = rows.length ? rows.map((r,i)=>`
+      <tr>
+        <td>${canSelect && ['active','completed'].includes(r.status)?`<input type="checkbox" class="chk cert-chk" data-id="${r._id}" onchange="toggleCertSelect('${r._id}',this)">`:''}</td>
+        <td>${i+1}</td>
+        <td><strong>${r.user?.fullName||'—'}</strong><br><span style="font-size:10.5px;color:var(--mut);">${r.user?.email||'—'}</span></td>
+        <td style="font-size:11.5px;max-width:140px;">${r.domain}</td>
+        <td style="font-size:11px;">${fmt(r.startDate)} → ${fmt(r.endDate)}</td>
+        <td style="font-family:monospace;font-size:12px;font-weight:700;">${r.certId}</td>
+        <td><span class="badge b-${r.status}">${r.status.replace(/_/g,' ')}</span></td>
+        <td>
+          <div class="acts">
+            ${r.status!=='certificate_sent'?`<button class="act a-cert" onclick="sendCert('${r._id}',this)">📜 Send Certificate</button>`:''}
+            ${r.pdfPath?`<button class="act a-pdf" onclick="window.open('/certificates/${r.certId}.pdf')">📥 PDF</button>`:''}
+            ${r.status==='certificate_sent'?`<button class="act a-view" onclick="window.open('/verify?id=${r.certId}')">🔍 Verify</button>`:''}
+          </div>
+        </td>
+      </tr>
+    `).join('') : '<tr><td colspan="8" style="text-align:center;color:var(--mut);padding:24px;">No certificates in this category</td></tr>';
+  }catch(e){ console.error(e); }
+}
+
+function toggleCertSelect(id, el){
+  if(el.checked) selectedCerts.add(id); else selectedCerts.delete(id);
+  updateBulkBar();
+}
+
+function toggleAllCerts(el){
+  document.querySelectorAll('.cert-chk').forEach(c=>{
+    c.checked = el.checked;
+    if(el.checked) selectedCerts.add(c.dataset.id); else selectedCerts.delete(c.dataset.id);
+  });
+  updateBulkBar();
+}
+
+function updateBulkBar(){
+  const bar = document.getElementById('bulk-bar');
+  const count = selectedCerts.size;
+  document.getElementById('bulk-count').textContent = count + ' selected';
+  bar.classList.toggle('show', count > 0);
+}
+
+function clearCertSelection(){
+  selectedCerts.clear();
+  document.querySelectorAll('.cert-chk').forEach(c=>c.checked=false);
+  document.getElementById('cert-select-all').checked = false;
+  updateBulkBar();
+}
+
+async function bulkSendCerts(){
+  if(selectedCerts.size === 0) return;
+  if(!confirm(`Send certificates to ${selectedCerts.size} student(s)?`)) return;
+  const res = await fetch('/api/admin/bulk-send-certificates',{
+    method:'POST', headers:headers(),
+    body: JSON.stringify({ ids: [...selectedCerts] })
+  });
+  const data = await res.json();
+  if(data.success){
+    showToast(`🎓 ${data.results.sent.length} certificate(s) sent!`);
+    if(data.results.failed.length) showToast(`${data.results.failed.length} failed.`, true);
+    loadCertificates();
+  } else showToast(data.message, true);
+}
+
+async function loadRevenue(){
+  try{
+    const months = document.getElementById('rev-months')?.value || 12;
+    const domain = document.getElementById('rev-domain')?.value || 'all';
+    const pkg = document.getElementById('rev-package')?.value || 'all';
+    const res = await fetch(`/api/admin/revenue?months=${months}&domain=${domain}&package=${encodeURIComponent(pkg)}`, {headers:{'x-admin-key':adminKey}});
+    const data = await res.json();
+    if(!data.success) return;
+    const r = data.revenue;
+
+    document.getElementById('rev-total').textContent = '₹'+(r.total||0).toLocaleString('en-IN');
+    document.getElementById('rev-count').textContent = (r.count||0)+' verified payments';
+
+    // Populate filter dropdowns once
+    const domSel = document.getElementById('rev-domain');
+    const pkgSel = document.getElementById('rev-package');
+    if(domSel.options.length <= 1 && r.filters?.domains){
+      r.filters.domains.forEach(d=>{ const o=document.createElement('option'); o.value=d; o.textContent=d; domSel.appendChild(o); });
+    }
+    if(pkgSel.options.length <= 1 && r.filters?.packages){
+      r.filters.packages.forEach(p=>{ const o=document.createElement('option'); o.value=p; o.textContent=p; pkgSel.appendChild(o); });
+    }
+
+    renderRevMonthChart(r.byMonth||[]);
+    renderRevDomainChart(r.byDomain||[]);
+    renderRevPackageChart(r.byPackage||[]);
+  }catch(e){ console.error(e); }
+}
+
+function renderRevMonthChart(data){
+  const ctx = document.getElementById('revMonthChart').getContext('2d');
+  if(charts.revMonth) charts.revMonth.destroy();
+  charts.revMonth = new Chart(ctx,{
+    type:'bar',
+    data:{
+      labels: data.map(d=>d._id),
+      datasets:[{
+        label:'Revenue (₹)', data: data.map(d=>d.revenue),
+        backgroundColor:'rgba(212,175,55,0.7)', borderColor:'#d4af37', borderWidth:1, borderRadius:6
+      }]
+    },
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{callback:v=>'₹'+v},grid:{color:'rgba(0,0,0,.05)'}},x:{grid:{display:false}}}}
+  });
+}
+
+function renderRevDomainChart(data){
+  const ctx = document.getElementById('revDomainChart').getContext('2d');
+  if(charts.revDomain) charts.revDomain.destroy();
+  const colors = ['#d4af37','#1a5c46','#38d996','#0b2e22','#7c3aed','#0891b2'];
+  charts.revDomain = new Chart(ctx,{
+    type:'doughnut',
+    data:{labels:data.map(d=>(d._id||'Other').substring(0,18)),datasets:[{data:data.map(d=>d.revenue),backgroundColor:colors,borderWidth:0}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'right',labels:{font:{size:10},padding:6}}}}
+  });
+}
+
+function renderRevPackageChart(data){
+  const ctx = document.getElementById('revPackageChart').getContext('2d');
+  if(charts.revPackage) charts.revPackage.destroy();
+  charts.revPackage = new Chart(ctx,{
+    type:'bar',
+    data:{
+      labels: data.map(d=>d._id||'Other'),
+      datasets:[{label:'₹',data:data.map(d=>d.revenue),backgroundColor:'rgba(26,92,70,0.75)',borderRadius:6}]
+    },
+    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{beginAtZero:true,ticks:{callback:v=>'₹'+v}}}}
+  });
+}
+
+async function loadActivityLog(){
+  try{
+    const action = document.getElementById('act-filter')?.value || 'all';
+    const url = action==='all' ? '/api/admin/activity-log' : `/api/admin/activity-log?action=${action}`;
+    const res = await fetch(url, {headers:{'x-admin-key':adminKey}});
+    const data = await res.json();
+    const logs = data.data || [];
+    document.getElementById('activity-list').innerHTML = logs.length ? logs.map(l=>`
+      <div class="log-item">
+        <div class="log-ico ${actionIcons[l.action]||'verify'}">${(actionLabels[l.action]||l.action).split(' ')[0]}</div>
+        <div style="flex:1;">
+          <div style="font-weight:700;color:var(--ink);">${actionLabels[l.action]||l.action}</div>
+          <div style="font-size:12px;color:var(--mut);margin-top:2px;">
+            ${l.targetLabel?`<strong>${l.targetLabel}</strong> · `:''}
+            ${l.details?.utr?'UTR: '+l.details.utr+' · ':''}
+            ${l.details?.certId?'Cert: '+l.details.certId+' · ':''}
+            ${l.details?.sent!==undefined?`Sent: ${l.details.sent}, Failed: ${l.details.failed} · `:''}
+            by ${l.adminLabel}
+          </div>
+          <div class="log-time">${fmtTime(l.createdAt)}</div>
+        </div>
+      </div>
+    `).join('') : '<div style="color:var(--mut);padding:20px;text-align:center;">No activity recorded yet</div>';
+  }catch(e){ console.error(e); }
+}
+
+async function loadUsers(){
+  try{
+    const res = await fetch('/api/admin/users', {headers:{'x-admin-key':adminKey}});
+    const data = await res.json();
+    document.getElementById('users-tbody').innerHTML = (data.data||[]).map((u,i)=>`
+      <tr>
+        <td>${i+1}</td>
+        <td><strong>${u.fullName}</strong></td>
+        <td style="font-size:11.5px;">${u.email}</td>
+        <td>${u.mobile||'—'}</td>
+        <td style="font-size:11.5px;">${u.college||'—'}</td>
+        <td style="font-size:11.5px;">${fmt(u.createdAt)}</td>
+        <td style="font-size:11.5px;">${fmt(u.lastLogin)}</td>
+      </tr>
+    `).join('') || '<tr><td colspan="7" style="text-align:center;color:var(--mut);padding:24px;">No students yet</td></tr>';
+  }catch(e){ console.error(e); }
+}
+
+async function verifyPayment(id, btn){
+  if(!confirm('Verify this payment and activate the internship?')) return;
+  if(btn){btn.disabled=true;btn.textContent='⏳';}
+  const res = await fetch(`/api/admin/verify-payment/${id}`,{method:'POST',headers:headers()});
+  const data = await res.json();
+  if(data.success){showToast('✅ Payment verified! Internship activated.');loadCurrentView();}
+  else{showToast(data.message,true);if(btn){btn.disabled=false;btn.textContent='✅ Verify';}}
+}
+
+async function quickVerify(id){
+  if(!confirm('Verify this payment?')) return;
+  const res = await fetch(`/api/admin/verify-payment/${id}`,{method:'POST',headers:headers()});
+  const data = await res.json();
+  if(data.success){showToast('✅ Payment verified!');loadOverview();}
+  else showToast(data.message,true);
+}
+
+async function rejectPayment(id, btn){
+  if(!confirm('Reject this payment? Student will need to resubmit.')) return;
+  if(btn){btn.disabled=true;btn.textContent='⏳';}
+  const res = await fetch(`/api/admin/reject-payment/${id}`,{method:'POST',headers:headers()});
+  const data = await res.json();
+  if(data.success){showToast('Payment rejected. Student can resubmit.');loadCurrentView();}
+  else showToast(data.message,true);
+}
+
+async function markComplete(id, btn){
+  if(!confirm('Mark this internship as completed?')) return;
+  if(btn){btn.disabled=true;btn.textContent='⏳';}
+  const res = await fetch(`/api/admin/mark-complete/${id}`,{method:'POST',headers:headers()});
+  const data = await res.json();
+  if(data.success){showToast('✅ Marked as completed.');loadCurrentView();}
+  else showToast(data.message,true);
+}
+
+async function sendCert(id, btn){
+  if(!confirm('Generate PDF and send certificate to student?')) return;
+  if(btn){btn.disabled=true;btn.textContent='⏳ Generating...';}
+  const res = await fetch(`/api/admin/send-certificate/${id}`,{method:'POST',headers:headers()});
+  const data = await res.json();
+  if(data.success){showToast('🎓 Certificate sent! '+data.message);loadCurrentView();}
+  else{showToast(data.message,true);if(btn){btn.disabled=false;btn.textContent='📜 Send Cert';}}
+}
+
+async function rejectReg(id, btn){
+  if(!confirm('Reject this registration?')) return;
+  if(btn){btn.disabled=true;}
+  const res = await fetch(`/api/admin/reject/${id}`,{method:'POST',headers:headers()});
+  const data = await res.json();
+  if(data.success){showToast('Registration rejected.');loadCurrentView();}
+  else showToast(data.message,true);
+}
+
+async function viewDetail(id){
+  const res = await fetch(`/api/admin/registration/${id}`,{headers:{'x-admin-key':adminKey}});
+  const data = await res.json();
+  if(!data.success) return;
+  const r = data.data;
+  document.getElementById('modal-body').innerHTML = `
+    <div class="modal-row"><span class="lbl">Name</span><span class="val">${r.user?.fullName||'—'}</span></div>
+    <div class="modal-row"><span class="lbl">Email</span><span class="val">${r.user?.email||'—'}</span></div>
+    <div class="modal-row"><span class="lbl">Domain</span><span class="val">${r.domain}</span></div>
+    <div class="modal-row"><span class="lbl">Duration</span><span class="val">${r.duration||'—'}</span></div>
+    <div class="modal-row"><span class="lbl">Period</span><span class="val">${fmt(r.startDate)} – ${fmt(r.endDate)}</span></div>
+    <div class="modal-row"><span class="lbl">Package</span><span class="val">${r.package}</span></div>
+    <div class="modal-row"><span class="lbl">Status</span><span class="val"><span class="badge b-${r.status}">${r.status.replace(/_/g,' ')}</span></span></div>
+    <div class="modal-row"><span class="lbl">Cert ID</span><span class="val" style="font-family:monospace;">${r.certId}</span></div>
+    ${r.payment?.utrNumber?`
+    <div class="modal-pay-box">
+      <h4>💳 Payment Details</h4>
+      <div class="modal-row"><span class="lbl">Amount</span><span class="val">₹${r.payment.amount}</span></div>
+      <div class="modal-row"><span class="lbl">Submitted</span><span class="val">${fmt(r.payment.submittedAt)}</span></div>
+      ${r.payment.verifiedAt?`<div class="modal-row"><span class="lbl">Verified</span><span class="val">${fmt(r.payment.verifiedAt)}</span></div>`:''}
+      <div class="utr-big">${r.payment.utrNumber}</div>
+      ${r.payment.notes?`<div style="font-size:12px;color:var(--mut);">Notes: ${r.payment.notes}</div>`:''}
+    </div>
+    `:''}
+    <div class="modal-row"><span class="lbl">Registered</span><span class="val">${fmt(r.createdAt)}</span></div>
+  `;
+  const btns = [];
+  if(r.status==='payment_submitted') btns.push(`<button class="btn-mod primary" onclick="verifyPayment('${r._id}');closeModal()">✅ Verify Payment</button>`);
+  if(r.status==='payment_submitted') btns.push(`<button class="btn-mod danger" onclick="rejectPayment('${r._id}');closeModal()">✕ Reject Payment</button>`);
+  if(r.status==='active') btns.push(`<button class="btn-mod primary" onclick="markComplete('${r._id}');closeModal()">✅ Mark Complete</button>`);
+  if(['active','completed'].includes(r.status)) btns.push(`<button class="btn-mod primary" onclick="sendCert('${r._id}');closeModal()">📜 Send Certificate</button>`);
+  btns.push(`<button class="btn-mod secondary" onclick="closeModal()">Close</button>`);
+  document.getElementById('modal-btns').innerHTML = btns.join('');
+  document.getElementById('detailModal').classList.add('show');
+}
+
+function viewScreenshot(filename){
+  window.open('/uploads/'+filename,'_blank');
+}
+
+function downloadPayReceipt(certId){
+  window.open(`/certificates/receipt_${certId}.pdf`,'_blank');
+}
+
+function closeModal(){document.getElementById('detailModal').classList.remove('show');}
+document.getElementById('detailModal').addEventListener('click',function(e){if(e.target===this)closeModal();});
+</script>
+</body>
+</html>

@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>CertifyPro – Internship Certificate Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Sora:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--teal:#1a5c46;--teal2:#0b2e22;--teal3:#38d996;--surf:#f0faf6;--bdr:#c3e6d8;--ink:#0b1f18;--mut:#5a7a6e;--grad:linear-gradient(135deg,#1a5c46,#0b2e22);}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:#fff;color:var(--ink);overflow-x:hidden;}
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;height:66px;background:rgba(255,255,255,.97);backdrop-filter:blur(16px);border-bottom:1px solid var(--bdr);display:flex;align-items:center;justify-content:space-between;padding:0 48px;}
+.nlogo{font-family:'Sora',sans-serif;font-size:20px;font-weight:800;color:var(--teal2);display:flex;align-items:center;gap:9px;}
+.nlogo-ic{width:30px;height:30px;border-radius:8px;background:var(--grad);display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;}
+.nlogo-sub{font-size:10px;color:var(--mut);display:block;font-family:inherit;letter-spacing:.06em;}
+.nlinks{display:flex;gap:28px;list-style:none;}
+.nlinks a{font-size:14px;font-weight:500;color:var(--mut);text-decoration:none;transition:color .2s;}
+.nlinks a:hover{color:var(--teal);}
+.nright{display:flex;gap:10px;}
+.btn-portal{background:var(--surf);color:var(--teal);border:1.5px solid var(--bdr);padding:9px 18px;border-radius:9px;font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .2s;}
+.btn-portal:hover{background:var(--teal);color:#fff;border-color:var(--teal);}
+.btn-enroll{background:var(--grad);color:#fff;border:none;padding:10px 20px;border-radius:9px;font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit;box-shadow:0 4px 16px rgba(26,92,70,.3);transition:opacity .2s;}
+.btn-enroll:hover{opacity:.88;}
+/* HERO */
+.hero{min-height:100vh;background:var(--teal2);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:100px 40px 70px;position:relative;overflow:hidden;}
+.hmesh{position:absolute;inset:0;background-image:linear-gradient(rgba(56,217,150,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(56,217,150,.06) 1px,transparent 1px);background-size:44px 44px;}
+.hglow{position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(56,217,150,.1),transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);}
+.hc{position:relative;z-index:1;max-width:800px;}
+.heyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(56,217,150,.1);border:1px solid rgba(56,217,150,.28);color:var(--teal3);font-size:12px;font-weight:700;letter-spacing:.1em;padding:7px 20px;border-radius:40px;margin-bottom:28px;}
+.hdot{width:6px;height:6px;border-radius:50%;background:var(--teal3);}
+.hero h1{font-family:'Sora',sans-serif;font-size:62px;font-weight:800;color:#fff;line-height:1.05;margin-bottom:22px;letter-spacing:-1.5px;}
+.hhl{background:linear-gradient(90deg,var(--teal3),#a7f3d0);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hsub{font-size:17px;color:rgba(255,255,255,.52);line-height:1.75;max-width:500px;margin:0 auto 36px;}
+.hacts{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+.btn-hp{background:var(--teal3);color:var(--teal2);border:none;padding:14px 32px;border-radius:10px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;transition:opacity .2s,transform .2s;}
+.btn-hp:hover{opacity:.9;transform:translateY(-2px);}
+.btn-hs{background:rgba(255,255,255,.08);color:#fff;border:1.5px solid rgba(255,255,255,.22);padding:14px 32px;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .2s;}
+.btn-hs:hover{background:rgba(255,255,255,.15);}
+.hstats{display:flex;gap:48px;justify-content:center;margin-top:60px;position:relative;z-index:1;}
+.hsn{font-family:'Sora',sans-serif;font-size:28px;font-weight:800;color:#fff;}
+.hsl{font-size:12px;color:rgba(255,255,255,.42);margin-top:3px;}
+.hsd{width:1px;background:rgba(255,255,255,.1);align-self:stretch;}
+/* SECTIONS */
+section{padding:88px 48px;}
+.swrap{max-width:1100px;margin:0 auto;}
+.eyebrow{display:inline-flex;align-items:center;gap:6px;background:var(--surf);border:1px solid var(--bdr);color:var(--teal);font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 16px;border-radius:40px;margin-bottom:14px;}
+.stitle{font-family:'Sora',sans-serif;font-size:36px;font-weight:800;color:var(--ink);margin-bottom:8px;letter-spacing:-.5px;}
+.sline{width:48px;height:3px;background:linear-gradient(90deg,var(--teal),var(--teal3));border-radius:2px;margin:10px 0 0;}
+.ssub{font-size:15px;color:var(--mut);line-height:1.7;max-width:520px;margin-top:12px;}
+/* STEPS */
+.how{background:var(--surf);}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:52px;}
+.sc{background:#fff;border-radius:16px;padding:28px 22px;border:1.5px solid var(--bdr);transition:all .25s;}
+.sc:hover{border-color:var(--teal);box-shadow:0 12px 36px rgba(26,92,70,.12);transform:translateY(-4px);}
+.sc-num{font-family:'Sora',sans-serif;font-size:40px;font-weight:800;color:var(--bdr);margin-bottom:10px;line-height:1;}
+.sc-ico{font-size:26px;margin-bottom:10px;}
+.sc h4{font-size:15px;font-weight:800;color:var(--ink);margin-bottom:7px;}
+.sc p{font-size:13px;color:var(--mut);line-height:1.7;}
+/* DOMAINS */
+.dgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px;}
+.dc{background:var(--surf);border:1.5px solid var(--bdr);border-radius:14px;padding:20px 16px;cursor:pointer;transition:all .25s;text-align:center;}
+.dc:hover,.dc.active{background:var(--teal);border-color:var(--teal);}
+.dc:hover .dc-ico,.dc.active .dc-ico{background:rgba(255,255,255,.15);}
+.dc:hover .dc-nm,.dc.active .dc-nm,.dc:hover .dc-tg,.dc.active .dc-tg{color:#fff;}
+.dc-ico{width:46px;height:46px;border-radius:11px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:21px;margin:0 auto 10px;transition:background .2s;}
+.dc-nm{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:5px;transition:color .2s;}
+.dc-tg{display:inline-block;background:rgba(26,92,70,.1);color:var(--teal);font-size:10.5px;font-weight:700;padding:2px 9px;border-radius:20px;transition:all .2s;}
+/* PRICING */
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:48px;max-width:960px;margin-left:auto;margin-right:auto;}
+.pcard{background:#fff;border-radius:18px;border:1.5px solid var(--bdr);overflow:hidden;transition:all .25s;}
+.pcard:hover,.pcard.feat{border-color:var(--teal);box-shadow:0 16px 48px rgba(26,92,70,.15);}
+.pct{background:var(--teal2);padding:24px;}
+.pcard.feat .pct{background:var(--teal);}
+.pc-badge{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:10.5px;font-weight:700;padding:3px 12px;border-radius:20px;margin-bottom:12px;}
+.pc-badge.hot{background:rgba(56,217,150,.2);border-color:rgba(56,217,150,.4);color:var(--teal3);}
+.pc-nm{font-family:'Sora',sans-serif;font-size:19px;font-weight:800;color:#fff;margin-bottom:4px;}
+.pc-tl{font-size:12.5px;color:rgba(255,255,255,.48);}
+.pc-pr{display:flex;align-items:baseline;gap:8px;margin-top:14px;}
+.pc-new{font-family:'Sora',sans-serif;font-size:30px;font-weight:800;color:#fff;}
+.pc-old{font-size:13px;color:rgba(255,255,255,.38);text-decoration:line-through;}
+.pc-sv{background:rgba(56,217,150,.2);color:var(--teal3);font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;}
+.pcb{padding:22px 24px;}
+.pc-feats{list-style:none;display:flex;flex-direction:column;gap:9px;margin-bottom:22px;}
+.pc-feats li{font-size:13.5px;color:var(--ink);display:flex;align-items:center;gap:8px;}
+.pc-feats li::before{content:'✓';color:var(--teal);font-weight:800;flex-shrink:0;}
+.btn-ap{width:100%;padding:13px;border-radius:10px;background:var(--grad);color:#fff;border:none;font-size:14.5px;font-weight:700;cursor:pointer;font-family:inherit;transition:opacity .2s;}
+.btn-ap:hover{opacity:.88;}
+/* REGISTER */
+.reg-wrap{display:grid;grid-template-columns:1fr 330px;gap:30px;max-width:1060px;margin:44px auto 0;align-items:start;}
+.rcard{background:#fff;border-radius:18px;border:1.5px solid var(--bdr);overflow:hidden;box-shadow:0 4px 24px rgba(26,92,70,.08);}
+.rhdr{background:var(--teal2);padding:24px 28px;position:relative;overflow:hidden;}
+.rhdr::after{content:'';position:absolute;right:-30px;top:-30px;width:130px;height:130px;border-radius:50%;background:rgba(56,217,150,.07);}
+.rhdr-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(56,217,150,.14);border:1px solid rgba(56,217,150,.28);color:var(--teal3);font-size:10.5px;font-weight:700;padding:4px 12px;border-radius:20px;margin-bottom:10px;position:relative;}
+.rhdr-nm{font-family:'Sora',sans-serif;font-size:21px;font-weight:800;color:#fff;margin-bottom:3px;position:relative;}
+.rhdr-sub{font-size:12.5px;color:rgba(255,255,255,.48);position:relative;}
+.rhdr-pr{display:flex;align-items:baseline;gap:8px;margin-top:12px;position:relative;}
+.rhdr-new{font-family:'Sora',sans-serif;font-size:28px;font-weight:800;color:#fff;}
+.rhdr-old{font-size:13px;color:rgba(255,255,255,.38);text-decoration:line-through;}
+.rhdr-sv{background:rgba(56,217,150,.2);color:var(--teal3);font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;}
+.rfeats{display:grid;grid-template-columns:1fr 1fr;gap:7px 14px;padding:14px 28px;background:#f5faf8;border-bottom:1px solid var(--bdr);}
+.rfeat{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--ink);}
+.rfeat::before{content:'✓';color:var(--teal);font-weight:800;flex-shrink:0;}
+.rbody{padding:26px 28px;}
+.fsec{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:16px;display:flex;align-items:center;gap:10px;}
+.fsec::after{content:'';flex:1;height:1px;background:var(--bdr);}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+.fg{display:flex;flex-direction:column;gap:5px;}
+.fg.full{grid-column:1/-1;}
+label{font-size:12.5px;font-weight:600;color:var(--ink);}
+label .req{color:#e11d48;}
+input,select{padding:10px 13px;border:1.5px solid var(--bdr);border-radius:9px;font-size:13.5px;color:var(--ink);font-family:inherit;background:#fff;outline:none;transition:border-color .2s,box-shadow .2s;width:100%;}
+input:focus,select:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(26,92,70,.1);}
+input::placeholder{color:#b5c9c0;}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 12 12'%3E%3Cpath fill='%235a7a6e' d='M6 8L1 3h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;appearance:none;}
+.err{font-size:11px;color:#e11d48;display:none;margin-top:2px;}
+.note-box{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:12px 15px;margin-bottom:18px;display:flex;gap:9px;font-size:13px;color:#78350f;line-height:1.6;}
+.btn-sub{width:100%;padding:13px;border-radius:10px;background:var(--grad);color:#fff;border:none;font-size:14.5px;font-weight:700;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:8px;transition:opacity .2s;box-shadow:0 4px 20px rgba(26,92,70,.28);}
+.btn-sub:hover{opacity:.9;}
+.btn-sub:disabled{background:#9cb8af;cursor:not-allowed;}
+.spin{display:none;width:17px;height:17px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+/* sidebar */
+.sbar{display:flex;flex-direction:column;gap:14px;}
+.sbc{background:#fff;border-radius:15px;border:1.5px solid var(--bdr);padding:20px;box-shadow:0 2px 12px rgba(26,92,70,.06);}
+.sbc h4{font-family:'Sora',sans-serif;font-size:14px;font-weight:800;color:var(--ink);margin-bottom:12px;}
+.urg{text-align:center;}
+.u-ico{width:56px;height:56px;border-radius:50%;background:var(--surf);border:2px solid var(--bdr);display:flex;align-items:center;justify-content:center;font-size:22px;margin:0 auto 10px;}
+.utags{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:10px 0 14px;}
+.utag{padding:4px 11px;border-radius:20px;font-size:11px;font-weight:700;}
+.utg{background:#d1fae5;color:#065f46;}.utt{background:var(--surf);color:var(--teal);}.utb{background:#dbeafe;color:#1e40af;}
+.btn-upply{width:100%;padding:11px;border-radius:9px;background:var(--grad);color:#fff;border:none;font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit;transition:opacity .2s;}
+.btn-upply:hover{opacity:.88;}
+.wl{list-style:none;display:flex;flex-direction:column;gap:9px;}
+.wl li{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--ink);}
+.wi{width:26px;height:26px;border-radius:7px;background:var(--surf);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;}
+/* success */
+.succ{display:none;text-align:center;padding:44px 24px;}
+.succ .bchk{font-size:68px;margin-bottom:14px;}
+.succ h2{font-family:'Sora',sans-serif;font-size:24px;font-weight:800;color:var(--teal);margin-bottom:8px;}
+.succ p{color:var(--mut);font-size:14px;max-width:360px;margin:0 auto;}
+.cchip{background:var(--grad);color:#fff;display:inline-block;padding:10px 26px;border-radius:9px;font-size:16px;letter-spacing:2px;font-weight:700;margin:18px 0;font-family:'Sora',sans-serif;}
+/* footer */
+footer{background:var(--teal2);padding:52px 48px 24px;}
+.fi{max-width:1100px;margin:0 auto;}
+.fgd{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px;}
+.fl{font-family:'Sora',sans-serif;font-size:21px;font-weight:800;color:#fff;display:flex;align-items:center;gap:9px;margin-bottom:10px;}
+.fli{width:30px;height:30px;border-radius:8px;background:rgba(56,217,150,.18);display:flex;align-items:center;justify-content:center;font-size:13px;}
+.fdesc{font-size:13px;color:rgba(255,255,255,.32);line-height:1.75;margin-bottom:16px;}
+.fcol h5{font-size:10.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:rgba(255,255,255,.28);margin-bottom:14px;}
+.fcol ul{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.fcol a{font-size:13px;color:rgba(255,255,255,.42);text-decoration:none;transition:color .2s;}
+.fcol a:hover{color:#fff;}
+.fdiv{border:none;border-top:1px solid rgba(255,255,255,.06);margin-bottom:18px;}
+.fbot{display:flex;justify-content:space-between;font-size:12px;color:rgba(255,255,255,.2);flex-wrap:wrap;gap:8px;}
+/* toast */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--teal2);color:#fff;padding:13px 20px;border-radius:12px;font-size:14px;box-shadow:0 8px 32px rgba(0,0,0,.2);transform:translateY(100px);opacity:0;transition:all .4s;z-index:999;max-width:340px;border:1px solid rgba(56,217,150,.18);}
+.toast.show{transform:translateY(0);opacity:1;}
+.toast.err{background:#7f1d1d;}
+@media(max-width:900px){nav{padding:0 16px;}.nlinks{display:none;}.steps{grid-template-columns:1fr 1fr;}.dgrid{grid-template-columns:1fr 1fr;}.pgrid{grid-template-columns:1fr;}.reg-wrap{grid-template-columns:1fr;}.fgd{grid-template-columns:1fr 1fr;}section,footer{padding:60px 20px;}.hero h1{font-size:38px;}.hstats{gap:20px;}.fgrid{grid-template-columns:1fr 1fr;}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nlogo">
+    <div class="nlogo-ic">🎓</div>
+    CertifyPro
+    <div class="nlogo-sub">Internship Platform</div>
+  </div>
+  <ul class="nlinks">
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#domains">Domains</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#register">Apply</a></li>
+  </ul>
+  <div class="nright">
+    <button class="btn-portal" onclick="location.href='/portal'">🔑 Student Portal</button>
+    <button class="btn-enroll" onclick="scrollToReg()">Enroll Now →</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hmesh"></div><div class="hglow"></div>
+  <div class="hc">
+    <div class="heyebrow"><span class="hdot"></span> AICTE & MSME Recognised · 12,000+ Certified</div>
+    <h1>Launch Your Career<br>with <span class="hhl">Certified Internships</span></h1>
+    <p class="hsub">Get real-world experience, a QR-verifiable certificate, student portal, and UPI payment — all in one place.</p>
+    <div class="hacts">
+      <button class="btn-hp" onclick="scrollToReg()">🚀 Apply Now — ₹199</button>
+      <button class="btn-hs" onclick="location.href='/portal'">🔑 Student Portal</button>
+    </div>
+  </div>
+  <div class="hstats">
+    <div><div class="hsn">12,000+</div><div class="hsl">Students Certified</div></div>
+    <div class="hsd"></div>
+    <div><div class="hsn">50+</div><div class="hsl">Domains</div></div>
+    <div class="hsd"></div>
+    <div><div class="hsn">4.9★</div><div class="hsl">Rating</div></div>
+    <div class="hsd"></div>
+    <div><div class="hsn">100%</div><div class="hsl">QR-Verified</div></div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="swrap">
+    <div class="eyebrow">Process</div>
+    <div class="stitle">How It Works</div>
+    <div class="sline"></div>
+    <p class="ssub">From registration to certified in 5 simple steps</p>
+    <div class="steps">
+      <div class="sc"><div class="sc-num">01</div><div class="sc-ico">📋</div><h4>Register</h4><p>Fill the form, choose your domain & duration. Instant confirmation email sent.</p></div>
+      <div class="sc"><div class="sc-num">02</div><div class="sc-ico">📧</div><h4>Portal Invite</h4><p>Receive your portal login link via email within 2 minutes of registration.</p></div>
+      <div class="sc"><div class="sc-num">03</div><div class="sc-ico">💳</div><h4>UPI Payment</h4><p>Login to portal, scan QR code, pay via UPI, submit UTR number for verification.</p></div>
+      <div class="sc"><div class="sc-num">04</div><div class="sc-ico">💻</div><h4>Complete Tasks</h4><p>Work through your internship program, mark complete when done.</p></div>
+      <div class="sc"><div class="sc-num">05</div><div class="sc-ico">🏆</div><h4>Get Certificate</h4><p>Receive your QR-scannable PDF certificate by email. Anyone can verify it instantly.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- DOMAINS -->
+<section id="domains" style="background:#fff;">
+  <div class="swrap">
+    <div class="eyebrow">Domains</div>
+    <div class="stitle">Choose Your Domain</div>
+    <div class="sline"></div>
+    <p class="ssub">50+ tech and non-tech internship domains available</p>
+    <div class="dgrid">
+      <div class="dc" data-domain="Web Development with HTML, CSS &amp; JavaScript"><div class="dc-ico">🌐</div><div class="dc-nm">Web Development</div><span class="dc-tg">Tech</span></div>
+      <div class="dc" data-domain="Python Programming"><div class="dc-ico">🐍</div><div class="dc-nm">Python Programming</div><span class="dc-tg">Tech</span></div>
+      <div class="dc" data-domain="Data Science &amp; Analytics"><div class="dc-ico">📊</div><div class="dc-nm">Data Science</div><span class="dc-tg">Tech</span></div>
+      <div class="dc" data-domain="Machine Learning / AI"><div class="dc-ico">🤖</div><div class="dc-nm">Machine Learning / AI</div><span class="dc-tg">Tech</span></div>
+      <div class="dc" data-domain="Android App Development"><div class="dc-ico">📱</div><div class="dc-nm">Android Development</div><span class="dc-tg">Tech</span></div>
+      <div class="dc" data-domain="UI/UX Design"><div class="dc-ico">🎨</div><div class="dc-nm">UI/UX Design</div><span class="dc-tg">Tech</span></div>
+      <div class="dc" data-domain="Cloud Computing"><div class="dc-ico">☁️</div><div class="dc-nm">Cloud Computing</div><span class="dc-tg">Tech</span></div>
+      <div class="dc" data-domain="Cybersecurity"><div class="dc-ico">🔐</div><div class="dc-nm">Cybersecurity</div><span class="dc-tg">Tech</span></div>
+      <div class="dc" data-domain="Digital Marketing"><div class="dc-ico">📣</div><div class="dc-nm">Digital Marketing</div><span class="dc-tg">Non-Tech</span></div>
+      <div class="dc" data-domain="Content Writing"><div class="dc-ico">✍️</div><div class="dc-nm">Content Writing</div><span class="dc-tg">Non-Tech</span></div>
+      <div class="dc" data-domain="Business Development"><div class="dc-ico">💼</div><div class="dc-nm">Business Development</div><span class="dc-tg">Non-Tech</span></div>
+      <div class="dc" data-domain="Graphic Design"><div class="dc-ico">🎭</div><div class="dc-nm">Graphic Design</div><span class="dc-tg">Non-Tech</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" style="background:var(--surf);">
+  <div class="swrap" style="text-align:center;">
+    <div class="eyebrow">Pricing</div>
+    <div class="stitle">Simple, Transparent Plans</div>
+    <div class="sline" style="margin:10px auto 0;"></div>
+  </div>
+  <div class="pgrid">
+    <div class="pcard">
+      <div class="pct"><div class="pc-badge">Starter</div><div class="pc-nm">Certificate Program</div><div class="pc-tl">1 Week / 1 Month / 2 Month</div><div class="pc-pr"><span class="pc-new">₹199</span><span class="pc-old">₹299</span><span class="pc-sv">Save 33%</span></div></div>
+      <div class="pcb"><ul class="pc-feats"><li>Instant Certificate (PDF)</li><li>Any Tech or Non-Tech Domain</li><li>Company Verification</li><li>College Valid + QR-Verified</li><li>Student Portal Access</li></ul>
+      <button class="btn-ap" onclick="scrollToReg('Certificate Program','₹199','₹299')">Apply Now</button></div>
+    </div>
+    <div class="pcard feat">
+      <div class="pct"><div class="pc-badge hot">⭐ Best Seller</div><div class="pc-nm">Project + Certificate</div><div class="pc-tl">Complete Project with Certificate</div><div class="pc-pr"><span class="pc-new">₹399</span><span class="pc-old">₹599</span><span class="pc-sv">Save 33%</span></div></div>
+      <div class="pcb"><ul class="pc-feats"><li>Everything in Starter</li><li>Full Project Source Code</li><li>GitHub Repository Access</li><li>Web / App / Python / ML</li><li>Project Documentation</li></ul>
+      <button class="btn-ap" onclick="scrollToReg('Project + Certificate','₹399','₹599')">Apply Now</button></div>
+    </div>
+    <div class="pcard">
+      <div class="pct"><div class="pc-badge">Pro</div><div class="pc-nm">Full Combo</div><div class="pc-tl">Project + Report + Certificate</div><div class="pc-pr"><span class="pc-new">₹599</span><span class="pc-old">₹899</span><span class="pc-sv">Save 33%</span></div></div>
+      <div class="pcb"><ul class="pc-feats"><li>Everything in Project Plan</li><li>Editable Project Report</li><li>PDF Report Included</li><li>Complete College Kit</li><li>Lifetime Access</li></ul>
+      <button class="btn-ap" onclick="scrollToReg('Full Combo','₹599','₹899')">Apply Now</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- REGISTER -->
+<section id="register" style="background:#fff;">
+  <div class="swrap">
+    <div class="eyebrow">Register</div>
+    <div class="stitle">Start Your Internship Today</div>
+    <div class="sline"></div>
+  </div>
+  <div class="reg-wrap">
+    <div class="rcard">
+      <div class="rhdr">
+        <div class="rhdr-badge">🎯 Selected Package</div>
+        <div class="rhdr-nm" id="pkg-name">Certificate Program</div>
+        <div class="rhdr-sub">Industry Recognised Internship Certificate</div>
+        <div class="rhdr-pr"><span class="rhdr-new" id="pkg-new">₹199</span><span class="rhdr-old" id="pkg-old">₹299</span><span class="rhdr-sv">Save 33%</span></div>
+      </div>
+      <div class="rfeats">
+        <div class="rfeat">Instant Delivery (PDF)</div><div class="rfeat">Any Domain</div>
+        <div class="rfeat">Company Verification</div><div class="rfeat">College Valid</div>
+        <div class="rfeat">QR-Verified</div><div class="rfeat">Student Portal Access</div>
+      </div>
+      <div id="formSection" class="rbody">
+        <div class="fsec">Student Details</div>
+        <div class="fgrid">
+          <div class="fg"><label>Full Name <span class="req">*</span></label><input type="text" id="fullName" placeholder="Your full name"><span class="err" id="fullName-err">Required</span></div>
+          <div class="fg"><label>Email Address <span class="req">*</span></label><input type="email" id="email" placeholder="you@example.com"><span class="err" id="email-err">Valid email required</span></div>
+          <div class="fg"><label>Gender</label><select id="gender"><option value="">Select Gender</option><option>Male</option><option>Female</option><option>Other</option></select></div>
+          <div class="fg"><label>Mobile <span class="req">*</span></label><input type="tel" id="mobile" placeholder="10-digit number" maxlength="10"><span class="err" id="mobile-err">10 digits required</span></div>
+          <div class="fg full"><label>Internship Domain <span class="req">*</span></label>
+            <select id="domain">
+              <option value="">-- Select Domain --</option>
+              <optgroup label="Tech"><option>Web Development with HTML, CSS &amp; JavaScript</option><option>Full Stack Development</option><option>Python Programming</option><option>Data Science &amp; Analytics</option><option>Machine Learning / AI</option><option>Android App Development</option><option>UI/UX Design</option><option>Cybersecurity</option><option>Cloud Computing</option><option>DevOps</option></optgroup>
+              <optgroup label="Non-Tech"><option>Digital Marketing</option><option>Content Writing</option><option>Business Development</option><option>Human Resources</option><option>Graphic Design</option></optgroup>
+            </select>
+            <span class="err" id="domain-err">Please select a domain</span>
+          </div>
+          <div class="fg"><label>Duration <span class="req">*</span></label><select id="duration"><option value="">-- Select --</option><option>1 Week</option><option>1 Month</option><option>2 Months</option></select></div>
+          <div class="fg"><label>College Name</label><input type="text" id="college" placeholder="Your college/university"></div>
+          <div class="fg"><label>Course / Degree</label><input type="text" id="course" placeholder="e.g., B.Tech, MCA"></div>
+          <div class="fg"><label>Start Date <span class="req">*</span></label><input type="date" id="startDate"><span class="err" id="startDate-err">Required</span></div>
+          <div class="fg"><label>End Date <span class="req">*</span></label><input type="date" id="endDate"><span class="err" id="endDate-err">Must be after start</span></div>
+          <div class="fg"><label>Location</label><input type="text" id="location" placeholder="Your city"></div>
+          <div class="fg"><label>Profile Photo</label><input type="file" id="profilePhoto" accept="image/jpeg,image/png"><div style="font-size:11px;color:var(--mut);margin-top:3px;">Max 2MB · JPG or PNG</div></div>
+        </div>
+        <div class="note-box">ℹ️ <span><strong>No payment on this form.</strong> After registering, login to your portal to complete UPI payment and activate your internship.</span></div>
+        <button class="btn-sub" id="submitBtn" onclick="submitForm()">
+          <span id="btnText">🚀 Submit Registration</span>
+          <div class="spin" id="spinner"></div>
+        </button>
+      </div>
+      <div class="succ" id="successScreen">
+        <div class="bchk">🎉</div>
+        <h2>Registration Successful!</h2>
+        <p>Confirmation email sent instantly! Portal access email arriving in 2 minutes. Complete UPI payment in portal to activate internship.</p>
+        <div class="cchip" id="certId">CP12345678</div>
+        <p style="margin-top:10px;font-size:13px;">Save your Certificate ID above for future reference.</p>
+        <button onclick="location.href='/portal'" style="margin-top:18px;padding:12px 26px;background:var(--grad);color:#fff;border:none;border-radius:10px;cursor:pointer;font-size:14px;font-weight:700;font-family:inherit;">🔑 Go to Student Portal →</button>
+      </div>
+    </div>
+    <!-- SIDEBAR -->
+    <div class="sbar">
+      <div class="sbc urg">
+        <div class="u-ico">⚡</div>
+        <h4 style="text-align:center;">Quick Access</h4>
+        <p style="font-size:12.5px;color:var(--mut);text-align:center;margin-bottom:4px;">Portal access in under 2 minutes!</p>
+        <div class="utags"><span class="utag utg">✅ Verified</span><span class="utag utt">⚡ Instant</span><span class="utag utb">💳 UPI Pay</span></div>
+        <button class="btn-upply" onclick="scrollToReg()">Apply Now</button>
+      </div>
+      <div class="sbc">
+        <h4>Why CertifyPro?</h4>
+        <ul class="wl">
+          <li><span class="wi">🔐</span> QR-scannable certificates</li>
+          <li><span class="wi">💳</span> Secure UPI payment</li>
+          <li><span class="wi">📧</span> Portal access in 2 mins</li>
+          <li><span class="wi">🌐</span> 50+ domain choices</li>
+          <li><span class="wi">✅</span> AICTE & MSME recognised</li>
+        </ul>
+      </div>
+      <div class="sbc">
+        <h4>🔍 Verify Certificate</h4>
+        <p style="font-size:12px;color:var(--mut);margin-bottom:10px;">Enter a Certificate ID to verify</p>
+        <input type="text" id="verifyInput" placeholder="e.g. CP12345678" style="margin-bottom:8px;">
+        <button onclick="verifyCert()" style="width:100%;padding:9px;background:var(--grad);color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:13px;font-weight:700;font-family:inherit;">Verify</button>
+        <div id="verifyResult" style="margin-top:10px;font-size:12.5px;"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="fi">
+    <div class="fgd">
+      <div><div class="fl"><div class="fli">🎓</div>CertifyPro</div><p class="fdesc">Empowering students with industry-ready internship programs and QR-verified certificates since 2022.</p></div>
+      <div class="fcol"><h5>Navigate</h5><ul><li><a href="#how">How It Works</a></li><li><a href="#domains">Domains</a></li><li><a href="#pricing">Pricing</a></li><li><a href="/portal">Student Portal</a></li></ul></div>
+      <div class="fcol"><h5>Programs</h5><ul><li><a href="#">Certificate</a></li><li><a href="#">Project + Cert</a></li><li><a href="#">Full Combo</a></li></ul></div>
+      <div class="fcol"><h5>Contact</h5><ul><li><a href="#">📞 +91 99058 79870</a></li><li><a href="#">✉️ info@certifypro.in</a></li><li><a href="/verify">🔍 Verify Certificate</a></li><li><a href="/admin">🔒 Admin</a></li></ul></div>
+    </div>
+    <hr class="fdiv">
+    <div class="fbot"><span>© 2025 CertifyPro · All rights reserved.</span><span>Made with ❤️ in India</span></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+<script>
+function showToast(msg,e=false){const t=document.getElementById('toast');t.textContent=msg;t.className='toast show'+(e?' err':'');setTimeout(()=>t.className='toast',4500);}
+function scrollToReg(pkg,pn,po){
+  document.getElementById('register').scrollIntoView({behavior:'smooth'});
+  if(pkg){document.getElementById('pkg-name').textContent=pkg;document.getElementById('pkg-new').textContent=pn;document.getElementById('pkg-old').textContent=po;}
+}
+document.querySelectorAll('.dc').forEach(c=>{
+  c.addEventListener('click',()=>{
+    document.querySelectorAll('.dc').forEach(x=>x.classList.remove('active'));
+    c.classList.add('active');
+    const dom=c.dataset.domain;
+    scrollToReg();
+    setTimeout(()=>{const sel=document.getElementById('domain');for(let o of sel.options){if(o.value===dom){sel.value=dom;break;}}},400);
+  });
+});
+function validate(){
+  let ok=true;
+  [{id:'fullName',check:v=>v.trim().length>1},{id:'email',check:v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)},{id:'domain',check:v=>v!==''},{id:'mobile',check:v=>/^\d{10}$/.test(v)},{id:'startDate',check:v=>v!==''}]
+  .forEach(({id,check})=>{const el=document.getElementById(id),er=document.getElementById(id+'-err');if(!check(el.value)){el.style.borderColor='#e11d48';if(er)er.style.display='block';ok=false;}else{el.style.borderColor='';if(er)er.style.display='none';}});
+  const s=document.getElementById('startDate').value,e=document.getElementById('endDate').value;
+  if(e&&s&&e<=s){document.getElementById('endDate').style.borderColor='#e11d48';document.getElementById('endDate-err').style.display='block';ok=false;}
+  else{document.getElementById('endDate').style.borderColor='';document.getElementById('endDate-err').style.display='none';}
+  return ok;
+}
+document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',()=>{el.style.borderColor='';const er=document.getElementById(el.id+'-err');if(er)er.style.display='none';}));
+async function submitForm(){
+  if(!validate())return;
+  const btn=document.getElementById('submitBtn'),sp=document.getElementById('spinner'),bt=document.getElementById('btnText');
+  btn.disabled=true;sp.style.display='block';bt.textContent='Submitting...';
+  try{
+    const fd=new FormData();
+    ['fullName','email','gender','mobile','domain','duration','college','course','startDate','endDate','location'].forEach(f=>{const el=document.getElementById(f);if(el)fd.append(f,el.value);});
+    fd.append('package',document.getElementById('pkg-name').textContent);
+    const ph=document.getElementById('profilePhoto');if(ph&&ph.files[0])fd.append('profilePhoto',ph.files[0]);
+    const res=await fetch('/api/auth/register',{method:'POST',body:fd});
+    const data=await res.json();
+    if(data.success){document.getElementById('formSection').style.display='none';document.getElementById('successScreen').style.display='block';document.getElementById('certId').textContent=data.certId;showToast('✅ Registered! Check your email.');}
+    else{showToast(data.message||'Error.',true);btn.disabled=false;sp.style.display='none';bt.textContent='🚀 Submit Registration';}
+  }catch{showToast('Network error. Is server running?',true);btn.disabled=false;sp.style.display='none';bt.textContent='🚀 Submit Registration';}
+}
+async function verifyCert(){
+  const id=document.getElementById('verifyInput').value.trim(),r=document.getElementById('verifyResult');
+  if(!id){r.innerHTML='<span style="color:#e11d48">Enter a Certificate ID</span>';return;}
+  r.innerHTML='Checking...';
+  try{
+    const res=await fetch('/api/student/verify/'+id);const d=await res.json();
+    r.innerHTML=d.valid?`<div style="background:#d1fae5;padding:9px;border-radius:8px;border-left:3px solid var(--teal);line-height:1.7">✅ <strong>Valid</strong><br>👤 ${d.name}<br>📚 ${d.domain}</div>`:'<div style="background:#fee2e2;padding:9px;border-radius:8px;border-left:3px solid #dc2626;">❌ Not found or invalid.</div>';
+  }catch{r.innerHTML='<span style="color:#e11d48">Error. Try again.</span>';}
+}
+</script>
+</body>
+</html>
